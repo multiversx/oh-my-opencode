@@ -516,7 +516,7 @@ describe("generateModelConfig", () => {
 
       // #then should include correct schema URL
       expect(result.$schema).toBe(
-        "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json"
+        "https://raw.githubusercontent.com/multiversx/oh-my-opencode/xfabric/assets/xfabric-agents.schema.json"
       )
     })
   })

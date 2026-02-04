@@ -257,7 +257,7 @@ describe("generateOmoConfig - model fallback system", () => {
     const result = generateOmoConfig(config)
 
     // #then xfabric-orchestrator uses Claude (OR logic - at least one provider available)
-    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json")
+    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/xfabric/assets/xfabric-agents.schema.json")
     expect(result.agents).toBeDefined()
     expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"].model).toBe("anthropic/claude-opus-4-5")
   })
@@ -319,7 +319,7 @@ describe("generateOmoConfig - model fallback system", () => {
     const result = generateOmoConfig(config)
 
     // #then xfabric-orchestrator is omitted (requires all fallback providers)
-    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json")
+    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/xfabric/assets/xfabric-agents.schema.json")
     expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"]).toBeUndefined()
   })
 

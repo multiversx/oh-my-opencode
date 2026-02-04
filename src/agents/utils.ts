@@ -304,7 +304,7 @@ export async function createBuiltinAgents(
      const isPrimaryAgent = isFactory(source) && source.mode === "primary"
 
     const resolution = applyModelResolution({
-      uiSelectedModel: isPrimaryAgent ? uiSelectedModel : undefined,
+      uiSelectedModel: (isPrimaryAgent && !override?.model) ? uiSelectedModel : undefined,
       userModel: override?.model,
       requirement,
       availableModels,
@@ -356,7 +356,7 @@ export async function createBuiltinAgents(
 
    if (!disabledAgents.includes("xfabric-orchestrator") && meetsOrchestratorAnyModelRequirement) {
     let orchestratorResolution = applyModelResolution({
-      uiSelectedModel,
+      uiSelectedModel: orchestratorOverride?.model ? undefined : uiSelectedModel,
       userModel: orchestratorOverride?.model,
       requirement: orchestratorRequirement,
       availableModels,
@@ -454,7 +454,7 @@ export async function createBuiltinAgents(
       const executorRequirement = AGENT_MODEL_REQUIREMENTS["xfabric-executor"]
 
       const executorResolution = applyModelResolution({
-        uiSelectedModel,
+        uiSelectedModel: executorOverride?.model ? undefined : uiSelectedModel,
         userModel: executorOverride?.model,
         requirement: executorRequirement,
         availableModels,
