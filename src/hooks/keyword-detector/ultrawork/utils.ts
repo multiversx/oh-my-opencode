@@ -2,7 +2,7 @@
  * Agent/model detection utilities for ultrawork message routing.
  *
  * Routing logic:
- * 1. Planner agents (prometheus, plan) → planner.ts
+ * 1. Planner agents (xfabric-planner, plan) → planner.ts
  * 2. GPT 5.2 models → gpt5.2.ts
  * 3. Everything else (Claude, etc.) → default.ts
  */
@@ -14,7 +14,7 @@
 export function isPlannerAgent(agentName?: string): boolean {
   if (!agentName) return false
   const lowerName = agentName.toLowerCase()
-  return lowerName.includes("prometheus") || lowerName.includes("planner") || lowerName === "plan"
+  return lowerName.includes("xfabric-planner") || lowerName.includes("planner") || lowerName === "plan"
 }
 
 /**

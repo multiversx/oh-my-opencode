@@ -1,4 +1,5 @@
 export {
+  XFabricAgentsConfigSchema,
   OhMyOpenCodeConfigSchema,
   AgentOverrideConfigSchema,
   AgentOverridesSchema,
@@ -6,6 +7,7 @@ export {
   AgentNameSchema,
   HookNameSchema,
   BuiltinCommandNameSchema,
+  OrchestratorAgentConfigSchema,
   SisyphusAgentConfigSchema,
   ExperimentalConfigSchema,
   RalphLoopConfigSchema,
@@ -14,6 +16,7 @@ export {
 } from "./schema"
 
 export type {
+  XFabricAgentsConfig,
   OhMyOpenCodeConfig,
   AgentOverrideConfig,
   AgentOverrides,
@@ -21,12 +24,15 @@ export type {
   AgentName,
   HookName,
   BuiltinCommandName,
+  OrchestratorAgentConfig,
   SisyphusAgentConfig,
   ExperimentalConfig,
   DynamicContextPruningConfig,
   RalphLoopConfig,
   TmuxConfig,
   TmuxLayout,
+  OrchestratorConfig,
+  OrchestratorTasksConfig,
   SisyphusConfig,
   SisyphusTasksConfig,
 } from "./schema"

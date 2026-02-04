@@ -13,11 +13,11 @@ const EXPLORATION_AGENT_DENYLIST: Record<string, boolean> = {
 }
 
 const AGENT_RESTRICTIONS: Record<string, Record<string, boolean>> = {
-  explore: EXPLORATION_AGENT_DENYLIST,
+  "xfabric-explorer": EXPLORATION_AGENT_DENYLIST,
 
-  librarian: EXPLORATION_AGENT_DENYLIST,
+  "xfabric-researcher": EXPLORATION_AGENT_DENYLIST,
 
-  oracle: {
+  "xfabric-advisor": {
     write: false,
     edit: false,
     task: false,
@@ -25,25 +25,25 @@ const AGENT_RESTRICTIONS: Record<string, Record<string, boolean>> = {
     call_omo_agent: false,
   },
 
-  metis: {
+  "xfabric-consultant": {
     write: false,
     edit: false,
     task: false,
     delegate_task: false,
   },
 
-  momus: {
+  "xfabric-reviewer": {
     write: false,
     edit: false,
     task: false,
     delegate_task: false,
   },
 
-  "multimodal-looker": {
+  "xfabric-viewer": {
     read: true,
   },
 
-  "sisyphus-junior": {
+  "xfabric-worker": {
     task: false,
     delegate_task: false,
   },

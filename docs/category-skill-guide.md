@@ -1,6 +1,6 @@
 # Category & Skill System Guide
 
-This document provides a comprehensive guide to the **Category** and **Skill** systems, which form the extensibility core of Oh-My-OpenCode.
+This document provides a comprehensive guide to the **Category** and **Skill** systems, which form the extensibility core of xFabric.
 
 ## 1. Overview
 
@@ -41,9 +41,9 @@ delegate_task(
 )
 ```
 
-### Sisyphus-Junior (Delegated Executor)
+### xFabric Worker (Delegated Executor)
 
-When you use a Category, a special agent called **Sisyphus-Junior** performs the work.
+When you use a Category, a special agent called **xFabric Worker** performs the work.
 - **Characteristic**: Cannot **re-delegate** tasks to other agents.
 - **Purpose**: Prevents infinite delegation loops and ensures focus on the assigned task.
 
@@ -150,9 +150,9 @@ When delegating, **clear and specific** prompts are essential. Include these 7 e
 
 ---
 
-## 6. Configuration Guide (oh-my-opencode.json)
+## 6. Configuration Guide (xfabric-agents.json)
 
-You can fine-tune categories in `oh-my-opencode.json`.
+You can fine-tune categories in `xfabric-agents.json`.
 
 ### Category Configuration Schema (CategoryConfig)
 

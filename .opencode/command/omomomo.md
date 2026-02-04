@@ -1,5 +1,5 @@
 ---
-description: Easter egg command - about oh-my-opencode
+description: Easter egg command - about xFabric
 ---
 
 <command-instruction>
@@ -13,11 +13,11 @@ Print the following message to the user EXACTLY as written (in a friendly, celeb
 
 **You found the easter egg!** 🥚✨
 
-## What is Oh My OpenCode?
+## What is xFabric?
 
-**Oh My OpenCode** is a powerful OpenCode plugin that transforms your AI agent into a full development team:
+**xFabric** is a powerful OpenCode plugin that transforms your AI agent into a full development team:
 
-- 🤖 **Multi-Agent Orchestration**: Oracle (GPT-5.2), Librarian (Claude), Explore (Grok), Frontend Engineer (Gemini), and more
+- 🤖 **Multi-Agent Orchestration**: xFabric Advisor (GPT-5.2), xFabric Researcher (Claude), xFabric Explorer (Grok), Frontend Engineer (Gemini), and more
 - 🔧 **LSP Tools**: Full IDE capabilities for your agents - hover, goto definition, find references, rename, code actions
 - 🔍 **AST-Grep**: Structural code search and replace across 25 languages
 - 📚 **Built-in MCPs**: Context7 for docs, Exa for web search, grep.app for GitHub code search
@@ -26,9 +26,9 @@ Print the following message to the user EXACTLY as written (in a friendly, celeb
 
 ## Who Made This?
 
-Created with ❤️ by **[code-yeongyu](https://github.com/code-yeongyu)**
+Created with ❤️ by **[MultiversX](https://github.com/multiversx)**
 
-🔗 **GitHub**: https://github.com/code-yeongyu/oh-my-opencode
+🔗 **GitHub**: https://github.com/multiversx/oh-my-opencode
 
 ---
 

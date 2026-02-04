@@ -1,5 +1,5 @@
 import { createBuiltinAgents } from "../agents";
-import { createSisyphusJuniorAgentWithOverrides } from "../agents/sisyphus-junior";
+import { createXfabricWorkerAgentWithOverrides } from "../agents/xfabric-worker";
 import {
   loadUserCommands,
   loadProjectCommands,
@@ -30,7 +30,7 @@ import { getOpenCodeConfigPaths } from "../shared/opencode-config-dir";
 import { migrateAgentConfig } from "../shared/permission-compat";
 import { AGENT_NAME_MAP } from "../shared/migration";
 import { AGENT_MODEL_REQUIREMENTS } from "../shared/model-requirements";
-import { PROMETHEUS_SYSTEM_PROMPT, PROMETHEUS_PERMISSION } from "../agents/prometheus";
+import { XFABRIC_PLANNER_SYSTEM_PROMPT, XFABRIC_PLANNER_PERMISSION } from "../agents/xfabric-planner";
 import { DEFAULT_CATEGORIES } from "../tools/delegate-task/constants";
 import type { ModelCacheState } from "../plugin-state";
 import type { CategoryConfig } from "../config/schema";
@@ -48,7 +48,7 @@ export function resolveCategoryConfig(
   return userCategories?.[categoryName] ?? DEFAULT_CATEGORIES[categoryName];
 }
 
-const CORE_AGENT_ORDER = ["sisyphus", "hephaestus", "prometheus", "atlas"] as const;
+const CORE_AGENT_ORDER = ["xfabric-orchestrator", "xfabric-builder", "xfabric-planner", "xfabric-executor"] as const;
 
 function reorderAgentsByPriority(agents: Record<string, unknown>): Record<string, unknown> {
   const ordered: Record<string, unknown> = {};
@@ -191,7 +191,7 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
       ])
     );
 
-    const isSisyphusEnabled = pluginConfig.sisyphus_agent?.disabled !== true;
+    const isOrchestratorEnabled = pluginConfig.sisyphus_agent?.disabled !== true;
     const builderEnabled =
       pluginConfig.sisyphus_agent?.default_builder_enabled ?? false;
     const plannerEnabled =
@@ -205,23 +205,23 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
     > & {
       build?: Record<string, unknown>;
       plan?: Record<string, unknown>;
-      explore?: { tools?: Record<string, unknown> };
-      librarian?: { tools?: Record<string, unknown> };
-      "multimodal-looker"?: { tools?: Record<string, unknown> };
-      atlas?: { tools?: Record<string, unknown> };
-      sisyphus?: { tools?: Record<string, unknown> };
+      "xfabric-explorer"?: { tools?: Record<string, unknown> };
+      "xfabric-researcher"?: { tools?: Record<string, unknown> };
+      "xfabric-viewer"?: { tools?: Record<string, unknown> };
+      "xfabric-executor"?: { tools?: Record<string, unknown> };
+      "xfabric-orchestrator"?: { tools?: Record<string, unknown> };
     };
     const configAgent = config.agent as AgentConfig | undefined;
 
-    if (isSisyphusEnabled && builtinAgents.sisyphus) {
-      (config as { default_agent?: string }).default_agent = "sisyphus";
+    if (isOrchestratorEnabled && builtinAgents["xfabric-orchestrator"]) {
+      (config as { default_agent?: string }).default_agent = "xfabric-orchestrator";
 
       const agentConfig: Record<string, unknown> = {
-        sisyphus: builtinAgents.sisyphus,
+        "xfabric-orchestrator": builtinAgents["xfabric-orchestrator"],
       };
 
-      agentConfig["sisyphus-junior"] = createSisyphusJuniorAgentWithOverrides(
-        pluginConfig.agents?.["sisyphus-junior"],
+      agentConfig["xfabric-worker"] = createXfabricWorkerAgentWithOverrides(
+        pluginConfig.agents?.["xfabric-worker"],
         config.model as string | undefined
       );
 
@@ -244,8 +244,8 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
       }
 
       if (plannerEnabled) {
-        const prometheusOverride =
-          pluginConfig.agents?.["prometheus"] as
+        const plannerOverride =
+          pluginConfig.agents?.["xfabric-planner"] as
             | (Record<string, unknown> & {
                 category?: string
                 model?: string
@@ -259,21 +259,21 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
               })
             | undefined;
 
-        const categoryConfig = prometheusOverride?.category
+        const categoryConfig = plannerOverride?.category
           ? resolveCategoryConfig(
-              prometheusOverride.category,
+              plannerOverride.category,
               pluginConfig.categories
             )
           : undefined;
 
-        const prometheusRequirement = AGENT_MODEL_REQUIREMENTS["prometheus"];
+        const plannerRequirement = AGENT_MODEL_REQUIREMENTS["xfabric-planner"];
         const connectedProviders = readConnectedProvidersCache();
         // IMPORTANT: Do NOT pass ctx.client to fetchAvailableModels during plugin initialization.
         // Calling client API (e.g., client.provider.list()) from config handler causes deadlock:
         // - Plugin init waits for server response
         // - Server waits for plugin init to complete before handling requests
         // Use cache-only mode instead. If cache is unavailable, fallback chain uses first model.
-        // See: https://github.com/code-yeongyu/oh-my-opencode/issues/1301
+        // See: https://github.com/multiversx/oh-my-opencode/issues/1301
         const availableModels = await fetchAvailableModels(undefined, {
           connectedProviders: connectedProviders ?? undefined,
         });
@@ -281,32 +281,32 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
         const modelResolution = resolveModelPipeline({
           intent: {
             uiSelectedModel: currentModel,
-            userModel: prometheusOverride?.model ?? categoryConfig?.model,
+            userModel: plannerOverride?.model ?? categoryConfig?.model,
           },
           constraints: { availableModels },
           policy: {
-            fallbackChain: prometheusRequirement?.fallbackChain,
+            fallbackChain: plannerRequirement?.fallbackChain,
             systemDefaultModel: undefined,
           },
         });
         const resolvedModel = modelResolution?.model;
         const resolvedVariant = modelResolution?.variant;
 
-        const variantToUse = prometheusOverride?.variant ?? resolvedVariant;
-        const reasoningEffortToUse = prometheusOverride?.reasoningEffort ?? categoryConfig?.reasoningEffort;
-        const textVerbosityToUse = prometheusOverride?.textVerbosity ?? categoryConfig?.textVerbosity;
-        const thinkingToUse = prometheusOverride?.thinking ?? categoryConfig?.thinking;
-        const temperatureToUse = prometheusOverride?.temperature ?? categoryConfig?.temperature;
-        const topPToUse = prometheusOverride?.top_p ?? categoryConfig?.top_p;
-        const maxTokensToUse = prometheusOverride?.maxTokens ?? categoryConfig?.maxTokens;
-        const prometheusBase = {
-          name: "prometheus",
+        const variantToUse = plannerOverride?.variant ?? resolvedVariant;
+        const reasoningEffortToUse = plannerOverride?.reasoningEffort ?? categoryConfig?.reasoningEffort;
+        const textVerbosityToUse = plannerOverride?.textVerbosity ?? categoryConfig?.textVerbosity;
+        const thinkingToUse = plannerOverride?.thinking ?? categoryConfig?.thinking;
+        const temperatureToUse = plannerOverride?.temperature ?? categoryConfig?.temperature;
+        const topPToUse = plannerOverride?.top_p ?? categoryConfig?.top_p;
+        const maxTokensToUse = plannerOverride?.maxTokens ?? categoryConfig?.maxTokens;
+        const plannerBase = {
+          name: "xfabric-planner",
           ...(resolvedModel ? { model: resolvedModel } : {}),
           ...(variantToUse ? { variant: variantToUse } : {}),
           mode: "all" as const,
-          prompt: PROMETHEUS_SYSTEM_PROMPT,
-          permission: PROMETHEUS_PERMISSION,
-          description: `${configAgent?.plan?.description ?? "Plan agent"} (Prometheus - OhMyOpenCode)`,
+          prompt: XFABRIC_PLANNER_SYSTEM_PROMPT,
+          permission: XFABRIC_PLANNER_PERMISSION,
+          description: `${configAgent?.plan?.description ?? "Plan agent"} (xFabric Planner)`,
           color: (configAgent?.plan?.color as string) ?? "#FF5722", // Deep Orange - Fire/Flame theme
           ...(temperatureToUse !== undefined ? { temperature: temperatureToUse } : {}),
           ...(topPToUse !== undefined ? { top_p: topPToUse } : {}),
@@ -321,18 +321,18 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
             : {}),
         };
 
-        // Properly handle prompt_append for Prometheus
+        // Properly handle prompt_append for xfabric-planner
         // Extract prompt_append and append it to prompt instead of shallow spread
-        // Fixes: https://github.com/code-yeongyu/oh-my-opencode/issues/723
-        if (prometheusOverride) {
-          const { prompt_append, ...restOverride } = prometheusOverride as Record<string, unknown> & { prompt_append?: string };
-          const merged = { ...prometheusBase, ...restOverride };
+        // Fixes: https://github.com/multiversx/oh-my-opencode/issues/723
+        if (plannerOverride) {
+          const { prompt_append, ...restOverride } = plannerOverride as Record<string, unknown> & { prompt_append?: string };
+          const merged = { ...plannerBase, ...restOverride };
           if (prompt_append && merged.prompt) {
             merged.prompt = merged.prompt + "\n" + prompt_append;
           }
-          agentConfig["prometheus"] = merged;
+          agentConfig["xfabric-planner"] = merged;
         } else {
-          agentConfig["prometheus"] = prometheusBase;
+          agentConfig["xfabric-planner"] = plannerBase;
         }
       }
 
@@ -342,9 +342,9 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
             .filter(([key]) => {
               if (key === "build") return false;
               if (key === "plan" && shouldDemotePlan) return false;
-              // Filter out agents that oh-my-opencode provides to prevent
-              // OpenCode defaults from overwriting user config in oh-my-opencode.json
-              // See: https://github.com/code-yeongyu/oh-my-opencode/issues/472
+              // Filter out agents that xfabric-agents provides to prevent
+              // OpenCode defaults from overwriting user config in xfabric-agents.json
+              // See: https://github.com/multiversx/oh-my-opencode/issues/472
               if (key in builtinAgents) return false;
               return true;
             })
@@ -367,7 +367,7 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
       config.agent = {
         ...agentConfig,
         ...Object.fromEntries(
-          Object.entries(builtinAgents).filter(([k]) => k !== "sisyphus")
+          Object.entries(builtinAgents).filter(([k]) => k !== "xfabric-orchestrator")
         ),
         ...userAgents,
         ...projectAgents,
@@ -409,32 +409,32 @@ export function createConfigHandler(deps: ConfigHandlerDeps) {
     const isCliRunMode = process.env.OPENCODE_CLI_RUN_MODE === "true";
     const questionPermission = isCliRunMode ? "deny" : "allow";
     
-    if (agentResult.librarian) {
-      const agent = agentResult.librarian as AgentWithPermission;
+    if (agentResult["xfabric-researcher"]) {
+      const agent = agentResult["xfabric-researcher"] as AgentWithPermission;
       agent.permission = { ...agent.permission, "grep_app_*": "allow" };
     }
-    if (agentResult["multimodal-looker"]) {
-      const agent = agentResult["multimodal-looker"] as AgentWithPermission;
+    if (agentResult["xfabric-viewer"]) {
+      const agent = agentResult["xfabric-viewer"] as AgentWithPermission;
       agent.permission = { ...agent.permission, task: "deny", look_at: "deny" };
     }
-    if (agentResult["atlas"]) {
-      const agent = agentResult["atlas"] as AgentWithPermission;
+    if (agentResult["xfabric-executor"]) {
+      const agent = agentResult["xfabric-executor"] as AgentWithPermission;
       agent.permission = { ...agent.permission, task: "deny", call_omo_agent: "deny", delegate_task: "allow", "task_*": "allow", teammate: "allow" };
     }
-    if (agentResult.sisyphus) {
-      const agent = agentResult.sisyphus as AgentWithPermission;
+    if (agentResult["xfabric-orchestrator"]) {
+      const agent = agentResult["xfabric-orchestrator"] as AgentWithPermission;
       agent.permission = { ...agent.permission, call_omo_agent: "deny", delegate_task: "allow", question: questionPermission, "task_*": "allow", teammate: "allow" };
     }
-    if (agentResult.hephaestus) {
-      const agent = agentResult.hephaestus as AgentWithPermission;
+    if (agentResult["xfabric-builder"]) {
+      const agent = agentResult["xfabric-builder"] as AgentWithPermission;
       agent.permission = { ...agent.permission, call_omo_agent: "deny", delegate_task: "allow", question: questionPermission };
     }
-    if (agentResult["prometheus"]) {
-      const agent = agentResult["prometheus"] as AgentWithPermission;
+    if (agentResult["xfabric-planner"]) {
+      const agent = agentResult["xfabric-planner"] as AgentWithPermission;
       agent.permission = { ...agent.permission, call_omo_agent: "deny", delegate_task: "allow", question: questionPermission, "task_*": "allow", teammate: "allow" };
     }
-    if (agentResult["sisyphus-junior"]) {
-      const agent = agentResult["sisyphus-junior"] as AgentWithPermission;
+    if (agentResult["xfabric-worker"]) {
+      const agent = agentResult["xfabric-worker"] as AgentWithPermission;
       agent.permission = { ...agent.permission, delegate_task: "allow", "task_*": "allow", teammate: "allow" };
     }
 

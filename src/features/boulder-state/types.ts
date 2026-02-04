@@ -1,8 +1,8 @@
 /**
  * Boulder State Types
  *
- * Manages the active work plan state for Sisyphus orchestrator.
- * Named after Sisyphus's boulder - the eternal task that must be rolled.
+ * Manages the active work plan state for xFabric Orchestrator.
+ * Tracks the current task being worked on across sessions.
  */
 
 export interface BoulderState {

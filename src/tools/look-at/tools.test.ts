@@ -134,7 +134,7 @@ describe("look-at tool", () => {
       const toolContext: ToolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         directory: "/project",
         worktree: "/project",
         abort: new AbortController().signal,
@@ -149,7 +149,7 @@ describe("look-at tool", () => {
 
       expect(result).toContain("Error: Failed to analyze")
       expect(result).toContain("malformed response")
-      expect(result).toContain("multimodal-looker")
+      expect(result).toContain("xfabric-viewer")
       expect(result).toContain("image/png")
     })
 
@@ -176,7 +176,7 @@ describe("look-at tool", () => {
       const toolContext: ToolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         directory: "/project",
         worktree: "/project",
         abort: new AbortController().signal,
@@ -195,10 +195,10 @@ describe("look-at tool", () => {
   })
 
   describe("createLookAt model passthrough", () => {
-    // given multimodal-looker agent has resolved model info
+    // given xfabric-viewer agent has resolved model info
     // when LookAt tool executed
     // then model info should be passed to session.prompt
-    test("passes multimodal-looker model to session.prompt when available", async () => {
+    test("passes xfabric-viewer model to session.prompt when available", async () => {
       let promptBody: any
 
       const mockClient = {
@@ -206,7 +206,7 @@ describe("look-at tool", () => {
           agents: async () => ({
             data: [
               {
-                name: "multimodal-looker",
+                name: "xfabric-viewer",
                 mode: "subagent",
                 model: { providerID: "google", modelID: "gemini-3-flash" },
               },
@@ -236,7 +236,7 @@ describe("look-at tool", () => {
       const toolContext: ToolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         directory: "/project",
         worktree: "/project",
         abort: new AbortController().signal,
@@ -290,7 +290,7 @@ describe("look-at tool", () => {
       const toolContext: ToolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         directory: "/project",
         worktree: "/project",
         abort: new AbortController().signal,
@@ -343,7 +343,7 @@ describe("look-at tool", () => {
       const toolContext: ToolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         directory: "/project",
         worktree: "/project",
         abort: new AbortController().signal,

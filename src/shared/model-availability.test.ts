@@ -620,7 +620,7 @@ describe("fetchAvailableModels with provider-models cache (whitelist-filtered)",
 	})
 
 	function writeProviderModelsCache(data: { models: Record<string, string[]>; connected: string[] }) {
-		const cacheDir = join(tempDir, "oh-my-opencode")
+		const cacheDir = join(tempDir, "xfabric-agents")
 		require("fs").mkdirSync(cacheDir, { recursive: true })
 		writeFileSync(join(cacheDir, "provider-models.json"), JSON.stringify({
 			...data,

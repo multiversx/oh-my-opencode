@@ -2,33 +2,33 @@
 
 exports[`generateModelConfig no providers available returns ULTIMATE_FALLBACK for all agents and categories when no providers 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
       "model": "opencode/glm-4.7-free",
     },
-    "explore": {
+    "xfabric-builder": {
       "model": "opencode/glm-4.7-free",
     },
-    "hephaestus": {
+    "xfabric-consultant": {
       "model": "opencode/glm-4.7-free",
     },
-    "librarian": {
+    "xfabric-executor": {
       "model": "opencode/glm-4.7-free",
     },
-    "metis": {
+    "xfabric-explorer": {
       "model": "opencode/glm-4.7-free",
     },
-    "momus": {
+    "xfabric-planner": {
       "model": "opencode/glm-4.7-free",
     },
-    "multimodal-looker": {
+    "xfabric-researcher": {
       "model": "opencode/glm-4.7-free",
     },
-    "oracle": {
+    "xfabric-reviewer": {
       "model": "opencode/glm-4.7-free",
     },
-    "prometheus": {
+    "xfabric-viewer": {
       "model": "opencode/glm-4.7-free",
     },
   },
@@ -63,39 +63,39 @@ exports[`generateModelConfig no providers available returns ULTIMATE_FALLBACK fo
 
 exports[`generateModelConfig single native provider uses Claude models when only Claude is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-consultant": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-executor": {
       "model": "anthropic/claude-sonnet-4-5",
     },
-    "explore": {
+    "xfabric-explorer": {
       "model": "anthropic/claude-haiku-4-5",
     },
-    "librarian": {
+    "xfabric-orchestrator": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
       "model": "anthropic/claude-sonnet-4-5",
     },
-    "metis": {
+    "xfabric-reviewer": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "momus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "anthropic/claude-haiku-4-5",
-    },
-    "oracle": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "prometheus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "sisyphus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
     },
   },
   "categories": {
@@ -125,39 +125,39 @@ exports[`generateModelConfig single native provider uses Claude models when only
 
 exports[`generateModelConfig single native provider uses Claude models with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-consultant": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-executor": {
       "model": "anthropic/claude-sonnet-4-5",
     },
-    "explore": {
+    "xfabric-explorer": {
       "model": "anthropic/claude-haiku-4-5",
     },
-    "librarian": {
+    "xfabric-orchestrator": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
       "model": "anthropic/claude-sonnet-4-5",
     },
-    "metis": {
+    "xfabric-reviewer": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "momus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "anthropic/claude-haiku-4-5",
-    },
-    "oracle": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "prometheus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "sisyphus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
     },
   },
   "categories": {
@@ -188,39 +188,39 @@ exports[`generateModelConfig single native provider uses Claude models with isMa
 
 exports[`generateModelConfig single native provider uses OpenAI models when only OpenAI is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
+      "variant": "high",
     },
-    "explore": {
-      "model": "opencode/gpt-5-nano",
-    },
-    "hephaestus": {
+    "xfabric-builder": {
       "model": "openai/gpt-5.2-codex",
       "variant": "medium",
     },
-    "librarian": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "metis": {
+    "xfabric-consultant": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "momus": {
+    "xfabric-executor": {
+      "model": "openai/gpt-5.2",
+    },
+    "xfabric-explorer": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "xfabric-planner": {
+      "model": "openai/gpt-5.2",
+      "variant": "high",
+    },
+    "xfabric-researcher": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-reviewer": {
       "model": "openai/gpt-5.2",
       "variant": "medium",
     },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "openai/gpt-5.2",
-    },
-    "oracle": {
-      "model": "openai/gpt-5.2",
-      "variant": "high",
-    },
-    "prometheus": {
-      "model": "openai/gpt-5.2",
-      "variant": "high",
     },
   },
   "categories": {
@@ -255,39 +255,39 @@ exports[`generateModelConfig single native provider uses OpenAI models when only
 
 exports[`generateModelConfig single native provider uses OpenAI models with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
+      "variant": "high",
     },
-    "explore": {
-      "model": "opencode/gpt-5-nano",
-    },
-    "hephaestus": {
+    "xfabric-builder": {
       "model": "openai/gpt-5.2-codex",
       "variant": "medium",
     },
-    "librarian": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "metis": {
+    "xfabric-consultant": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "momus": {
+    "xfabric-executor": {
+      "model": "openai/gpt-5.2",
+    },
+    "xfabric-explorer": {
+      "model": "opencode/gpt-5-nano",
+    },
+    "xfabric-planner": {
+      "model": "openai/gpt-5.2",
+      "variant": "high",
+    },
+    "xfabric-researcher": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-reviewer": {
       "model": "openai/gpt-5.2",
       "variant": "medium",
     },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "openai/gpt-5.2",
-    },
-    "oracle": {
-      "model": "openai/gpt-5.2",
-      "variant": "high",
-    },
-    "prometheus": {
-      "model": "openai/gpt-5.2",
-      "variant": "high",
     },
   },
   "categories": {
@@ -322,34 +322,34 @@ exports[`generateModelConfig single native provider uses OpenAI models with isMa
 
 exports[`generateModelConfig single native provider uses Gemini models when only Gemini is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
+      "model": "google/gemini-3-pro",
+      "variant": "high",
+    },
+    "xfabric-consultant": {
+      "model": "google/gemini-3-pro",
+      "variant": "high",
+    },
+    "xfabric-executor": {
       "model": "google/gemini-3-pro",
     },
-    "explore": {
+    "xfabric-explorer": {
       "model": "opencode/gpt-5-nano",
     },
-    "librarian": {
+    "xfabric-planner": {
+      "model": "google/gemini-3-pro",
+    },
+    "xfabric-researcher": {
       "model": "opencode/glm-4.7-free",
     },
-    "metis": {
+    "xfabric-reviewer": {
       "model": "google/gemini-3-pro",
       "variant": "high",
     },
-    "momus": {
-      "model": "google/gemini-3-pro",
-      "variant": "high",
-    },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "google/gemini-3-flash",
-    },
-    "oracle": {
-      "model": "google/gemini-3-pro",
-      "variant": "high",
-    },
-    "prometheus": {
-      "model": "google/gemini-3-pro",
     },
   },
   "categories": {
@@ -382,34 +382,34 @@ exports[`generateModelConfig single native provider uses Gemini models when only
 
 exports[`generateModelConfig single native provider uses Gemini models with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
+      "model": "google/gemini-3-pro",
+      "variant": "high",
+    },
+    "xfabric-consultant": {
+      "model": "google/gemini-3-pro",
+      "variant": "high",
+    },
+    "xfabric-executor": {
       "model": "google/gemini-3-pro",
     },
-    "explore": {
+    "xfabric-explorer": {
       "model": "opencode/gpt-5-nano",
     },
-    "librarian": {
+    "xfabric-planner": {
+      "model": "google/gemini-3-pro",
+    },
+    "xfabric-researcher": {
       "model": "opencode/glm-4.7-free",
     },
-    "metis": {
+    "xfabric-reviewer": {
       "model": "google/gemini-3-pro",
       "variant": "high",
     },
-    "momus": {
-      "model": "google/gemini-3-pro",
-      "variant": "high",
-    },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "google/gemini-3-flash",
-    },
-    "oracle": {
-      "model": "google/gemini-3-pro",
-      "variant": "high",
-    },
-    "prometheus": {
-      "model": "google/gemini-3-pro",
     },
   },
   "categories": {
@@ -442,43 +442,43 @@ exports[`generateModelConfig single native provider uses Gemini models with isMa
 
 exports[`generateModelConfig all native providers uses preferred models from fallback chains when all natives available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "openai/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "openai/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "google/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "openai/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-reviewer": {
+      "model": "openai/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "google/gemini-3-flash",
     },
   },
   "categories": {
@@ -515,43 +515,43 @@ exports[`generateModelConfig all native providers uses preferred models from fal
 
 exports[`generateModelConfig all native providers uses preferred models with isMax20 flag when all natives available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "openai/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "openai/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "google/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "openai/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-reviewer": {
+      "model": "openai/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "google/gemini-3-flash",
     },
   },
   "categories": {
@@ -589,43 +589,43 @@ exports[`generateModelConfig all native providers uses preferred models with isM
 
 exports[`generateModelConfig fallback providers uses OpenCode Zen models when only OpenCode Zen is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "opencode/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "opencode/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "metis": {
-      "model": "opencode/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "opencode/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "opencode/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "opencode/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "opencode/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "opencode/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "opencode/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "opencode/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "opencode/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-reviewer": {
+      "model": "opencode/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "opencode/gemini-3-flash",
     },
   },
   "categories": {
@@ -662,43 +662,43 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models when on
 
 exports[`generateModelConfig fallback providers uses OpenCode Zen models with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "opencode/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "opencode/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "metis": {
-      "model": "opencode/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "opencode/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "opencode/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "opencode/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "opencode/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "opencode/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "opencode/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "opencode/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "opencode/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-reviewer": {
+      "model": "opencode/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "opencode/gemini-3-flash",
     },
   },
   "categories": {
@@ -736,43 +736,43 @@ exports[`generateModelConfig fallback providers uses OpenCode Zen models with is
 
 exports[`generateModelConfig fallback providers uses GitHub Copilot models when only Copilot is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "explore": {
-      "model": "github-copilot/gpt-5-mini",
-    },
-    "hephaestus": {
-      "model": "github-copilot/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "metis": {
-      "model": "github-copilot/claude-opus-4.5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "github-copilot/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "github-copilot/gemini-3-flash-preview",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "github-copilot/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "github-copilot/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-explorer": {
+      "model": "github-copilot/gpt-5-mini",
+    },
+    "xfabric-orchestrator": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "github-copilot/claude-opus-4.5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-reviewer": {
+      "model": "github-copilot/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "github-copilot/gemini-3-flash-preview",
     },
   },
   "categories": {
@@ -809,43 +809,43 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models when 
 
 exports[`generateModelConfig fallback providers uses GitHub Copilot models with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "explore": {
-      "model": "github-copilot/gpt-5-mini",
-    },
-    "hephaestus": {
-      "model": "github-copilot/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "metis": {
-      "model": "github-copilot/claude-opus-4.5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "github-copilot/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "github-copilot/gemini-3-flash-preview",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "github-copilot/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "github-copilot/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-explorer": {
+      "model": "github-copilot/gpt-5-mini",
+    },
+    "xfabric-orchestrator": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "github-copilot/claude-opus-4.5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-reviewer": {
+      "model": "github-copilot/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "github-copilot/gemini-3-flash-preview",
     },
   },
   "categories": {
@@ -881,36 +881,36 @@ exports[`generateModelConfig fallback providers uses GitHub Copilot models with 
 }
 `;
 
-exports[`generateModelConfig fallback providers uses ZAI model for librarian when only ZAI is available 1`] = `
+exports[`generateModelConfig fallback providers uses ZAI model for xfabric-researcher when only ZAI is available 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
       "model": "opencode/glm-4.7-free",
     },
-    "explore": {
+    "xfabric-consultant": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-executor": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-explorer": {
       "model": "opencode/gpt-5-nano",
     },
-    "librarian": {
+    "xfabric-orchestrator": {
       "model": "zai-coding-plan/glm-4.7",
     },
-    "metis": {
+    "xfabric-planner": {
       "model": "opencode/glm-4.7-free",
     },
-    "momus": {
+    "xfabric-researcher": {
+      "model": "zai-coding-plan/glm-4.7",
+    },
+    "xfabric-reviewer": {
       "model": "opencode/glm-4.7-free",
     },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "zai-coding-plan/glm-4.6v",
-    },
-    "oracle": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "prometheus": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "sisyphus": {
-      "model": "zai-coding-plan/glm-4.7",
     },
   },
   "categories": {
@@ -936,36 +936,36 @@ exports[`generateModelConfig fallback providers uses ZAI model for librarian whe
 }
 `;
 
-exports[`generateModelConfig fallback providers uses ZAI model for librarian with isMax20 flag 1`] = `
+exports[`generateModelConfig fallback providers uses ZAI model for xfabric-researcher with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
       "model": "opencode/glm-4.7-free",
     },
-    "explore": {
+    "xfabric-consultant": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-executor": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-explorer": {
       "model": "opencode/gpt-5-nano",
     },
-    "librarian": {
+    "xfabric-orchestrator": {
       "model": "zai-coding-plan/glm-4.7",
     },
-    "metis": {
+    "xfabric-planner": {
       "model": "opencode/glm-4.7-free",
     },
-    "momus": {
+    "xfabric-researcher": {
+      "model": "zai-coding-plan/glm-4.7",
+    },
+    "xfabric-reviewer": {
       "model": "opencode/glm-4.7-free",
     },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "zai-coding-plan/glm-4.6v",
-    },
-    "oracle": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "prometheus": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "sisyphus": {
-      "model": "zai-coding-plan/glm-4.7",
     },
   },
   "categories": {
@@ -993,43 +993,43 @@ exports[`generateModelConfig fallback providers uses ZAI model for librarian wit
 
 exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen combination 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "opencode/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "opencode/glm-4.7-free",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "opencode/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "opencode/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "opencode/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "opencode/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "opencode/glm-4.7-free",
+    },
+    "xfabric-reviewer": {
+      "model": "opencode/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "opencode/gemini-3-flash",
     },
   },
   "categories": {
@@ -1066,43 +1066,43 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + OpenCode Zen
 
 exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot combination 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "explore": {
-      "model": "github-copilot/gpt-5-mini",
-    },
-    "hephaestus": {
-      "model": "openai/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "github-copilot/claude-sonnet-4.5",
-    },
-    "metis": {
-      "model": "github-copilot/claude-opus-4.5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "openai/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "github-copilot/gemini-3-flash-preview",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "openai/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-explorer": {
+      "model": "github-copilot/gpt-5-mini",
+    },
+    "xfabric-orchestrator": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "github-copilot/claude-opus-4.5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "github-copilot/claude-sonnet-4.5",
+    },
+    "xfabric-reviewer": {
+      "model": "openai/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "github-copilot/gemini-3-flash-preview",
     },
   },
   "categories": {
@@ -1137,41 +1137,41 @@ exports[`generateModelConfig mixed provider scenarios uses OpenAI + Copilot comb
 }
 `;
 
-exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combination (librarian uses ZAI) 1`] = `
+exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combination (xfabric-researcher uses ZAI) 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
+    "xfabric-advisor": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-consultant": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-executor": {
       "model": "anthropic/claude-sonnet-4-5",
     },
-    "explore": {
+    "xfabric-explorer": {
       "model": "anthropic/claude-haiku-4-5",
     },
-    "librarian": {
+    "xfabric-orchestrator": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
       "model": "zai-coding-plan/glm-4.7",
     },
-    "metis": {
+    "xfabric-reviewer": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "momus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "multimodal-looker": {
+    "xfabric-viewer": {
       "model": "zai-coding-plan/glm-4.6v",
-    },
-    "oracle": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "prometheus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "sisyphus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
     },
   },
   "categories": {
@@ -1199,41 +1199,41 @@ exports[`generateModelConfig mixed provider scenarios uses Claude + ZAI combinat
 }
 `;
 
-exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combination (explore uses Gemini) 1`] = `
+exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combination (xfabric-explorer uses Gemini) 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "librarian": {
-      "model": "anthropic/claude-sonnet-4-5",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "multimodal-looker": {
-      "model": "google/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "google/gemini-3-pro",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "anthropic/claude-sonnet-4-5",
+    },
+    "xfabric-reviewer": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-viewer": {
+      "model": "google/gemini-3-flash",
     },
   },
   "categories": {
@@ -1266,43 +1266,43 @@ exports[`generateModelConfig mixed provider scenarios uses Gemini + Claude combi
 
 exports[`generateModelConfig mixed provider scenarios uses all fallback providers together 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "opencode/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "github-copilot/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "zai-coding-plan/glm-4.7",
-    },
-    "metis": {
-      "model": "github-copilot/claude-opus-4.5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "github-copilot/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "github-copilot/gemini-3-flash-preview",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "github-copilot/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "github-copilot/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "opencode/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "github-copilot/claude-opus-4.5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "github-copilot/claude-opus-4.5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "zai-coding-plan/glm-4.7",
+    },
+    "xfabric-reviewer": {
+      "model": "github-copilot/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "github-copilot/gemini-3-flash-preview",
     },
   },
   "categories": {
@@ -1339,43 +1339,43 @@ exports[`generateModelConfig mixed provider scenarios uses all fallback provider
 
 exports[`generateModelConfig mixed provider scenarios uses all providers together 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "openai/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "zai-coding-plan/glm-4.7",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "openai/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "google/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "openai/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "zai-coding-plan/glm-4.7",
+    },
+    "xfabric-reviewer": {
+      "model": "openai/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "google/gemini-3-flash",
     },
   },
   "categories": {
@@ -1412,43 +1412,43 @@ exports[`generateModelConfig mixed provider scenarios uses all providers togethe
 
 exports[`generateModelConfig mixed provider scenarios uses all providers with isMax20 flag 1`] = `
 {
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  "$schema": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
   "agents": {
-    "atlas": {
-      "model": "opencode/kimi-k2.5-free",
-    },
-    "explore": {
-      "model": "anthropic/claude-haiku-4-5",
-    },
-    "hephaestus": {
-      "model": "openai/gpt-5.2-codex",
-      "variant": "medium",
-    },
-    "librarian": {
-      "model": "zai-coding-plan/glm-4.7",
-    },
-    "metis": {
-      "model": "anthropic/claude-opus-4-5",
-      "variant": "max",
-    },
-    "momus": {
-      "model": "openai/gpt-5.2",
-      "variant": "medium",
-    },
-    "multimodal-looker": {
-      "model": "google/gemini-3-flash",
-    },
-    "oracle": {
+    "xfabric-advisor": {
       "model": "openai/gpt-5.2",
       "variant": "high",
     },
-    "prometheus": {
+    "xfabric-builder": {
+      "model": "openai/gpt-5.2-codex",
+      "variant": "medium",
+    },
+    "xfabric-consultant": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
     },
-    "sisyphus": {
+    "xfabric-executor": {
+      "model": "opencode/kimi-k2.5-free",
+    },
+    "xfabric-explorer": {
+      "model": "anthropic/claude-haiku-4-5",
+    },
+    "xfabric-orchestrator": {
       "model": "anthropic/claude-opus-4-5",
       "variant": "max",
+    },
+    "xfabric-planner": {
+      "model": "anthropic/claude-opus-4-5",
+      "variant": "max",
+    },
+    "xfabric-researcher": {
+      "model": "zai-coding-plan/glm-4.7",
+    },
+    "xfabric-reviewer": {
+      "model": "openai/gpt-5.2",
+      "variant": "medium",
+    },
+    "xfabric-viewer": {
+      "model": "google/gemini-3-flash",
     },
   },
   "categories": {

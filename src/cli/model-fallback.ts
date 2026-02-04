@@ -38,7 +38,7 @@ export interface GeneratedOmoConfig {
 const ZAI_MODEL = "zai-coding-plan/glm-4.7"
 
 const ULTIMATE_FALLBACK = "opencode/glm-4.7-free"
-const SCHEMA_URL = "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json"
+const SCHEMA_URL = "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json"
 
 function toProviderAvailability(config: InstallConfig): ProviderAvailability {
   return {
@@ -99,8 +99,8 @@ function resolveModelFromChain(
   return null
 }
 
-function getSisyphusFallbackChain(): FallbackEntry[] {
-  return AGENT_MODEL_REQUIREMENTS.sisyphus.fallbackChain
+function getOrchestratorFallbackChain(): FallbackEntry[] {
+  return AGENT_MODEL_REQUIREMENTS["xfabric-orchestrator"].fallbackChain
 }
 
 function isAnyFallbackEntryAvailable(
@@ -138,7 +138,7 @@ export function generateModelConfig(config: InstallConfig): GeneratedOmoConfig {
       $schema: SCHEMA_URL,
       agents: Object.fromEntries(
         Object.entries(AGENT_MODEL_REQUIREMENTS)
-          .filter(([role, req]) => !(role === "sisyphus" && req.requiresAnyModel))
+          .filter(([role, req]) => !(role === "xfabric-orchestrator" && req.requiresAnyModel))
           .map(([role]) => [role, { model: ULTIMATE_FALLBACK }])
       ),
       categories: Object.fromEntries(
@@ -151,12 +151,12 @@ export function generateModelConfig(config: InstallConfig): GeneratedOmoConfig {
   const categories: Record<string, CategoryConfig> = {}
 
   for (const [role, req] of Object.entries(AGENT_MODEL_REQUIREMENTS)) {
-    if (role === "librarian" && avail.zai) {
+    if (role === "xfabric-researcher" && avail.zai) {
       agents[role] = { model: ZAI_MODEL }
       continue
     }
 
-    if (role === "explore") {
+    if (role === "xfabric-explorer") {
       if (avail.native.claude) {
         agents[role] = { model: "anthropic/claude-haiku-4-5" }
       } else if (avail.opencodeZen) {
@@ -169,8 +169,8 @@ export function generateModelConfig(config: InstallConfig): GeneratedOmoConfig {
       continue
     }
 
-    if (role === "sisyphus") {
-      const fallbackChain = getSisyphusFallbackChain()
+    if (role === "xfabric-orchestrator") {
+      const fallbackChain = getOrchestratorFallbackChain()
       if (req.requiresAnyModel && !isAnyFallbackEntryAvailable(fallbackChain, avail)) {
         continue
       }

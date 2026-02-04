@@ -8,7 +8,7 @@ const TEST_STORAGE = ".test-task-tool"
 const TEST_DIR = join(process.cwd(), TEST_STORAGE)
 const TEST_CONFIG = {
   experimental: { task_system: true },
-  sisyphus: {
+  xfabric_orchestrator: {
     tasks: {
       storage_path: TEST_STORAGE,
       claude_code_compat: true,
@@ -174,7 +174,7 @@ describe("task_tool", () => {
       const args = {
         action: "create" as const,
         subject: "Test task",
-        repoURL: "https://github.com/code-yeongyu/oh-my-opencode",
+        repoURL: "https://github.com/multiversx/oh-my-opencode",
       }
 
       //#when
@@ -182,7 +182,7 @@ describe("task_tool", () => {
       const result = JSON.parse(resultStr)
 
       //#then
-      expect(result.task.repoURL).toBe("https://github.com/code-yeongyu/oh-my-opencode")
+      expect(result.task.repoURL).toBe("https://github.com/multiversx/oh-my-opencode")
     })
 
     test("returns result as JSON string with task property", async () => {

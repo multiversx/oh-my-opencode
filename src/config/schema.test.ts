@@ -5,7 +5,7 @@ import {
   BrowserAutomationProviderSchema,
   BuiltinCategoryNameSchema,
   CategoryConfigSchema,
-  OhMyOpenCodeConfigSchema,
+  XFabricAgentsConfigSchema,
 } from "./schema"
 
 describe("disabled_mcps schema", () => {
@@ -16,7 +16,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -32,7 +32,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -48,7 +48,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -64,7 +64,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -80,7 +80,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(false)
@@ -91,7 +91,7 @@ describe("disabled_mcps schema", () => {
     const config = {}
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -107,7 +107,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(false)
@@ -126,7 +126,7 @@ describe("disabled_mcps schema", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
@@ -391,12 +391,12 @@ describe("BuiltinCategoryNameSchema", () => {
   })
 })
 
-describe("Sisyphus-Junior agent override", () => {
-  test("schema accepts agents['Sisyphus-Junior'] and retains the key after parsing", () => {
+describe("xfabric-worker agent override", () => {
+  test("schema accepts agents['xfabric-worker'] and retains the key after parsing", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
+        "xfabric-worker": {
           model: "openai/gpt-5.2",
           temperature: 0.2,
         },
@@ -404,44 +404,44 @@ describe("Sisyphus-Junior agent override", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]).toBeDefined()
-      expect(result.data.agents?.["sisyphus-junior"]?.model).toBe("openai/gpt-5.2")
-      expect(result.data.agents?.["sisyphus-junior"]?.temperature).toBe(0.2)
+      expect(result.data.agents?.["xfabric-worker"]).toBeDefined()
+      expect(result.data.agents?.["xfabric-worker"]?.model).toBe("openai/gpt-5.2")
+      expect(result.data.agents?.["xfabric-worker"]?.temperature).toBe(0.2)
     }
   })
 
-  test("schema accepts sisyphus-junior with prompt_append", () => {
+  test("schema accepts xfabric-worker with prompt_append", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
-          prompt_append: "Additional instructions for sisyphus-junior",
+        "xfabric-worker": {
+          prompt_append: "Additional instructions for xfabric-worker",
         },
       },
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]?.prompt_append).toBe(
-        "Additional instructions for sisyphus-junior"
+      expect(result.data.agents?.["xfabric-worker"]?.prompt_append).toBe(
+        "Additional instructions for xfabric-worker"
       )
     }
   })
 
-  test("schema accepts sisyphus-junior with tools override", () => {
+  test("schema accepts xfabric-worker with tools override", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
+        "xfabric-worker": {
           tools: {
             read: true,
             write: false,
@@ -451,67 +451,67 @@ describe("Sisyphus-Junior agent override", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]?.tools).toEqual({
+      expect(result.data.agents?.["xfabric-worker"]?.tools).toEqual({
         read: true,
         write: false,
       })
     }
   })
 
-  test("schema accepts lowercase agent names (sisyphus, atlas, prometheus)", () => {
+  test("schema accepts agent names (xfabric-orchestrator, xfabric-executor, xfabric-planner)", () => {
     // given
     const config = {
       agents: {
-        sisyphus: {
+        "xfabric-orchestrator": {
           temperature: 0.1,
         },
-        atlas: {
+        "xfabric-executor": {
           temperature: 0.2,
         },
-        prometheus: {
+        "xfabric-planner": {
           temperature: 0.3,
         },
       },
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.sisyphus?.temperature).toBe(0.1)
-      expect(result.data.agents?.atlas?.temperature).toBe(0.2)
-      expect(result.data.agents?.prometheus?.temperature).toBe(0.3)
+      expect(result.data.agents?.["xfabric-orchestrator"]?.temperature).toBe(0.1)
+      expect(result.data.agents?.["xfabric-executor"]?.temperature).toBe(0.2)
+      expect(result.data.agents?.["xfabric-planner"]?.temperature).toBe(0.3)
     }
   })
 
-  test("schema accepts lowercase metis and momus agent names", () => {
+  test("schema accepts xfabric-consultant and xfabric-reviewer agent names", () => {
     // given
     const config = {
       agents: {
-        metis: {
+        "xfabric-consultant": {
           category: "ultrabrain",
         },
-        momus: {
+        "xfabric-reviewer": {
           category: "quick",
         },
       },
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(config)
+    const result = XFabricAgentsConfigSchema.safeParse(config)
 
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.metis?.category).toBe("ultrabrain")
-      expect(result.data.agents?.momus?.category).toBe("quick")
+      expect(result.data.agents?.["xfabric-consultant"]?.category).toBe("ultrabrain")
+      expect(result.data.agents?.["xfabric-reviewer"]?.category).toBe("quick")
     }
   })
 })
@@ -577,7 +577,7 @@ describe("BrowserAutomationConfigSchema", () => {
   })
 })
 
-describe("OhMyOpenCodeConfigSchema - browser_automation_engine", () => {
+describe("XFabricAgentsConfigSchema - browser_automation_engine", () => {
   test("accepts browser_automation_engine config", () => {
     // given
     const input = {
@@ -587,7 +587,7 @@ describe("OhMyOpenCodeConfigSchema - browser_automation_engine", () => {
     }
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(input)
+    const result = XFabricAgentsConfigSchema.safeParse(input)
 
     // then
     expect(result.success).toBe(true)
@@ -599,7 +599,7 @@ describe("OhMyOpenCodeConfigSchema - browser_automation_engine", () => {
     const input = {}
 
     // when
-    const result = OhMyOpenCodeConfigSchema.safeParse(input)
+    const result = XFabricAgentsConfigSchema.safeParse(input)
 
     // then
     expect(result.success).toBe(true)

@@ -14,7 +14,7 @@
 ## STRUCTURE
 ```
 hooks/
-├── atlas/                      # Main orchestration (757 lines)
+├── xfabric-executor/            # Main orchestration (757 lines)
 ├── anthropic-context-window-limit-recovery/ # Auto-summarize
 ├── todo-continuation-enforcer.ts # Force TODO completion
 ├── ralph-loop/                 # Self-referential dev loop
@@ -31,7 +31,7 @@ hooks/
 ├── think-mode/                 # Dynamic thinking budget
 ├── keyword-detector/           # ultrawork/search/analyze modes
 ├── background-notification/    # OS notification
-├── prometheus-md-only/         # Planner read-only mode
+├── xfabric-planner-md-only/    # xFabric Planner read-only mode
 ├── agent-usage-reminder/       # Specialized agent hints
 ├── auto-update-checker/        # Plugin update check
 ├── tool-output-truncator.ts    # Prevents context bloat
@@ -39,12 +39,12 @@ hooks/
 ├── delegate-task-retry/        # Retries failed delegations
 ├── interactive-bash-session/   # Tmux session management
 ├── non-interactive-env/        # Non-TTY environment handling
-├── start-work/                 # Sisyphus work session starter
+├── start-work/                 # xFabric Orchestrator work session starter
 ├── task-resume-info/           # Resume info for cancelled tasks
 ├── question-label-truncator/   # Auto-truncates question labels
 ├── category-skill-reminder/    # Reminds of category skills
 ├── empty-task-response-detector.ts # Detects empty responses
-├── sisyphus-junior-notepad/    # Sisyphus Junior notepad
+├── xfabric-worker-notepad/     # xFabric Worker notepad
 ├── stop-continuation-guard/    # Guards stop continuation
 ├── subagent-question-blocker/  # Blocks subagent questions
 └── index.ts                    # Hook aggregation + registration
@@ -61,8 +61,8 @@ hooks/
 
 ## EXECUTION ORDER
 - **UserPromptSubmit**: keywordDetector → claudeCodeHooks → autoSlashCommand → startWork
-- **PreToolUse**: subagentQuestionBlocker → questionLabelTruncator → claudeCodeHooks → nonInteractiveEnv → commentChecker → directoryAgentsInjector → directoryReadmeInjector → rulesInjector → prometheusMdOnly → sisyphusJuniorNotepad → atlasHook
-- **PostToolUse**: claudeCodeHooks → toolOutputTruncator → contextWindowMonitor → commentChecker → directoryAgentsInjector → directoryReadmeInjector → rulesInjector → emptyTaskResponseDetector → agentUsageReminder → interactiveBashSession → editErrorRecovery → delegateTaskRetry → atlasHook → taskResumeInfo
+- **PreToolUse**: subagentQuestionBlocker → questionLabelTruncator → claudeCodeHooks → nonInteractiveEnv → commentChecker → directoryAgentsInjector → directoryReadmeInjector → rulesInjector → xfabricPlannerMdOnly → xfabricWorkerNotepad → xfabricExecutorHook
+- **PostToolUse**: claudeCodeHooks → toolOutputTruncator → contextWindowMonitor → commentChecker → directoryAgentsInjector → directoryReadmeInjector → rulesInjector → emptyTaskResponseDetector → agentUsageReminder → interactiveBashSession → editErrorRecovery → delegateTaskRetry → xfabricExecutorHook → taskResumeInfo
 
 ## HOW TO ADD
 1. Create `src/hooks/name/` with `index.ts` exporting `createMyHook(ctx)`

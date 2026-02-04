@@ -1,15 +1,15 @@
 import type { AgentConfig } from "@opencode-ai/sdk"
 import type { BuiltinAgentName, AgentOverrideConfig, AgentOverrides, AgentFactory, AgentPromptMetadata } from "./types"
 import type { CategoriesConfig, CategoryConfig, GitMasterConfig } from "../config/schema"
-import { createSisyphusAgent } from "./sisyphus"
-import { createOracleAgent, ORACLE_PROMPT_METADATA } from "./oracle"
-import { createLibrarianAgent, LIBRARIAN_PROMPT_METADATA } from "./librarian"
-import { createExploreAgent, EXPLORE_PROMPT_METADATA } from "./explore"
-import { createMultimodalLookerAgent, MULTIMODAL_LOOKER_PROMPT_METADATA } from "./multimodal-looker"
-import { createMetisAgent, metisPromptMetadata } from "./metis"
-import { createAtlasAgent, atlasPromptMetadata } from "./atlas"
-import { createMomusAgent, momusPromptMetadata } from "./momus"
-import { createHephaestusAgent } from "./hephaestus"
+import { createXfabricOrchestratorAgent } from "./xfabric-orchestrator"
+import { createXfabricAdvisorAgent, XFABRIC_ADVISOR_PROMPT_METADATA } from "./xfabric-advisor"
+import { createXfabricResearcherAgent, XFABRIC_RESEARCHER_PROMPT_METADATA } from "./xfabric-researcher"
+import { createXfabricExplorerAgent, XFABRIC_EXPLORER_PROMPT_METADATA } from "./xfabric-explorer"
+import { createXfabricViewerAgent, XFABRIC_VIEWER_PROMPT_METADATA } from "./xfabric-viewer"
+import { createXfabricConsultantAgent, xfabricConsultantPromptMetadata } from "./xfabric-consultant"
+import { createXfabricExecutorAgent, xfabricExecutorPromptMetadata } from "./xfabric-executor"
+import { createXfabricReviewerAgent, xfabricReviewerPromptMetadata } from "./xfabric-reviewer"
+import { createXfabricBuilderAgent } from "./xfabric-builder"
 import type { AvailableAgent, AvailableCategory, AvailableSkill } from "./dynamic-agent-prompt-builder"
 import { deepMerge, fetchAvailableModels, resolveModelPipeline, AGENT_MODEL_REQUIREMENTS, readConnectedProvidersCache, isModelAvailable, isAnyFallbackModelAvailable, migrateAgentConfig } from "../shared"
 import { DEFAULT_CATEGORIES, CATEGORY_DESCRIPTIONS } from "../tools/delegate-task/constants"
@@ -21,31 +21,31 @@ import type { BrowserAutomationProvider } from "../config/schema"
 type AgentSource = AgentFactory | AgentConfig
 
 const agentSources: Record<BuiltinAgentName, AgentSource> = {
-  sisyphus: createSisyphusAgent,
-  hephaestus: createHephaestusAgent,
-  oracle: createOracleAgent,
-  librarian: createLibrarianAgent,
-  explore: createExploreAgent,
-  "multimodal-looker": createMultimodalLookerAgent,
-  metis: createMetisAgent,
-  momus: createMomusAgent,
-  // Note: Atlas is handled specially in createBuiltinAgents()
+  "xfabric-orchestrator": createXfabricOrchestratorAgent,
+  "xfabric-builder": createXfabricBuilderAgent,
+  "xfabric-advisor": createXfabricAdvisorAgent,
+  "xfabric-researcher": createXfabricResearcherAgent,
+  "xfabric-explorer": createXfabricExplorerAgent,
+  "xfabric-viewer": createXfabricViewerAgent,
+  "xfabric-consultant": createXfabricConsultantAgent,
+  "xfabric-reviewer": createXfabricReviewerAgent,
+  // Note: xfabric-executor is handled specially in createBuiltinAgents()
   // because it needs OrchestratorContext, not just a model string
-  atlas: createAtlasAgent as unknown as AgentFactory,
+  "xfabric-executor": createXfabricExecutorAgent as unknown as AgentFactory,
 }
 
 /**
- * Metadata for each agent, used to build Sisyphus's dynamic prompt sections
+ * Metadata for each agent, used to build xfabric-orchestrator's dynamic prompt sections
  * (Delegation Table, Tool Selection, Key Triggers, etc.)
  */
 const agentMetadata: Partial<Record<BuiltinAgentName, AgentPromptMetadata>> = {
-  oracle: ORACLE_PROMPT_METADATA,
-  librarian: LIBRARIAN_PROMPT_METADATA,
-  explore: EXPLORE_PROMPT_METADATA,
-  "multimodal-looker": MULTIMODAL_LOOKER_PROMPT_METADATA,
-  metis: metisPromptMetadata,
-  momus: momusPromptMetadata,
-  atlas: atlasPromptMetadata,
+  "xfabric-advisor": XFABRIC_ADVISOR_PROMPT_METADATA,
+  "xfabric-researcher": XFABRIC_RESEARCHER_PROMPT_METADATA,
+  "xfabric-explorer": XFABRIC_EXPLORER_PROMPT_METADATA,
+  "xfabric-viewer": XFABRIC_VIEWER_PROMPT_METADATA,
+  "xfabric-consultant": xfabricConsultantPromptMetadata,
+  "xfabric-reviewer": xfabricReviewerPromptMetadata,
+  "xfabric-executor": xfabricExecutorPromptMetadata,
 }
 
 function isFactory(source: AgentSource): source is AgentFactory {
@@ -96,7 +96,7 @@ export function buildAgent(
  * Creates OmO-specific environment context (time, timezone, locale).
  * Note: Working directory, platform, and date are already provided by OpenCode's system.ts,
  * so we only include fields that OpenCode doesn't provide to avoid duplication.
- * See: https://github.com/code-yeongyu/oh-my-opencode/issues/379
+ * See: https://github.com/multiversx/oh-my-opencode/issues/379
  */
 export function createEnvContext(): string {
   const now = new Date()
@@ -241,7 +241,7 @@ export async function createBuiltinAgents(
   const connectedProviders = readConnectedProvidersCache()
   // IMPORTANT: Do NOT pass client to fetchAvailableModels during plugin initialization.
   // This function is called from config handler, and calling client API causes deadlock.
-  // See: https://github.com/code-yeongyu/oh-my-opencode/issues/1301
+  // See: https://github.com/multiversx/oh-my-opencode/issues/1301
   const availableModels = await fetchAvailableModels(undefined, {
     connectedProviders: connectedProviders ?? undefined,
   })
@@ -285,9 +285,9 @@ export async function createBuiltinAgents(
    for (const [name, source] of Object.entries(agentSources)) {
      const agentName = name as BuiltinAgentName
 
-     if (agentName === "sisyphus") continue
-     if (agentName === "hephaestus") continue
-     if (agentName === "atlas") continue
+     if (agentName === "xfabric-orchestrator") continue
+     if (agentName === "xfabric-builder") continue
+     if (agentName === "xfabric-executor") continue
      if (disabledAgents.some((name) => name.toLowerCase() === agentName.toLowerCase())) continue
 
      const override = agentOverrides[agentName]
@@ -314,7 +314,7 @@ export async function createBuiltinAgents(
     const { model, variant: resolvedVariant } = resolution
 
     let config = buildAgent(source, model, mergedCategories, gitMasterConfig, browserProvider, disabledSkills)
-    
+
     // Apply resolved variant from model fallback chain
     if (resolvedVariant) {
       config = { ...config, variant: resolvedVariant }
@@ -326,13 +326,13 @@ export async function createBuiltinAgents(
       config = applyCategoryOverride(config, overrideCategory, mergedCategories)
     }
 
-    if (agentName === "librarian") {
+    if (agentName === "xfabric-researcher") {
       config = applyEnvironmentContext(config, directory)
     }
 
     config = applyOverrides(config, override, mergedCategories)
 
-    // Store for later - will be added after sisyphus and hephaestus
+    // Store for later - will be added after xfabric-orchestrator and xfabric-builder
     pendingAgentConfigs.set(name, config)
 
     const metadata = agentMetadata[agentName]
@@ -345,139 +345,139 @@ export async function createBuiltinAgents(
     }
   }
 
-   const sisyphusOverride = agentOverrides["sisyphus"]
-   const sisyphusRequirement = AGENT_MODEL_REQUIREMENTS["sisyphus"]
-   const hasSisyphusExplicitConfig = sisyphusOverride !== undefined
-   const meetsSisyphusAnyModelRequirement =
-     !sisyphusRequirement?.requiresAnyModel ||
-     hasSisyphusExplicitConfig ||
+   const orchestratorOverride = agentOverrides["xfabric-orchestrator"]
+   const orchestratorRequirement = AGENT_MODEL_REQUIREMENTS["xfabric-orchestrator"]
+   const hasOrchestratorExplicitConfig = orchestratorOverride !== undefined
+   const meetsOrchestratorAnyModelRequirement =
+     !orchestratorRequirement?.requiresAnyModel ||
+     hasOrchestratorExplicitConfig ||
      isFirstRunNoCache ||
-     isAnyFallbackModelAvailable(sisyphusRequirement.fallbackChain, availableModels)
+     isAnyFallbackModelAvailable(orchestratorRequirement.fallbackChain, availableModels)
 
-   if (!disabledAgents.includes("sisyphus") && meetsSisyphusAnyModelRequirement) {
-    let sisyphusResolution = applyModelResolution({
+   if (!disabledAgents.includes("xfabric-orchestrator") && meetsOrchestratorAnyModelRequirement) {
+    let orchestratorResolution = applyModelResolution({
       uiSelectedModel,
-      userModel: sisyphusOverride?.model,
-      requirement: sisyphusRequirement,
+      userModel: orchestratorOverride?.model,
+      requirement: orchestratorRequirement,
       availableModels,
       systemDefaultModel,
     })
 
-    if (isFirstRunNoCache && !sisyphusOverride?.model && !uiSelectedModel) {
-      sisyphusResolution = getFirstFallbackModel(sisyphusRequirement)
+    if (isFirstRunNoCache && !orchestratorOverride?.model && !uiSelectedModel) {
+      orchestratorResolution = getFirstFallbackModel(orchestratorRequirement)
     }
 
-    if (sisyphusResolution) {
-      const { model: sisyphusModel, variant: sisyphusResolvedVariant } = sisyphusResolution
+    if (orchestratorResolution) {
+      const { model: orchestratorModel, variant: orchestratorResolvedVariant } = orchestratorResolution
 
-      let sisyphusConfig = createSisyphusAgent(
-        sisyphusModel,
+      let orchestratorConfig = createXfabricOrchestratorAgent(
+        orchestratorModel,
         availableAgents,
         undefined,
         availableSkills,
         availableCategories
       )
 
-      if (sisyphusResolvedVariant) {
-        sisyphusConfig = { ...sisyphusConfig, variant: sisyphusResolvedVariant }
+      if (orchestratorResolvedVariant) {
+        orchestratorConfig = { ...orchestratorConfig, variant: orchestratorResolvedVariant }
       }
 
-      sisyphusConfig = applyOverrides(sisyphusConfig, sisyphusOverride, mergedCategories)
-      sisyphusConfig = applyEnvironmentContext(sisyphusConfig, directory)
+      orchestratorConfig = applyOverrides(orchestratorConfig, orchestratorOverride, mergedCategories)
+      orchestratorConfig = applyEnvironmentContext(orchestratorConfig, directory)
 
-      result["sisyphus"] = sisyphusConfig
+      result["xfabric-orchestrator"] = orchestratorConfig
     }
    }
 
-  if (!disabledAgents.includes("hephaestus")) {
-    const hephaestusOverride = agentOverrides["hephaestus"]
-    const hephaestusRequirement = AGENT_MODEL_REQUIREMENTS["hephaestus"]
-    const hasHephaestusExplicitConfig = hephaestusOverride !== undefined
+  if (!disabledAgents.includes("xfabric-builder")) {
+    const builderOverride = agentOverrides["xfabric-builder"]
+    const builderRequirement = AGENT_MODEL_REQUIREMENTS["xfabric-builder"]
+    const hasBuilderExplicitConfig = builderOverride !== undefined
 
     const hasRequiredModel =
-      !hephaestusRequirement?.requiresModel ||
-      hasHephaestusExplicitConfig ||
+      !builderRequirement?.requiresModel ||
+      hasBuilderExplicitConfig ||
       isFirstRunNoCache ||
-      isAnyFallbackModelAvailable(hephaestusRequirement.fallbackChain, availableModels)
+      isAnyFallbackModelAvailable(builderRequirement.fallbackChain, availableModels)
 
     if (hasRequiredModel) {
-      let hephaestusResolution = applyModelResolution({
-        userModel: hephaestusOverride?.model,
-        requirement: hephaestusRequirement,
+      let builderResolution = applyModelResolution({
+        userModel: builderOverride?.model,
+        requirement: builderRequirement,
         availableModels,
         systemDefaultModel,
       })
 
-      if (isFirstRunNoCache && !hephaestusOverride?.model) {
-        hephaestusResolution = getFirstFallbackModel(hephaestusRequirement)
+      if (isFirstRunNoCache && !builderOverride?.model) {
+        builderResolution = getFirstFallbackModel(builderRequirement)
       }
 
-      if (hephaestusResolution) {
-        const { model: hephaestusModel, variant: hephaestusResolvedVariant } = hephaestusResolution
+      if (builderResolution) {
+        const { model: builderModel, variant: builderResolvedVariant } = builderResolution
 
-        let hephaestusConfig = createHephaestusAgent(
-          hephaestusModel,
+        let builderConfig = createXfabricBuilderAgent(
+          builderModel,
           availableAgents,
           undefined,
           availableSkills,
           availableCategories
         )
 
-        hephaestusConfig = { ...hephaestusConfig, variant: hephaestusResolvedVariant ?? "medium" }
+        builderConfig = { ...builderConfig, variant: builderResolvedVariant ?? "medium" }
 
-        const hepOverrideCategory = (hephaestusOverride as Record<string, unknown> | undefined)?.category as string | undefined
-        if (hepOverrideCategory) {
-          hephaestusConfig = applyCategoryOverride(hephaestusConfig, hepOverrideCategory, mergedCategories)
+        const builderOverrideCategory = (builderOverride as Record<string, unknown> | undefined)?.category as string | undefined
+        if (builderOverrideCategory) {
+          builderConfig = applyCategoryOverride(builderConfig, builderOverrideCategory, mergedCategories)
         }
 
-        if (directory && hephaestusConfig.prompt) {
+        if (directory && builderConfig.prompt) {
           const envContext = createEnvContext()
-          hephaestusConfig = { ...hephaestusConfig, prompt: hephaestusConfig.prompt + envContext }
+          builderConfig = { ...builderConfig, prompt: builderConfig.prompt + envContext }
         }
 
-        if (hephaestusOverride) {
-          hephaestusConfig = mergeAgentConfig(hephaestusConfig, hephaestusOverride)
+        if (builderOverride) {
+          builderConfig = mergeAgentConfig(builderConfig, builderOverride)
         }
 
-        result["hephaestus"] = hephaestusConfig
+        result["xfabric-builder"] = builderConfig
       }
     }
    }
 
-   // Add pending agents after sisyphus and hephaestus to maintain order
+   // Add pending agents after xfabric-orchestrator and xfabric-builder to maintain order
    for (const [name, config] of pendingAgentConfigs) {
      result[name] = config
    }
 
-    if (!disabledAgents.includes("atlas")) {
-      const orchestratorOverride = agentOverrides["atlas"]
-      const atlasRequirement = AGENT_MODEL_REQUIREMENTS["atlas"]
+    if (!disabledAgents.includes("xfabric-executor")) {
+      const executorOverride = agentOverrides["xfabric-executor"]
+      const executorRequirement = AGENT_MODEL_REQUIREMENTS["xfabric-executor"]
 
-      const atlasResolution = applyModelResolution({
+      const executorResolution = applyModelResolution({
         uiSelectedModel,
-        userModel: orchestratorOverride?.model,
-        requirement: atlasRequirement,
+        userModel: executorOverride?.model,
+        requirement: executorRequirement,
         availableModels,
         systemDefaultModel,
       })
-    
-    if (atlasResolution) {
-      const { model: atlasModel, variant: atlasResolvedVariant } = atlasResolution
 
-      let orchestratorConfig = createAtlasAgent({
-        model: atlasModel,
+    if (executorResolution) {
+      const { model: executorModel, variant: executorResolvedVariant } = executorResolution
+
+      let executorConfig = createXfabricExecutorAgent({
+        model: executorModel,
         availableAgents,
         availableSkills,
         userCategories: categories,
       })
 
-      if (atlasResolvedVariant) {
-        orchestratorConfig = { ...orchestratorConfig, variant: atlasResolvedVariant }
+      if (executorResolvedVariant) {
+        executorConfig = { ...executorConfig, variant: executorResolvedVariant }
       }
 
-      orchestratorConfig = applyOverrides(orchestratorConfig, orchestratorOverride, mergedCategories)
+      executorConfig = applyOverrides(executorConfig, executorOverride, mergedCategories)
 
-      result["atlas"] = orchestratorConfig
+      result["xfabric-executor"] = executorConfig
     }
    }
 

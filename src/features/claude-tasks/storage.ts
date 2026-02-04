@@ -6,7 +6,7 @@ import type { z } from "zod"
 import type { OhMyOpenCodeConfig } from "../../config/schema"
 
 export function getTaskDir(config: Partial<OhMyOpenCodeConfig> = {}): string {
-  const tasksConfig = config.sisyphus?.tasks
+  const tasksConfig = config.xfabric_orchestrator?.tasks
   const storagePath = tasksConfig?.storage_path
 
   if (storagePath) {
@@ -26,7 +26,7 @@ export function resolveTaskListId(config: Partial<OhMyOpenCodeConfig> = {}): str
   const envId = process.env.ULTRAWORK_TASK_LIST_ID?.trim()
   if (envId) return sanitizePathSegment(envId)
 
-  const configId = config.sisyphus?.tasks?.task_list_id?.trim()
+  const configId = config.xfabric_orchestrator?.tasks?.task_list_id?.trim()
   if (configId) return sanitizePathSegment(configId)
 
   return sanitizePathSegment(basename(process.cwd()))

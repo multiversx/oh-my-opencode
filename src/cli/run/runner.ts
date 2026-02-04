@@ -10,8 +10,8 @@ const POLL_INTERVAL_MS = 500
 const DEFAULT_TIMEOUT_MS = 0
 const SESSION_CREATE_MAX_RETRIES = 3
 const SESSION_CREATE_RETRY_DELAY_MS = 1000
-const CORE_AGENT_ORDER = ["sisyphus", "hephaestus", "prometheus", "atlas"] as const
-const DEFAULT_AGENT = "sisyphus"
+const CORE_AGENT_ORDER = ["xfabric-orchestrator", "xfabric-builder", "xfabric-planner", "xfabric-executor"] as const
+const DEFAULT_AGENT = "xfabric-orchestrator"
 
 type EnvVars = Record<string, string | undefined>
 
@@ -26,7 +26,7 @@ const normalizeAgentName = (agent?: string): string | undefined => {
 
 const isAgentDisabled = (agent: string, config: OhMyOpenCodeConfig): boolean => {
   const lowered = agent.toLowerCase()
-  if (lowered === "sisyphus" && config.sisyphus_agent?.disabled === true) {
+  if (lowered === "xfabric-orchestrator" && config.sisyphus_agent?.disabled === true) {
     return true
   }
   return (config.disabled_agents ?? []).some(
@@ -136,7 +136,7 @@ export async function run(options: RunOptions): Promise<number> {
 
       for (let attempt = 1; attempt <= SESSION_CREATE_MAX_RETRIES; attempt++) {
         const sessionRes = await client.session.create({
-          body: { title: "oh-my-opencode run" },
+          body: { title: "xfabric-agents run" },
         })
 
         if (sessionRes.error) {

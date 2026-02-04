@@ -1,6 +1,6 @@
 # Manifesto
 
-The principles and philosophy behind Oh My OpenCode.
+The principles and philosophy behind xFabric.
 
 ---
 
@@ -22,7 +22,7 @@ When you find yourself:
 
 ...that's not "human-AI collaboration." That's the AI failing to do its job.
 
-**Oh My OpenCode is built on this premise**: Human intervention during agentic work is fundamentally a wrong signal. If the system is designed correctly, the agent should complete the work without requiring you to babysit it.
+**xFabric is built on this premise**: Human intervention during agentic work is fundamentally a wrong signal. If the system is designed correctly, the agent should complete the work without requiring you to babysit it.
 
 ---
 
@@ -73,11 +73,11 @@ Token efficiency matters. But not at the cost of work quality or human cognitive
 
 Two approaches to achieve this:
 
-### Approach 1: Prometheus (Interview Mode)
+### Approach 1: xFabric Planner (Interview Mode)
 
 You say: "I want to add authentication."
 
-Prometheus:
+xFabric Planner:
 - Researches your codebase to understand existing patterns
 - Asks clarifying questions based on actual findings
 - Surfaces edge cases you hadn't considered
@@ -146,13 +146,13 @@ Human Intent → Agent Execution → Verified Result
           (intervention only on true failure)
 ```
 
-Everything in Oh My OpenCode is designed to make this loop work:
+Everything in xFabric is designed to make this loop work:
 
 | Feature | Purpose |
 |---------|---------|
-| Prometheus | Extract intent through intelligent interview |
-| Metis | Catch ambiguities before they become bugs |
-| Momus | Verify plans are complete before execution |
+| xFabric Planner | Extract intent through intelligent interview |
+| xFabric Consultant | Catch ambiguities before they become bugs |
+| xFabric Reviewer | Verify plans are complete before execution |
 | Orchestrator | Coordinate work without human micromanagement |
 | Todo Continuation | Force completion, prevent "I'm done" lies |
 | Category System | Route to optimal model without human decision |
@@ -193,5 +193,5 @@ That's the goal.
 
 ## Further Reading
 
-- [Overview](./guide/overview.md) - Getting started with Oh My OpenCode
+- [Overview](./guide/overview.md) - Getting started with xFabric
 - [Understanding the Orchestration System](./guide/understanding-orchestration-system.md) - How the agent coordination works

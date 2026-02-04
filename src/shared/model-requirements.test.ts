@@ -7,183 +7,183 @@ import {
 } from "./model-requirements"
 
 describe("AGENT_MODEL_REQUIREMENTS", () => {
-  test("oracle has valid fallbackChain with gpt-5.2 as primary", () => {
-    // given - oracle agent requirement
-    const oracle = AGENT_MODEL_REQUIREMENTS["oracle"]
+  test("xfabric-advisor has valid fallbackChain with gpt-5.2 as primary", () => {
+    // given - xfabric-advisor agent requirement
+    const advisor = AGENT_MODEL_REQUIREMENTS["xfabric-advisor"]
 
-    // when - accessing oracle requirement
+    // when - accessing xfabric-advisor requirement
     // then - fallbackChain exists with gpt-5.2 as first entry
-    expect(oracle).toBeDefined()
-    expect(oracle.fallbackChain).toBeArray()
-    expect(oracle.fallbackChain.length).toBeGreaterThan(0)
+    expect(advisor).toBeDefined()
+    expect(advisor.fallbackChain).toBeArray()
+    expect(advisor.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = oracle.fallbackChain[0]
+    const primary = advisor.fallbackChain[0]
     expect(primary.providers).toContain("openai")
     expect(primary.model).toBe("gpt-5.2")
     expect(primary.variant).toBe("high")
   })
 
-  test("sisyphus has valid fallbackChain with claude-opus-4-5 as primary and requiresAnyModel", () => {
-    // #given - sisyphus agent requirement
-    const sisyphus = AGENT_MODEL_REQUIREMENTS["sisyphus"]
+  test("xfabric-orchestrator has valid fallbackChain with claude-opus-4-5 as primary and requiresAnyModel", () => {
+    // #given - xfabric-orchestrator agent requirement
+    const orchestrator = AGENT_MODEL_REQUIREMENTS["xfabric-orchestrator"]
 
-    // #when - accessing Sisyphus requirement
+    // #when - accessing xfabric-orchestrator requirement
     // #then - fallbackChain exists with claude-opus-4-5 as first entry, glm-4.7-free as last
-    expect(sisyphus).toBeDefined()
-    expect(sisyphus.fallbackChain).toBeArray()
-    expect(sisyphus.fallbackChain).toHaveLength(5)
-    expect(sisyphus.requiresAnyModel).toBe(true)
+    expect(orchestrator).toBeDefined()
+    expect(orchestrator.fallbackChain).toBeArray()
+    expect(orchestrator.fallbackChain).toHaveLength(5)
+    expect(orchestrator.requiresAnyModel).toBe(true)
 
-    const primary = sisyphus.fallbackChain[0]
+    const primary = orchestrator.fallbackChain[0]
     expect(primary.providers[0]).toBe("anthropic")
     expect(primary.model).toBe("claude-opus-4-5")
     expect(primary.variant).toBe("max")
 
-    const last = sisyphus.fallbackChain[4]
+    const last = orchestrator.fallbackChain[4]
     expect(last.providers[0]).toBe("opencode")
     expect(last.model).toBe("glm-4.7-free")
   })
 
-  test("librarian has valid fallbackChain with glm-4.7 as primary", () => {
-    // given - librarian agent requirement
-    const librarian = AGENT_MODEL_REQUIREMENTS["librarian"]
+  test("xfabric-researcher has valid fallbackChain with glm-4.7 as primary", () => {
+    // given - xfabric-researcher agent requirement
+    const researcher = AGENT_MODEL_REQUIREMENTS["xfabric-researcher"]
 
-    // when - accessing librarian requirement
+    // when - accessing xfabric-researcher requirement
     // then - fallbackChain exists with glm-4.7 as first entry
-    expect(librarian).toBeDefined()
-    expect(librarian.fallbackChain).toBeArray()
-    expect(librarian.fallbackChain.length).toBeGreaterThan(0)
+    expect(researcher).toBeDefined()
+    expect(researcher.fallbackChain).toBeArray()
+    expect(researcher.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = librarian.fallbackChain[0]
+    const primary = researcher.fallbackChain[0]
     expect(primary.providers[0]).toBe("zai-coding-plan")
     expect(primary.model).toBe("glm-4.7")
   })
 
-  test("explore has valid fallbackChain with grok-code-fast-1 as primary", () => {
-    // given - explore agent requirement
-    const explore = AGENT_MODEL_REQUIREMENTS["explore"]
+  test("xfabric-explorer has valid fallbackChain with grok-code-fast-1 as primary", () => {
+    // given - xfabric-explorer agent requirement
+    const explorer = AGENT_MODEL_REQUIREMENTS["xfabric-explorer"]
 
-    // when - accessing explore requirement
+    // when - accessing xfabric-explorer requirement
     // then - fallbackChain exists with grok-code-fast-1 as first entry, claude-haiku-4-5 as second
-    expect(explore).toBeDefined()
-    expect(explore.fallbackChain).toBeArray()
-    expect(explore.fallbackChain).toHaveLength(3)
+    expect(explorer).toBeDefined()
+    expect(explorer.fallbackChain).toBeArray()
+    expect(explorer.fallbackChain).toHaveLength(3)
 
-    const primary = explore.fallbackChain[0]
+    const primary = explorer.fallbackChain[0]
     expect(primary.providers).toContain("github-copilot")
     expect(primary.model).toBe("grok-code-fast-1")
 
-    const secondary = explore.fallbackChain[1]
+    const secondary = explorer.fallbackChain[1]
     expect(secondary.providers).toContain("anthropic")
     expect(secondary.providers).toContain("opencode")
     expect(secondary.model).toBe("claude-haiku-4-5")
 
-    const tertiary = explore.fallbackChain[2]
+    const tertiary = explorer.fallbackChain[2]
     expect(tertiary.providers).toContain("opencode")
     expect(tertiary.model).toBe("gpt-5-nano")
   })
 
-  test("multimodal-looker has valid fallbackChain with gemini-3-flash as primary", () => {
-    // given - multimodal-looker agent requirement
-    const multimodalLooker = AGENT_MODEL_REQUIREMENTS["multimodal-looker"]
+  test("xfabric-viewer has valid fallbackChain with gemini-3-flash as primary", () => {
+    // given - xfabric-viewer agent requirement
+    const viewer = AGENT_MODEL_REQUIREMENTS["xfabric-viewer"]
 
-    // when - accessing multimodal-looker requirement
+    // when - accessing xfabric-viewer requirement
     // then - fallbackChain exists with gemini-3-flash as first entry
-    expect(multimodalLooker).toBeDefined()
-    expect(multimodalLooker.fallbackChain).toBeArray()
-    expect(multimodalLooker.fallbackChain.length).toBeGreaterThan(0)
+    expect(viewer).toBeDefined()
+    expect(viewer.fallbackChain).toBeArray()
+    expect(viewer.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = multimodalLooker.fallbackChain[0]
+    const primary = viewer.fallbackChain[0]
     expect(primary.providers[0]).toBe("google")
     expect(primary.model).toBe("gemini-3-flash")
   })
 
-  test("prometheus has valid fallbackChain with claude-opus-4-5 as primary", () => {
-    // given - prometheus agent requirement
-    const prometheus = AGENT_MODEL_REQUIREMENTS["prometheus"]
+  test("xfabric-planner has valid fallbackChain with claude-opus-4-5 as primary", () => {
+    // given - xfabric-planner agent requirement
+    const planner = AGENT_MODEL_REQUIREMENTS["xfabric-planner"]
 
-    // when - accessing Prometheus requirement
+    // when - accessing xfabric-planner requirement
     // then - fallbackChain exists with claude-opus-4-5 as first entry
-    expect(prometheus).toBeDefined()
-    expect(prometheus.fallbackChain).toBeArray()
-    expect(prometheus.fallbackChain.length).toBeGreaterThan(0)
+    expect(planner).toBeDefined()
+    expect(planner.fallbackChain).toBeArray()
+    expect(planner.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = prometheus.fallbackChain[0]
+    const primary = planner.fallbackChain[0]
     expect(primary.model).toBe("claude-opus-4-5")
     expect(primary.providers[0]).toBe("anthropic")
     expect(primary.variant).toBe("max")
   })
 
-  test("metis has valid fallbackChain with claude-opus-4-5 as primary", () => {
-    // given - metis agent requirement
-    const metis = AGENT_MODEL_REQUIREMENTS["metis"]
+  test("xfabric-consultant has valid fallbackChain with claude-opus-4-5 as primary", () => {
+    // given - xfabric-consultant agent requirement
+    const consultant = AGENT_MODEL_REQUIREMENTS["xfabric-consultant"]
 
-    // when - accessing Metis requirement
+    // when - accessing xfabric-consultant requirement
     // then - fallbackChain exists with claude-opus-4-5 as first entry
-    expect(metis).toBeDefined()
-    expect(metis.fallbackChain).toBeArray()
-    expect(metis.fallbackChain.length).toBeGreaterThan(0)
+    expect(consultant).toBeDefined()
+    expect(consultant.fallbackChain).toBeArray()
+    expect(consultant.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = metis.fallbackChain[0]
+    const primary = consultant.fallbackChain[0]
     expect(primary.model).toBe("claude-opus-4-5")
     expect(primary.providers[0]).toBe("anthropic")
     expect(primary.variant).toBe("max")
   })
 
-  test("momus has valid fallbackChain with gpt-5.2 as primary", () => {
-    // given - momus agent requirement
-    const momus = AGENT_MODEL_REQUIREMENTS["momus"]
+  test("xfabric-reviewer has valid fallbackChain with gpt-5.2 as primary", () => {
+    // given - xfabric-reviewer agent requirement
+    const reviewer = AGENT_MODEL_REQUIREMENTS["xfabric-reviewer"]
 
-    // when - accessing Momus requirement
+    // when - accessing xfabric-reviewer requirement
     // then - fallbackChain exists with gpt-5.2 as first entry, variant medium
-    expect(momus).toBeDefined()
-    expect(momus.fallbackChain).toBeArray()
-    expect(momus.fallbackChain.length).toBeGreaterThan(0)
+    expect(reviewer).toBeDefined()
+    expect(reviewer.fallbackChain).toBeArray()
+    expect(reviewer.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = momus.fallbackChain[0]
+    const primary = reviewer.fallbackChain[0]
     expect(primary.model).toBe("gpt-5.2")
     expect(primary.variant).toBe("medium")
     expect(primary.providers[0]).toBe("openai")
   })
 
-  test("atlas has valid fallbackChain with k2p5 as primary (kimi-for-coding prioritized)", () => {
-    // given - atlas agent requirement
-    const atlas = AGENT_MODEL_REQUIREMENTS["atlas"]
+  test("xfabric-executor has valid fallbackChain with k2p5 as primary (kimi-for-coding prioritized)", () => {
+    // given - xfabric-executor agent requirement
+    const executor = AGENT_MODEL_REQUIREMENTS["xfabric-executor"]
 
-    // when - accessing Atlas requirement
+    // when - accessing xfabric-executor requirement
     // then - fallbackChain exists with k2p5 as first entry (kimi-for-coding prioritized)
-    expect(atlas).toBeDefined()
-    expect(atlas.fallbackChain).toBeArray()
-    expect(atlas.fallbackChain.length).toBeGreaterThan(0)
+    expect(executor).toBeDefined()
+    expect(executor.fallbackChain).toBeArray()
+    expect(executor.fallbackChain.length).toBeGreaterThan(0)
 
-    const primary = atlas.fallbackChain[0]
+    const primary = executor.fallbackChain[0]
     expect(primary.model).toBe("k2p5")
     expect(primary.providers[0]).toBe("kimi-for-coding")
   })
 
-  test("hephaestus requires gpt-5.2-codex", () => {
-    // #given - hephaestus agent requirement
-    const hephaestus = AGENT_MODEL_REQUIREMENTS["hephaestus"]
+  test("xfabric-builder requires gpt-5.2-codex", () => {
+    // #given - xfabric-builder agent requirement
+    const builder = AGENT_MODEL_REQUIREMENTS["xfabric-builder"]
 
-    // #when - accessing hephaestus requirement
+    // #when - accessing xfabric-builder requirement
     // #then - requiresModel is set to gpt-5.2-codex
-    expect(hephaestus).toBeDefined()
-    expect(hephaestus.requiresModel).toBe("gpt-5.2-codex")
+    expect(builder).toBeDefined()
+    expect(builder.requiresModel).toBe("gpt-5.2-codex")
   })
 
   test("all 10 builtin agents have valid fallbackChain arrays", () => {
     // #given - list of 10 agent names
     const expectedAgents = [
-      "sisyphus",
-      "hephaestus",
-      "oracle",
-      "librarian",
-      "explore",
-      "multimodal-looker",
-      "prometheus",
-      "metis",
-      "momus",
-      "atlas",
+      "xfabric-orchestrator",
+      "xfabric-builder",
+      "xfabric-advisor",
+      "xfabric-researcher",
+      "xfabric-explorer",
+      "xfabric-viewer",
+      "xfabric-planner",
+      "xfabric-consultant",
+      "xfabric-reviewer",
+      "xfabric-executor",
     ]
 
     // when - checking AGENT_MODEL_REQUIREMENTS

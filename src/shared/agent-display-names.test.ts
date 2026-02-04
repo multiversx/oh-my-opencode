@@ -3,25 +3,25 @@ import { AGENT_DISPLAY_NAMES, getAgentDisplayName } from "./agent-display-names"
 
 describe("getAgentDisplayName", () => {
   it("returns display name for lowercase config key (new format)", () => {
-    // given config key "sisyphus"
-    const configKey = "sisyphus"
+    // given config key "xfabric-orchestrator"
+    const configKey = "xfabric-orchestrator"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus (Ultraworker)"
-    expect(result).toBe("Sisyphus (Ultraworker)")
+    // then returns "xFabric Orchestrator (Ultraworker)"
+    expect(result).toBe("xFabric Orchestrator (Ultraworker)")
   })
 
   it("returns display name for uppercase config key (old format - case-insensitive)", () => {
-    // given config key "Sisyphus" (old format)
-    const configKey = "Sisyphus"
+    // given config key "Xfabric-orchestrator" (old format)
+    const configKey = "Xfabric-orchestrator"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus (Ultraworker)" (case-insensitive lookup)
-    expect(result).toBe("Sisyphus (Ultraworker)")
+    // then returns "xFabric Orchestrator (Ultraworker)" (case-insensitive lookup)
+    expect(result).toBe("xFabric Orchestrator (Ultraworker)")
   })
 
   it("returns original key for unknown agents (fallback)", () => {
@@ -35,103 +35,103 @@ describe("getAgentDisplayName", () => {
     expect(result).toBe("custom-agent")
   })
 
-  it("returns display name for atlas", () => {
-    // given config key "atlas"
-    const configKey = "atlas"
+  it("returns display name for xfabric-executor", () => {
+    // given config key "xfabric-executor"
+    const configKey = "xfabric-executor"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Atlas (Plan Execution Orchestrator)"
-    expect(result).toBe("Atlas (Plan Execution Orchestrator)")
+    // then returns "xFabric Executor (Plan Execution)"
+    expect(result).toBe("xFabric Executor (Plan Execution)")
   })
 
-  it("returns display name for prometheus", () => {
-    // given config key "prometheus"
-    const configKey = "prometheus"
+  it("returns display name for xfabric-planner", () => {
+    // given config key "xfabric-planner"
+    const configKey = "xfabric-planner"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Prometheus (Plan Builder)"
-    expect(result).toBe("Prometheus (Plan Builder)")
+    // then returns "xFabric Planner (Plan Builder)"
+    expect(result).toBe("xFabric Planner (Plan Builder)")
   })
 
-  it("returns display name for sisyphus-junior", () => {
-    // given config key "sisyphus-junior"
-    const configKey = "sisyphus-junior"
+  it("returns display name for xfabric-worker", () => {
+    // given config key "xfabric-worker"
+    const configKey = "xfabric-worker"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus-Junior"
-    expect(result).toBe("Sisyphus-Junior")
+    // then returns "xFabric Worker"
+    expect(result).toBe("xFabric Worker")
   })
 
-  it("returns display name for metis", () => {
-    // given config key "metis"
-    const configKey = "metis"
+  it("returns display name for xfabric-consultant", () => {
+    // given config key "xfabric-consultant"
+    const configKey = "xfabric-consultant"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Metis (Plan Consultant)"
-    expect(result).toBe("Metis (Plan Consultant)")
+    // then returns "xFabric Consultant"
+    expect(result).toBe("xFabric Consultant")
   })
 
-  it("returns display name for momus", () => {
-    // given config key "momus"
-    const configKey = "momus"
+  it("returns display name for xfabric-reviewer", () => {
+    // given config key "xfabric-reviewer"
+    const configKey = "xfabric-reviewer"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Momus (Plan Reviewer)"
-    expect(result).toBe("Momus (Plan Reviewer)")
+    // then returns "xFabric Reviewer"
+    expect(result).toBe("xFabric Reviewer")
   })
 
-  it("returns display name for oracle", () => {
-    // given config key "oracle"
-    const configKey = "oracle"
+  it("returns display name for xfabric-advisor", () => {
+    // given config key "xfabric-advisor"
+    const configKey = "xfabric-advisor"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "oracle"
-    expect(result).toBe("oracle")
+    // then returns "xFabric Advisor"
+    expect(result).toBe("xFabric Advisor")
   })
 
-  it("returns display name for librarian", () => {
-    // given config key "librarian"
-    const configKey = "librarian"
+  it("returns display name for xfabric-researcher", () => {
+    // given config key "xfabric-researcher"
+    const configKey = "xfabric-researcher"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "librarian"
-    expect(result).toBe("librarian")
+    // then returns "xFabric Researcher"
+    expect(result).toBe("xFabric Researcher")
   })
 
-  it("returns display name for explore", () => {
-    // given config key "explore"
-    const configKey = "explore"
+  it("returns display name for xfabric-explorer", () => {
+    // given config key "xfabric-explorer"
+    const configKey = "xfabric-explorer"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "explore"
-    expect(result).toBe("explore")
+    // then returns "xFabric Explorer"
+    expect(result).toBe("xFabric Explorer")
   })
 
-  it("returns display name for multimodal-looker", () => {
-    // given config key "multimodal-looker"
-    const configKey = "multimodal-looker"
+  it("returns display name for xfabric-viewer", () => {
+    // given config key "xfabric-viewer"
+    const configKey = "xfabric-viewer"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "multimodal-looker"
-    expect(result).toBe("multimodal-looker")
+    // then returns "xFabric Viewer"
+    expect(result).toBe("xFabric Viewer")
   })
 })
 
@@ -139,16 +139,17 @@ describe("AGENT_DISPLAY_NAMES", () => {
   it("contains all expected agent mappings", () => {
     // given expected mappings
     const expectedMappings = {
-      sisyphus: "Sisyphus (Ultraworker)",
-      atlas: "Atlas (Plan Execution Orchestrator)",
-      prometheus: "Prometheus (Plan Builder)",
-      "sisyphus-junior": "Sisyphus-Junior",
-      metis: "Metis (Plan Consultant)",
-      momus: "Momus (Plan Reviewer)",
-      oracle: "oracle",
-      librarian: "librarian",
-      explore: "explore",
-      "multimodal-looker": "multimodal-looker",
+      "xfabric-orchestrator": "xFabric Orchestrator (Ultraworker)",
+      "xfabric-executor": "xFabric Executor (Plan Execution)",
+      "xfabric-planner": "xFabric Planner (Plan Builder)",
+      "xfabric-worker": "xFabric Worker",
+      "xfabric-consultant": "xFabric Consultant",
+      "xfabric-reviewer": "xFabric Reviewer",
+      "xfabric-advisor": "xFabric Advisor",
+      "xfabric-researcher": "xFabric Researcher",
+      "xfabric-explorer": "xFabric Explorer",
+      "xfabric-viewer": "xFabric Viewer",
+      "xfabric-builder": "xFabric Builder",
     }
 
     // when checking the constant

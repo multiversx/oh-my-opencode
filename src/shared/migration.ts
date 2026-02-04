@@ -3,56 +3,70 @@ import { log } from "./logger"
 
 // Migration map: old keys → new keys (for backward compatibility)
 export const AGENT_NAME_MAP: Record<string, string> = {
-  // Sisyphus variants → "sisyphus"
-  omo: "sisyphus",
-  OmO: "sisyphus",
-  Sisyphus: "sisyphus",
-  sisyphus: "sisyphus",
+  // Legacy Sisyphus variants → "xfabric-orchestrator"
+  omo: "xfabric-orchestrator",
+  OmO: "xfabric-orchestrator",
+  Sisyphus: "xfabric-orchestrator",
+  sisyphus: "xfabric-orchestrator",
+  "xfabric-orchestrator": "xfabric-orchestrator",
 
-  // Prometheus variants → "prometheus"
-  "OmO-Plan": "prometheus",
-  "omo-plan": "prometheus",
-  "Planner-Sisyphus": "prometheus",
-  "planner-sisyphus": "prometheus",
-  "Prometheus (Planner)": "prometheus",
-  prometheus: "prometheus",
+  // Legacy Prometheus variants → "xfabric-planner"
+  "OmO-Plan": "xfabric-planner",
+  "omo-plan": "xfabric-planner",
+  "Planner-Sisyphus": "xfabric-planner",
+  "planner-sisyphus": "xfabric-planner",
+  "Prometheus (Planner)": "xfabric-planner",
+  prometheus: "xfabric-planner",
+  "xfabric-planner": "xfabric-planner",
 
-  // Atlas variants → "atlas"
-  "orchestrator-sisyphus": "atlas",
-  Atlas: "atlas",
-  atlas: "atlas",
+  // Legacy Atlas variants → "xfabric-executor"
+  "orchestrator-sisyphus": "xfabric-executor",
+  Atlas: "xfabric-executor",
+  atlas: "xfabric-executor",
+  "xfabric-executor": "xfabric-executor",
 
-  // Metis variants → "metis"
-  "plan-consultant": "metis",
-  "Metis (Plan Consultant)": "metis",
-  metis: "metis",
+  // Legacy Metis variants → "xfabric-consultant"
+  "plan-consultant": "xfabric-consultant",
+  "Metis (Plan Consultant)": "xfabric-consultant",
+  metis: "xfabric-consultant",
+  "xfabric-consultant": "xfabric-consultant",
 
-  // Momus variants → "momus"
-  "Momus (Plan Reviewer)": "momus",
-  momus: "momus",
+  // Legacy Momus variants → "xfabric-reviewer"
+  "Momus (Plan Reviewer)": "xfabric-reviewer",
+  momus: "xfabric-reviewer",
+  "xfabric-reviewer": "xfabric-reviewer",
 
-  // Sisyphus-Junior → "sisyphus-junior"
-  "Sisyphus-Junior": "sisyphus-junior",
-  "sisyphus-junior": "sisyphus-junior",
+  // Legacy Sisyphus-Junior → "xfabric-worker"
+  "Sisyphus-Junior": "xfabric-worker",
+  "sisyphus-junior": "xfabric-worker",
+  "xfabric-worker": "xfabric-worker",
 
-  // Already lowercase - passthrough
+  // Legacy names → new names
   build: "build",
-  oracle: "oracle",
-  librarian: "librarian",
-  explore: "explore",
-  "multimodal-looker": "multimodal-looker",
+  oracle: "xfabric-advisor",
+  "xfabric-advisor": "xfabric-advisor",
+  librarian: "xfabric-researcher",
+  "xfabric-researcher": "xfabric-researcher",
+  explore: "xfabric-explorer",
+  "xfabric-explorer": "xfabric-explorer",
+  "multimodal-looker": "xfabric-viewer",
+  "xfabric-viewer": "xfabric-viewer",
+  hephaestus: "xfabric-builder",
+  "xfabric-builder": "xfabric-builder",
 }
 
 export const BUILTIN_AGENT_NAMES = new Set([
-  "sisyphus",           // was "Sisyphus"
-  "oracle",
-  "librarian",
-  "explore",
-  "multimodal-looker",
-  "metis",              // was "Metis (Plan Consultant)"
-  "momus",              // was "Momus (Plan Reviewer)"
-  "prometheus",         // was "Prometheus (Planner)"
-  "atlas",              // was "Atlas"
+  "xfabric-orchestrator",
+  "xfabric-advisor",
+  "xfabric-researcher",
+  "xfabric-explorer",
+  "xfabric-viewer",
+  "xfabric-consultant",
+  "xfabric-reviewer",
+  "xfabric-planner",
+  "xfabric-executor",
+  "xfabric-builder",
+  "xfabric-worker",
   "build",
 ])
 
@@ -61,7 +75,7 @@ export const BUILTIN_AGENT_NAMES = new Set([
 export const HOOK_NAME_MAP: Record<string, string | null> = {
   // Legacy names (backward compatibility)
   "anthropic-auto-compact": "anthropic-context-window-limit-recovery",
-  "sisyphus-orchestrator": "atlas",
+  "sisyphus-orchestrator": "xfabric-executor",
 
   // Removed hooks (v3.0.0) - will be filtered out and user warned
   "empty-message-sanitizer": null,

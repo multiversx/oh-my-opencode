@@ -218,7 +218,7 @@ Original error: ${createResult.error}`
           }
         }
       } catch (error) {
-        log("[look_at] Failed to resolve multimodal-looker model info", error)
+        log("[look_at] Failed to resolve xfabric-viewer model info", error)
       }
 
       log(`[look_at] Sending prompt with ${isBase64Input ? "base64 image" : "file"} to session ${sessionID}`)
@@ -247,10 +247,10 @@ Original error: ${createResult.error}`
 
         const isJsonParseError = errorMessage.includes("JSON") && (errorMessage.includes("EOF") || errorMessage.includes("parse"))
         if (isJsonParseError) {
-          return `Error: Failed to analyze ${isBase64Input ? "image" : "file"} - received malformed response from multimodal-looker agent.
+          return `Error: Failed to analyze ${isBase64Input ? "image" : "file"} - received malformed response from xfabric-viewer agent.
 
 This typically occurs when:
-1. The multimodal-looker model is not available or not connected
+1. The xfabric-viewer model is not available or not connected
 2. The model does not support this ${isBase64Input ? "image format" : `file type (${mimeType})`}
 3. The API returned an empty or truncated response
 
@@ -265,7 +265,7 @@ ${!isBase64Input ? "- For text files like .md, .txt, use the Read tool instead" 
 Original error: ${errorMessage}`
         }
 
-        return `Error: Failed to send prompt to multimodal-looker agent: ${errorMessage}`
+        return `Error: Failed to send prompt to xfabric-viewer agent: ${errorMessage}`
       }
 
       log(`[look_at] Prompt sent, fetching messages...`)
@@ -289,7 +289,7 @@ Original error: ${errorMessage}`
 
       if (!lastAssistantMessage) {
         log(`[look_at] No assistant message found`)
-        return `Error: No response from multimodal-looker agent`
+        return `Error: No response from xfabric-viewer agent`
       }
 
       log(`[look_at] Found assistant message with ${lastAssistantMessage.parts.length} parts`)

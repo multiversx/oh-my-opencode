@@ -7,9 +7,9 @@ import { log } from "../../shared"
  * These are orchestrator agents that delegate work to specialized agents.
  */
 const TARGET_AGENTS = new Set([
-  "sisyphus",
-  "sisyphus-junior",
-  "atlas",
+  "xfabric-orchestrator",
+  "xfabric-worker",
+  "xfabric-executor",
 ])
 
 /**
@@ -99,9 +99,9 @@ export function createCategorySkillReminderHook(_ctx: PluginInput) {
     const agent = getSessionAgent(sessionID) ?? inputAgent
     if (!agent) return false
     const agentLower = agent.toLowerCase()
-    return TARGET_AGENTS.has(agentLower) || 
-           agentLower.includes("sisyphus") || 
-           agentLower.includes("atlas")
+    return TARGET_AGENTS.has(agentLower) ||
+           agentLower.includes("xfabric-orchestrator") ||
+           agentLower.includes("xfabric-executor")
   }
 
   const toolExecuteAfter = async (

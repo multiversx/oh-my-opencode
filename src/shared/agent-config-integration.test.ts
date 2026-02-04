@@ -5,7 +5,7 @@ import { AGENT_MODEL_REQUIREMENTS } from "./model-requirements"
 
 describe("Agent Config Integration", () => {
   describe("Old format config migration", () => {
-    test("migrates old format agent keys to lowercase", () => {
+    test("migrates old format agent keys to new xfabric names", () => {
       // given - config with old format keys
       const oldConfig = {
         Sisyphus: { model: "anthropic/claude-opus-4-5" },
@@ -18,12 +18,12 @@ describe("Agent Config Integration", () => {
       // when - migration is applied
       const result = migrateAgentNames(oldConfig)
 
-      // then - keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
-      expect(result.migrated).toHaveProperty("atlas")
-      expect(result.migrated).toHaveProperty("prometheus")
-      expect(result.migrated).toHaveProperty("metis")
-      expect(result.migrated).toHaveProperty("momus")
+      // then - keys are new xfabric names
+      expect(result.migrated).toHaveProperty("xfabric-orchestrator")
+      expect(result.migrated).toHaveProperty("xfabric-executor")
+      expect(result.migrated).toHaveProperty("xfabric-planner")
+      expect(result.migrated).toHaveProperty("xfabric-consultant")
+      expect(result.migrated).toHaveProperty("xfabric-reviewer")
 
       // then - old keys are removed
       expect(result.migrated).not.toHaveProperty("Sisyphus")
@@ -33,20 +33,20 @@ describe("Agent Config Integration", () => {
       expect(result.migrated).not.toHaveProperty("Momus (Plan Reviewer)")
 
       // then - values are preserved
-      expect(result.migrated.sisyphus).toEqual({ model: "anthropic/claude-opus-4-5" })
-      expect(result.migrated.atlas).toEqual({ model: "anthropic/claude-opus-4-5" })
-      expect(result.migrated.prometheus).toEqual({ model: "anthropic/claude-opus-4-5" })
-      
+      expect(result.migrated["xfabric-orchestrator"]).toEqual({ model: "anthropic/claude-opus-4-5" })
+      expect(result.migrated["xfabric-executor"]).toEqual({ model: "anthropic/claude-opus-4-5" })
+      expect(result.migrated["xfabric-planner"]).toEqual({ model: "anthropic/claude-opus-4-5" })
+
       // then - changed flag is true
       expect(result.changed).toBe(true)
     })
 
-    test("preserves already lowercase keys", () => {
-      // given - config with lowercase keys
+    test("preserves already migrated xfabric keys", () => {
+      // given - config with new xfabric keys
       const config = {
-        sisyphus: { model: "anthropic/claude-opus-4-5" },
-        oracle: { model: "openai/gpt-5.2" },
-        librarian: { model: "opencode/glm-4.7-free" },
+        "xfabric-orchestrator": { model: "anthropic/claude-opus-4-5" },
+        "xfabric-advisor": { model: "openai/gpt-5.2" },
+        "xfabric-researcher": { model: "opencode/glm-4.7-free" },
       }
 
       // when - migration is applied
@@ -54,7 +54,7 @@ describe("Agent Config Integration", () => {
 
       // then - keys remain unchanged
       expect(result.migrated).toEqual(config)
-      
+
       // then - changed flag is false
       expect(result.changed).toBe(false)
     })
@@ -63,21 +63,20 @@ describe("Agent Config Integration", () => {
       // given - config with mixed old and new format
       const mixedConfig = {
         Sisyphus: { model: "anthropic/claude-opus-4-5" },
-        oracle: { model: "openai/gpt-5.2" },
+        "xfabric-advisor": { model: "openai/gpt-5.2" },
         "Prometheus (Planner)": { model: "anthropic/claude-opus-4-5" },
-        librarian: { model: "opencode/glm-4.7-free" },
+        "xfabric-researcher": { model: "opencode/glm-4.7-free" },
       }
 
       // when - migration is applied
       const result = migrateAgentNames(mixedConfig)
 
-      // then - all keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
-      expect(result.migrated).toHaveProperty("oracle")
-      expect(result.migrated).toHaveProperty("prometheus")
-      expect(result.migrated).toHaveProperty("librarian")
-      expect(Object.keys(result.migrated).every((key) => key === key.toLowerCase())).toBe(true)
-      
+      // then - all keys are new xfabric names
+      expect(result.migrated).toHaveProperty("xfabric-orchestrator")
+      expect(result.migrated).toHaveProperty("xfabric-advisor")
+      expect(result.migrated).toHaveProperty("xfabric-planner")
+      expect(result.migrated).toHaveProperty("xfabric-researcher")
+
       // then - changed flag is true
       expect(result.changed).toBe(true)
     })
@@ -85,38 +84,38 @@ describe("Agent Config Integration", () => {
 
   describe("Display name resolution", () => {
     test("returns correct display names for all builtin agents", () => {
-      // given - lowercase config keys
-      const agents = ["sisyphus", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
+      // given - xfabric config keys
+      const agents = ["xfabric-orchestrator", "xfabric-executor", "xfabric-planner", "xfabric-consultant", "xfabric-reviewer", "xfabric-advisor", "xfabric-researcher", "xfabric-explorer", "xfabric-viewer"]
 
       // when - display names are requested
       const displayNames = agents.map((agent) => getAgentDisplayName(agent))
 
       // then - display names are correct
-      expect(displayNames).toContain("Sisyphus (Ultraworker)")
-      expect(displayNames).toContain("Atlas (Plan Execution Orchestrator)")
-      expect(displayNames).toContain("Prometheus (Plan Builder)")
-      expect(displayNames).toContain("Metis (Plan Consultant)")
-      expect(displayNames).toContain("Momus (Plan Reviewer)")
-      expect(displayNames).toContain("oracle")
-      expect(displayNames).toContain("librarian")
-      expect(displayNames).toContain("explore")
-      expect(displayNames).toContain("multimodal-looker")
+      expect(displayNames).toContain("xFabric Orchestrator (Ultraworker)")
+      expect(displayNames).toContain("xFabric Executor (Plan Execution)")
+      expect(displayNames).toContain("xFabric Planner (Plan Builder)")
+      expect(displayNames).toContain("xFabric Consultant")
+      expect(displayNames).toContain("xFabric Reviewer")
+      expect(displayNames).toContain("xFabric Advisor")
+      expect(displayNames).toContain("xFabric Researcher")
+      expect(displayNames).toContain("xFabric Explorer")
+      expect(displayNames).toContain("xFabric Viewer")
     })
 
-    test("handles lowercase keys case-insensitively", () => {
-      // given - various case formats of lowercase keys
-      const keys = ["Sisyphus", "Atlas", "SISYPHUS", "atlas", "prometheus", "PROMETHEUS"]
+    test("handles config keys case-insensitively", () => {
+      // given - various case formats of config keys
+      const keys = ["Xfabric-orchestrator", "Xfabric-executor", "XFABRIC-ORCHESTRATOR", "xfabric-executor", "xfabric-planner", "XFABRIC-PLANNER"]
 
       // when - display names are requested
       const displayNames = keys.map((key) => getAgentDisplayName(key))
 
       // then - correct display names are returned
-      expect(displayNames[0]).toBe("Sisyphus (Ultraworker)")
-      expect(displayNames[1]).toBe("Atlas (Plan Execution Orchestrator)")
-      expect(displayNames[2]).toBe("Sisyphus (Ultraworker)")
-      expect(displayNames[3]).toBe("Atlas (Plan Execution Orchestrator)")
-      expect(displayNames[4]).toBe("Prometheus (Plan Builder)")
-      expect(displayNames[5]).toBe("Prometheus (Plan Builder)")
+      expect(displayNames[0]).toBe("xFabric Orchestrator (Ultraworker)")
+      expect(displayNames[1]).toBe("xFabric Executor (Plan Execution)")
+      expect(displayNames[2]).toBe("xFabric Orchestrator (Ultraworker)")
+      expect(displayNames[3]).toBe("xFabric Executor (Plan Execution)")
+      expect(displayNames[4]).toBe("xFabric Planner (Plan Builder)")
+      expect(displayNames[5]).toBe("xFabric Planner (Plan Builder)")
     })
 
     test("returns original key for unknown agents", () => {
@@ -132,20 +131,20 @@ describe("Agent Config Integration", () => {
   })
 
   describe("Model requirements integration", () => {
-    test("all model requirements use lowercase keys", () => {
+    test("all model requirements use xfabric keys", () => {
       // given - AGENT_MODEL_REQUIREMENTS object
       const agentKeys = Object.keys(AGENT_MODEL_REQUIREMENTS)
 
       // when - checking key format
-      const allLowercase = agentKeys.every((key) => key === key.toLowerCase())
+      const allXfabric = agentKeys.every((key) => key.startsWith("xfabric-"))
 
-      // then - all keys are lowercase
-      expect(allLowercase).toBe(true)
+      // then - all keys are xfabric-prefixed
+      expect(allXfabric).toBe(true)
     })
 
     test("model requirements include all builtin agents", () => {
       // given - expected builtin agents
-      const expectedAgents = ["sisyphus", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
+      const expectedAgents = ["xfabric-orchestrator", "xfabric-executor", "xfabric-planner", "xfabric-consultant", "xfabric-reviewer", "xfabric-advisor", "xfabric-researcher", "xfabric-explorer", "xfabric-viewer"]
 
       // when - checking AGENT_MODEL_REQUIREMENTS
       const agentKeys = Object.keys(AGENT_MODEL_REQUIREMENTS)
@@ -179,28 +178,28 @@ describe("Agent Config Integration", () => {
       // when - config is migrated
       const result = migrateAgentNames(oldConfig)
 
-      // then - keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
-      expect(result.migrated).toHaveProperty("prometheus")
+      // then - keys are new xfabric names
+      expect(result.migrated).toHaveProperty("xfabric-orchestrator")
+      expect(result.migrated).toHaveProperty("xfabric-planner")
 
       // when - display names are retrieved
-      const sisyphusDisplay = getAgentDisplayName("sisyphus")
-      const prometheusDisplay = getAgentDisplayName("prometheus")
+      const orchestratorDisplay = getAgentDisplayName("xfabric-orchestrator")
+      const plannerDisplay = getAgentDisplayName("xfabric-planner")
 
       // then - display names are correct
-      expect(sisyphusDisplay).toBe("Sisyphus (Ultraworker)")
-      expect(prometheusDisplay).toBe("Prometheus (Plan Builder)")
+      expect(orchestratorDisplay).toBe("xFabric Orchestrator (Ultraworker)")
+      expect(plannerDisplay).toBe("xFabric Planner (Plan Builder)")
 
       // then - config values are preserved
-      expect(result.migrated.sisyphus).toEqual({ model: "anthropic/claude-opus-4-5", temperature: 0.1 })
-      expect(result.migrated.prometheus).toEqual({ model: "anthropic/claude-opus-4-5" })
+      expect(result.migrated["xfabric-orchestrator"]).toEqual({ model: "anthropic/claude-opus-4-5", temperature: 0.1 })
+      expect(result.migrated["xfabric-planner"]).toEqual({ model: "anthropic/claude-opus-4-5" })
     })
 
     test("new config works without migration", () => {
-      // given - new format config (already lowercase)
+      // given - new format config (already xfabric names)
       const newConfig = {
-        sisyphus: { model: "anthropic/claude-opus-4-5" },
-        atlas: { model: "anthropic/claude-opus-4-5" },
+        "xfabric-orchestrator": { model: "anthropic/claude-opus-4-5" },
+        "xfabric-executor": { model: "anthropic/claude-opus-4-5" },
       }
 
       // when - migration is applied (should be no-op)
@@ -208,17 +207,17 @@ describe("Agent Config Integration", () => {
 
       // then - config is unchanged
       expect(result.migrated).toEqual(newConfig)
-      
+
       // then - changed flag is false
       expect(result.changed).toBe(false)
 
       // when - display names are retrieved
-      const sisyphusDisplay = getAgentDisplayName("sisyphus")
-      const atlasDisplay = getAgentDisplayName("atlas")
+      const orchestratorDisplay = getAgentDisplayName("xfabric-orchestrator")
+      const executorDisplay = getAgentDisplayName("xfabric-executor")
 
       // then - display names are correct
-      expect(sisyphusDisplay).toBe("Sisyphus (Ultraworker)")
-      expect(atlasDisplay).toBe("Atlas (Plan Execution Orchestrator)")
+      expect(orchestratorDisplay).toBe("xFabric Orchestrator (Ultraworker)")
+      expect(executorDisplay).toBe("xFabric Executor (Plan Execution)")
     })
   })
 })

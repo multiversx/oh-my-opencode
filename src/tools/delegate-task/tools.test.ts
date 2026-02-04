@@ -9,7 +9,7 @@ import * as connectedProvidersCache from "../../shared/connected-providers-cache
 
 const SYSTEM_DEFAULT_MODEL = "anthropic/claude-sonnet-4-5"
 
-describe("sisyphus-task", () => {
+describe("xfabric-orchestrator-task", () => {
   let cacheSpy: ReturnType<typeof spyOn>
   let providerModelsSpy: ReturnType<typeof spyOn>
 
@@ -134,9 +134,9 @@ describe("sisyphus-task", () => {
       expect(result).toBe(true)
     })
 
-    test("returns true for 'prometheus'", () => {
+    test("returns true for 'xfabric-planner'", () => {
       // given / #when
-      const result = isPlanAgent("prometheus")
+      const result = isPlanAgent("xfabric-planner")
 
       // then
       expect(result).toBe(true)
@@ -158,25 +158,25 @@ describe("sisyphus-task", () => {
       expect(result).toBe(true)
     })
 
-    test("returns true for case-insensitive match 'Prometheus'", () => {
+    test("returns true for case-insensitive match 'xFabric-Planner'", () => {
       // given / #when
-      const result = isPlanAgent("Prometheus")
+      const result = isPlanAgent("xFabric-Planner")
 
       // then
       expect(result).toBe(true)
     })
 
-    test("returns false for 'oracle'", () => {
+    test("returns false for 'xfabric-advisor'", () => {
       // given / #when
-      const result = isPlanAgent("oracle")
+      const result = isPlanAgent("xfabric-advisor")
 
       // then
       expect(result).toBe(false)
     })
 
-    test("returns false for 'explore'", () => {
+    test("returns false for 'xfabric-explorer'", () => {
       // given / #when
-      const result = isPlanAgent("explore")
+      const result = isPlanAgent("xfabric-explorer")
 
       // then
       expect(result).toBe(false)
@@ -201,7 +201,7 @@ describe("sisyphus-task", () => {
     test("PLAN_AGENT_NAMES contains expected values", () => {
       // given / #when / #then
       expect(PLAN_AGENT_NAMES).toContain("plan")
-      expect(PLAN_AGENT_NAMES).toContain("prometheus")
+      expect(PLAN_AGENT_NAMES).toContain("xfabric-planner")
       expect(PLAN_AGENT_NAMES).toContain("planner")
     })
   })
@@ -211,7 +211,7 @@ describe("sisyphus-task", () => {
       // given a mock client with no model in config
       const { createDelegateTask } = require("./tools")
       
-      const mockManager = { launch: async () => ({ id: "task-123", status: "pending", description: "Test task", agent: "sisyphus-junior", sessionID: "test-session" }) }
+      const mockManager = { launch: async () => ({ id: "task-123", status: "pending", description: "Test task", agent: "xfabric-worker", sessionID: "test-session" }) }
       const mockClient = {
         app: { agents: async () => ({ data: [] }) },
         config: { get: async () => ({}) }, // No model configured
@@ -233,7 +233,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -250,7 +250,7 @@ describe("sisyphus-task", () => {
       )
       
       // then proceeds without error - uses fallback chain
-      expect(result).not.toContain("oh-my-opencode requires a default model")
+      expect(result).not.toContain("xfabric-agents requires a default model")
     }, { timeout: 10000 })
 
     test("returns clear error when no model can be resolved", async () => {
@@ -281,7 +281,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -541,7 +541,7 @@ describe("sisyphus-task", () => {
             id: "task-variant",
             sessionID: "session-variant",
             description: "Variant task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -568,7 +568,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -604,7 +604,7 @@ describe("sisyphus-task", () => {
             id: "task-default-variant",
             sessionID: "session-default-variant",
             description: "Default variant task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -630,7 +630,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -688,7 +688,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -737,7 +737,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -777,7 +777,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -826,7 +826,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -892,7 +892,7 @@ describe("sisyphus-task", () => {
     const toolContext = {
       sessionID: "parent-session",
       messageID: "parent-message",
-      agent: "sisyphus",
+      agent: "xfabric-orchestrator",
       abort: new AbortController().signal,
     }
     
@@ -947,7 +947,7 @@ describe("sisyphus-task", () => {
     const toolContext = {
       sessionID: "parent-session",
       messageID: "parent-message",
-      agent: "sisyphus",
+      agent: "xfabric-orchestrator",
       abort: new AbortController().signal,
     }
     
@@ -1002,7 +1002,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1062,7 +1062,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1115,7 +1115,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1170,7 +1170,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent",
         messageID: "msg",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal
       }
 
@@ -1204,7 +1204,7 @@ describe("sisyphus-task", () => {
             id: "task-unstable",
             sessionID: "ses_unstable_gemini",
             description: "Unstable gemini task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1235,7 +1235,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1269,7 +1269,7 @@ describe("sisyphus-task", () => {
             id: "task-normal-bg",
             sessionID: "ses_normal_bg",
             description: "Normal background task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1293,7 +1293,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1327,7 +1327,7 @@ describe("sisyphus-task", () => {
             id: "task-unstable-minimax",
             sessionID: "ses_unstable_minimax",
             description: "Unstable minimax task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1362,7 +1362,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -1423,7 +1423,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1457,7 +1457,7 @@ describe("sisyphus-task", () => {
             id: "task-artistry",
             sessionID: "ses_artistry_gemini",
             description: "Artistry gemini task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1488,7 +1488,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1522,7 +1522,7 @@ describe("sisyphus-task", () => {
             id: "task-writing",
             sessionID: "ses_writing_gemini",
             description: "Writing gemini task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1553,7 +1553,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1587,7 +1587,7 @@ describe("sisyphus-task", () => {
             id: "task-custom-unstable",
             sessionID: "ses_custom_unstable",
             description: "Custom unstable task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1623,7 +1623,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
       
@@ -1662,7 +1662,7 @@ describe("sisyphus-task", () => {
             id: "task-fallback",
             sessionID: "ses_fallback_test",
             description: "Fallback test task",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1679,18 +1679,18 @@ describe("sisyphus-task", () => {
         },
       }
 
-      // NO userCategories override, NO sisyphusJuniorModel
+      // NO userCategories override, NO xfabricWorkerModel
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
         // userCategories: undefined - use DEFAULT_CATEGORIES only
-        // sisyphusJuniorModel: undefined
+        // xfabricWorkerModel: undefined
       })
 
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -1712,8 +1712,8 @@ describe("sisyphus-task", () => {
       expect(launchInput.model.modelID).toBe("claude-haiku-4-5")
     })
 
-    test("sisyphus-junior model override takes precedence over category model", async () => {
-      // given - sisyphus-junior override model differs from category default
+    test("xfabric-worker model override takes precedence over category model", async () => {
+      // given - xfabric-worker override model differs from category default
       const { createDelegateTask } = require("./tools")
       let launchInput: any
 
@@ -1724,7 +1724,7 @@ describe("sisyphus-task", () => {
             id: "task-override",
             sessionID: "ses_override_test",
             description: "Override precedence test",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1744,13 +1744,13 @@ describe("sisyphus-task", () => {
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
-        sisyphusJuniorModel: "anthropic/claude-sonnet-4-5",
+        xfabricWorkerModel: "anthropic/claude-sonnet-4-5",
       })
 
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -1771,8 +1771,8 @@ describe("sisyphus-task", () => {
       expect(launchInput.model.modelID).toBe("claude-sonnet-4-5")
     })
 
-    test("explicit category model takes precedence over sisyphus-junior model", async () => {
-      // given - explicit category model differs from sisyphus-junior override
+    test("explicit category model takes precedence over xfabric-worker model", async () => {
+      // given - explicit category model differs from xfabric-worker override
       const { createDelegateTask } = require("./tools")
       let launchInput: any
 
@@ -1783,7 +1783,7 @@ describe("sisyphus-task", () => {
             id: "task-category-precedence",
             sessionID: "ses_category_precedence_test",
             description: "Category precedence test",
-            agent: "sisyphus-junior",
+            agent: "xfabric-worker",
             status: "running",
           }
         },
@@ -1803,7 +1803,7 @@ describe("sisyphus-task", () => {
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
-        sisyphusJuniorModel: "anthropic/claude-sonnet-4-5",
+        xfabricWorkerModel: "anthropic/claude-sonnet-4-5",
         userCategories: {
           ultrabrain: { model: "openai/gpt-5.2-codex" },
         },
@@ -1812,7 +1812,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -1868,7 +1868,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -1918,7 +1918,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -2005,26 +2005,26 @@ describe("sisyphus-task", () => {
       expect(result).toBe(PLAN_AGENT_SYSTEM_PREPEND)
     })
 
-    test("prepends plan agent system prompt when agentName is 'prometheus'", () => {
+    test("prepends plan agent system prompt when agentName is 'xfabric-planner'", () => {
       // given
       const { buildSystemContent } = require("./tools")
       const { PLAN_AGENT_SYSTEM_PREPEND } = require("./constants")
 
       // when
-      const result = buildSystemContent({ agentName: "prometheus" })
+      const result = buildSystemContent({ agentName: "xfabric-planner" })
 
       // then
       expect(result).toContain("<system>")
       expect(result).toBe(PLAN_AGENT_SYSTEM_PREPEND)
     })
 
-    test("prepends plan agent system prompt when agentName is 'Prometheus' (case insensitive)", () => {
+    test("prepends plan agent system prompt when agentName is 'xfabric-planner' (case insensitive)", () => {
       // given
       const { buildSystemContent } = require("./tools")
       const { PLAN_AGENT_SYSTEM_PREPEND } = require("./constants")
 
       // when
-      const result = buildSystemContent({ agentName: "Prometheus" })
+      const result = buildSystemContent({ agentName: "Xfabric-planner" })
 
       // then
       expect(result).toContain("<system>")
@@ -2052,7 +2052,7 @@ describe("sisyphus-task", () => {
       const skillContent = "You are an expert"
 
       // when
-      const result = buildSystemContent({ skillContent, agentName: "oracle" })
+      const result = buildSystemContent({ skillContent, agentName: "xfabric-advisor" })
 
       // then
       expect(result).toBe(skillContent)
@@ -2253,14 +2253,14 @@ describe("sisyphus-task", () => {
     })
   })
 
-  describe("prometheus self-delegation block", () => {
-    test("prometheus cannot delegate to prometheus - returns error with guidance", async () => {
-      // given - current agent is prometheus
+  describe("xfabric-planner self-delegation block", () => {
+    test("xfabric-planner cannot delegate to xfabric-planner - returns error with guidance", async () => {
+      // given - current agent is xfabric-planner
       const { createDelegateTask } = require("./tools")
-      
+
       const mockManager = { launch: async () => ({}) }
       const mockClient = {
-        app: { agents: async () => ({ data: [{ name: "prometheus", mode: "subagent" }] }) },
+        app: { agents: async () => ({ data: [{ name: "xfabric-planner", mode: "subagent" }] }) },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
@@ -2270,91 +2270,91 @@ describe("sisyphus-task", () => {
           status: async () => ({ data: {} }),
         },
       }
-      
+
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
       })
-      
+
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "prometheus",
+        agent: "xfabric-planner",
         abort: new AbortController().signal,
       }
-      
-      // when - prometheus tries to delegate to prometheus
+
+      // when - xfabric-planner tries to delegate to xfabric-planner
       const result = await tool.execute(
         {
           description: "Test self-delegation block",
           prompt: "Create a plan",
-          subagent_type: "prometheus",
+          subagent_type: "xfabric-planner",
           run_in_background: false,
           load_skills: [],
         },
         toolContext
       )
-      
-      // then - should return error telling prometheus to create plan directly
-      expect(result).toContain("prometheus")
+
+      // then - should return error telling xfabric-planner to create plan directly
+      expect(result).toContain("xfabric-planner")
       expect(result).toContain("directly")
     })
 
-    test("non-prometheus agent CAN delegate to prometheus - proceeds normally", async () => {
-      // given - current agent is sisyphus
+    test("non-planner agent CAN delegate to xfabric-planner - proceeds normally", async () => {
+      // given - current agent is xfabric-orchestrator
       const { createDelegateTask } = require("./tools")
-      
+
       const mockManager = { launch: async () => ({}) }
       const mockClient = {
-        app: { agents: async () => ({ data: [{ name: "prometheus", mode: "subagent" }] }) },
+        app: { agents: async () => ({ data: [{ name: "xfabric-planner", mode: "subagent" }] }) },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
-          create: async () => ({ data: { id: "ses_prometheus_allowed" } }),
+          create: async () => ({ data: { id: "ses_planner_allowed" } }),
           prompt: async () => ({ data: {} }),
           messages: async () => ({
             data: [{ info: { role: "assistant" }, parts: [{ type: "text", text: "Plan created successfully" }] }]
           }),
-          status: async () => ({ data: { "ses_prometheus_allowed": { type: "idle" } } }),
+          status: async () => ({ data: { "ses_planner_allowed": { type: "idle" } } }),
         },
       }
-      
+
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
       })
-      
+
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
-      
-      // when - sisyphus delegates to prometheus
+
+      // when - xfabric-orchestrator delegates to xfabric-planner
       const result = await tool.execute(
         {
-          description: "Test prometheus delegation from non-prometheus agent",
+          description: "Test xfabric-planner delegation from non-planner agent",
           prompt: "Create a plan",
-          subagent_type: "prometheus",
+          subagent_type: "xfabric-planner",
           run_in_background: false,
           load_skills: [],
         },
         toolContext
       )
-      
+
       // then - should proceed normally
       expect(result).not.toContain("Cannot delegate")
       expect(result).toContain("Plan created successfully")
     }, { timeout: 20000 })
 
-    test("case-insensitive: Prometheus (capitalized) cannot delegate to prometheus", async () => {
-      // given - current agent is Prometheus (capitalized)
+    test("case-insensitive: Xfabric-planner (capitalized) cannot delegate to xfabric-planner", async () => {
+      // given - current agent is Xfabric-planner (capitalized)
       const { createDelegateTask } = require("./tools")
-      
+
       const mockManager = { launch: async () => ({}) }
       const mockClient = {
-        app: { agents: async () => ({ data: [{ name: "prometheus", mode: "subagent" }] }) },
+        app: { agents: async () => ({ data: [{ name: "xfabric-planner", mode: "subagent" }] }) },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
@@ -2364,33 +2364,33 @@ describe("sisyphus-task", () => {
           status: async () => ({ data: {} }),
         },
       }
-      
+
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
       })
-      
+
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "Prometheus",
+        agent: "Xfabric-planner",
         abort: new AbortController().signal,
       }
-      
-      // when - Prometheus tries to delegate to prometheus
+
+      // when - Xfabric-planner tries to delegate to xfabric-planner
       const result = await tool.execute(
         {
           description: "Test case-insensitive block",
           prompt: "Create a plan",
-          subagent_type: "prometheus",
+          subagent_type: "xfabric-planner",
           run_in_background: false,
           load_skills: [],
         },
         toolContext
       )
-      
+
       // then - should still return error
-      expect(result).toContain("prometheus")
+      expect(result).toContain("xfabric-planner")
       expect(result).toContain("directly")
     })
   })
@@ -2438,7 +2438,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -2472,14 +2472,14 @@ describe("sisyphus-task", () => {
         app: {
           agents: async () => ({
             data: [
-              { name: "oracle", mode: "subagent", model: { providerID: "anthropic", modelID: "claude-opus-4-5" } },
+              { name: "xfabric-advisor", mode: "subagent", model: { providerID: "anthropic", modelID: "claude-opus-4-5" } },
             ],
           }),
         },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
-          create: async () => ({ data: { id: "ses_oracle_model" } }),
+          create: async () => ({ data: { id: "ses_advisor_model" } }),
           prompt: async (input: any) => {
             promptBody = input.body
             return { data: {} }
@@ -2487,7 +2487,7 @@ describe("sisyphus-task", () => {
           messages: async () => ({
             data: [{ info: { role: "assistant" }, parts: [{ type: "text", text: "Consultation done" }] }],
           }),
-          status: async () => ({ data: { "ses_oracle_model": { type: "idle" } } }),
+          status: async () => ({ data: { "ses_advisor_model": { type: "idle" } } }),
         },
       }
 
@@ -2499,16 +2499,16 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
-      // when - delegating to oracle agent via subagent_type in sync mode
+      // when - delegating to xfabric-advisor agent via subagent_type in sync mode
       await tool.execute(
         {
-          description: "Consult oracle",
+          description: "Consult xfabric-advisor",
           prompt: "Review architecture",
-          subagent_type: "oracle",
+          subagent_type: "xfabric-advisor",
           run_in_background: false,
           load_skills: [],
         },
@@ -2560,7 +2560,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -2581,19 +2581,19 @@ describe("sisyphus-task", () => {
     }, { timeout: 20000 })
   })
 
-  describe("prometheus subagent delegate_task permission", () => {
-    test("prometheus subagent should have delegate_task permission enabled", async () => {
-      // given - sisyphus delegates to prometheus
+  describe("xfabric-planner subagent delegate_task permission", () => {
+    test("xfabric-planner subagent should have delegate_task permission enabled", async () => {
+      // given - xfabric-orchestrator delegates to xfabric-planner
       const { createDelegateTask } = require("./tools")
       let promptBody: any
-      
+
       const mockManager = { launch: async () => ({}) }
       const mockClient = {
-        app: { agents: async () => ({ data: [{ name: "prometheus", mode: "subagent" }] }) },
+        app: { agents: async () => ({ data: [{ name: "xfabric-planner", mode: "subagent" }] }) },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
-          create: async () => ({ data: { id: "ses_prometheus_delegate" } }),
+          create: async () => ({ data: { id: "ses_planner_delegate" } }),
           prompt: async (input: any) => {
             promptBody = input.body
             return { data: {} }
@@ -2601,50 +2601,50 @@ describe("sisyphus-task", () => {
           messages: async () => ({
             data: [{ info: { role: "assistant" }, parts: [{ type: "text", text: "Plan created" }] }]
           }),
-          status: async () => ({ data: { "ses_prometheus_delegate": { type: "idle" } } }),
+          status: async () => ({ data: { "ses_planner_delegate": { type: "idle" } } }),
         },
       }
-      
+
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
       })
-      
+
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
-      
-      // when - sisyphus delegates to prometheus
+
+      // when - xfabric-orchestrator delegates to xfabric-planner
       await tool.execute(
         {
-          description: "Test prometheus delegate_task permission",
+          description: "Test xfabric-planner delegate_task permission",
           prompt: "Create a plan",
-          subagent_type: "prometheus",
+          subagent_type: "xfabric-planner",
           run_in_background: false,
           load_skills: [],
         },
         toolContext
       )
-      
-      // then - prometheus should have delegate_task permission
+
+      // then - xfabric-planner should have delegate_task permission
       expect(promptBody.tools.delegate_task).toBe(true)
     }, { timeout: 20000 })
 
-    test("non-prometheus subagent should NOT have delegate_task permission", async () => {
-      // given - sisyphus delegates to oracle (non-prometheus)
+    test("non-planner subagent should NOT have delegate_task permission", async () => {
+      // given - xfabric-orchestrator delegates to xfabric-advisor (non-planner)
       const { createDelegateTask } = require("./tools")
       let promptBody: any
-      
+
       const mockManager = { launch: async () => ({}) }
       const mockClient = {
-        app: { agents: async () => ({ data: [{ name: "oracle", mode: "subagent" }] }) },
+        app: { agents: async () => ({ data: [{ name: "xfabric-advisor", mode: "subagent" }] }) },
         config: { get: async () => ({ data: { model: SYSTEM_DEFAULT_MODEL } }) },
         session: {
           get: async () => ({ data: { directory: "/project" } }),
-          create: async () => ({ data: { id: "ses_oracle_no_delegate" } }),
+          create: async () => ({ data: { id: "ses_advisor_no_delegate" } }),
           prompt: async (input: any) => {
             promptBody = input.body
             return { data: {} }
@@ -2652,35 +2652,35 @@ describe("sisyphus-task", () => {
           messages: async () => ({
             data: [{ info: { role: "assistant" }, parts: [{ type: "text", text: "Consultation done" }] }]
           }),
-          status: async () => ({ data: { "ses_oracle_no_delegate": { type: "idle" } } }),
+          status: async () => ({ data: { "ses_advisor_no_delegate": { type: "idle" } } }),
         },
       }
-      
+
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
       })
-      
+
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
-      
-      // when - sisyphus delegates to oracle
+
+      // when - xfabric-orchestrator delegates to xfabric-advisor
       await tool.execute(
         {
-          description: "Test oracle no delegate_task permission",
+          description: "Test xfabric-advisor no delegate_task permission",
           prompt: "Consult on architecture",
-          subagent_type: "oracle",
+          subagent_type: "xfabric-advisor",
           run_in_background: false,
           load_skills: [],
         },
         toolContext
       )
-      
-      // then - oracle should NOT have delegate_task permission
+
+      // then - xfabric-advisor should NOT have delegate_task permission
       expect(promptBody.tools.delegate_task).toBe(false)
     }, { timeout: 20000 })
   })
@@ -2718,7 +2718,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -2735,7 +2735,7 @@ describe("sisyphus-task", () => {
       )
 
       // then - title should follow OpenCode format
-      expect(createBody.title).toBe("Implement feature X (@sisyphus-junior subagent)")
+      expect(createBody.title).toBe("Implement feature X (@xfabric-worker subagent)")
     }, { timeout: 10000 })
 
     test("sync task output includes <task_metadata> block with session_id", async () => {
@@ -2766,7 +2766,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 
@@ -2797,7 +2797,7 @@ describe("sisyphus-task", () => {
           id: "bg_meta_test",
           sessionID: "ses_bg_metadata",
           description: "Background metadata test",
-          agent: "sisyphus-junior",
+          agent: "xfabric-worker",
           status: "running",
         }),
       }
@@ -2820,7 +2820,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "xfabric-orchestrator",
         abort: new AbortController().signal,
       }
 

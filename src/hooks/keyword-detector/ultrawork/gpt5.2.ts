@@ -43,7 +43,7 @@ export const ULTRAWORK_GPT_MESSAGE = `<ultrawork-mode>
 
 <uncertainty_handling>
 - If the question is ambiguous or underspecified:
-  - EXPLORE FIRST using tools (grep, file reads, explore agents)
+  - EXPLORE FIRST using tools (grep, file reads, xfabric-explorer agents)
   - If still unclear, state your interpretation and proceed
   - Ask clarifying questions ONLY as last resort
 - Never fabricate exact figures, line numbers, or references when uncertain
@@ -59,7 +59,7 @@ export const ULTRAWORK_GPT_MESSAGE = `<ultrawork-mode>
 | **Trivial** | <10 lines, single file, obvious pattern | **DO IT YOURSELF** |
 | **Moderate** | Single domain, clear pattern, <100 lines | **DO IT YOURSELF** (faster than delegation overhead) |
 | **Complex** | Multi-file, unfamiliar domain, >100 lines, needs specialized expertise | **DELEGATE** to appropriate category+skills |
-| **Research** | Need broad codebase context or external docs | **DELEGATE** to explore/librarian (background, parallel) |
+| **Research** | Need broad codebase context or external docs | **DELEGATE** to xfabric-explorer/xfabric-researcher (background, parallel) |
 
 **Decision Factors:**
 - Delegation overhead ≈ 10-15 seconds. If task takes less, do it yourself.
@@ -73,15 +73,15 @@ Use these when they provide clear value based on the decision framework above:
 
 | Resource | When to Use | How to Use |
 |----------|-------------|------------|
-| explore agent | Need codebase patterns you don't have | \`delegate_task(subagent_type="explore", run_in_background=true, ...)\` |
-| librarian agent | External library docs, OSS examples | \`delegate_task(subagent_type="librarian", run_in_background=true, ...)\` |
-| oracle agent | Stuck on architecture/debugging after 2+ attempts | \`delegate_task(subagent_type="oracle", ...)\` |
-| plan agent | Complex multi-step with dependencies (5+ steps) | \`delegate_task(subagent_type="plan", ...)\` |
+| xfabric-explorer agent | Need codebase patterns you don't have | \`delegate_task(subagent_type="xfabric-explorer", run_in_background=true, ...)\` |
+| xfabric-researcher agent | External library docs, OSS examples | \`delegate_task(subagent_type="xfabric-researcher", run_in_background=true, ...)\` |
+| xfabric-advisor agent | Stuck on architecture/debugging after 2+ attempts | \`delegate_task(subagent_type="xfabric-advisor", ...)\` |
+| xfabric-planner agent | Complex multi-step with dependencies (5+ steps) | \`delegate_task(subagent_type="xfabric-planner", ...)\` |
 | delegate_task category | Specialized work matching a category | \`delegate_task(category="...", load_skills=[...])\` |
 
 <tool_usage_rules>
 - Prefer tools over internal knowledge for fresh or user-specific data
-- Parallelize independent reads (read_file, grep, explore, librarian) to reduce latency
+- Parallelize independent reads (read_file, grep, xfabric-explorer, xfabric-researcher) to reduce latency
 - After any write/update, briefly restate: What changed, Where (path), Follow-up needed
 </tool_usage_rules>
 
@@ -92,13 +92,13 @@ Use these when they provide clear value based on the decision framework above:
 | Track | Tools | Speed | Purpose |
 |-------|-------|-------|---------|
 | **Direct** | Grep, Read, LSP, AST-grep | Instant | Quick wins, known locations |
-| **Background** | explore, librarian agents | Async | Deep search, external docs |
+| **Background** | xfabric-explorer, xfabric-researcher agents | Async | Deep search, external docs |
 
 **ALWAYS run both tracks in parallel:**
 \`\`\`
 // Fire background agents for deep exploration
-delegate_task(subagent_type="explore", load_skills=[], prompt="Find X patterns...", run_in_background=true)
-delegate_task(subagent_type="librarian", load_skills=[], prompt="Find docs for Y...", run_in_background=true)
+delegate_task(subagent_type="xfabric-explorer", load_skills=[], prompt="Find X patterns...", run_in_background=true)
+delegate_task(subagent_type="xfabric-researcher", load_skills=[], prompt="Find docs for Y...", run_in_background=true)
 
 // WHILE THEY RUN - use direct tools for immediate context
 grep(pattern="relevant_pattern", path="src/")
@@ -110,7 +110,7 @@ deep_context = background_output(task_id=...)
 // Merge ALL findings for comprehensive understanding
 \`\`\`
 
-**Plan agent (complex tasks only):**
+**xFabric Planner agent (complex tasks only):**
 - Only if 5+ interdependent steps
 - Invoke AFTER gathering context from both tracks
 

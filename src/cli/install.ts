@@ -40,12 +40,12 @@ function formatConfigSummary(config: InstallConfig): string {
 
   const claudeDetail = config.hasClaude ? (config.isMax20 ? "max20" : "standard") : undefined
   lines.push(formatProvider("Claude", config.hasClaude, claudeDetail))
-  lines.push(formatProvider("OpenAI/ChatGPT", config.hasOpenAI, "GPT-5.2 for Oracle"))
+  lines.push(formatProvider("OpenAI/ChatGPT", config.hasOpenAI, "GPT-5.2 for xFabric Advisor"))
   lines.push(formatProvider("Gemini", config.hasGemini))
   lines.push(formatProvider("GitHub Copilot", config.hasCopilot, "fallback"))
   lines.push(formatProvider("OpenCode Zen", config.hasOpencodeZen, "opencode/ models"))
-  lines.push(formatProvider("Z.ai Coding Plan", config.hasZaiCodingPlan, "Librarian/Multimodal"))
-  lines.push(formatProvider("Kimi For Coding", config.hasKimiForCoding, "Sisyphus/Prometheus fallback"))
+  lines.push(formatProvider("Z.ai Coding Plan", config.hasZaiCodingPlan, "Researcher/Viewer"))
+  lines.push(formatProvider("Kimi For Coding", config.hasKimiForCoding, "Orchestrator/Planner fallback"))
 
   lines.push("")
   lines.push(color.dim("─".repeat(40)))
@@ -187,7 +187,7 @@ async function runTuiMode(detected: DetectedConfig): Promise<InstallConfig | nul
     options: [
       { value: "no" as const, label: "No", hint: "Will use opencode/glm-4.7-free as fallback" },
       { value: "yes" as const, label: "Yes (standard)", hint: "Claude Opus 4.5 for orchestration" },
-      { value: "max20" as const, label: "Yes (max20 mode)", hint: "Full power with Claude Sonnet 4.5 for Librarian" },
+      { value: "max20" as const, label: "Yes (max20 mode)", hint: "Full power with Claude Sonnet 4.5 for Researcher" },
     ],
     initialValue: initial.claude,
   })
@@ -200,8 +200,8 @@ async function runTuiMode(detected: DetectedConfig): Promise<InstallConfig | nul
   const openai = await p.select({
     message: "Do you have an OpenAI/ChatGPT Plus subscription?",
     options: [
-      { value: "no" as const, label: "No", hint: "Oracle will use fallback models" },
-      { value: "yes" as const, label: "Yes", hint: "GPT-5.2 for Oracle (high-IQ debugging)" },
+      { value: "no" as const, label: "No", hint: "xFabric Advisor will use fallback models" },
+      { value: "yes" as const, label: "Yes", hint: "GPT-5.2 for xFabric Advisor (high-IQ debugging)" },
     ],
     initialValue: initial.openai,
   })
@@ -257,7 +257,7 @@ async function runTuiMode(detected: DetectedConfig): Promise<InstallConfig | nul
     message: "Do you have a Z.ai Coding Plan subscription?",
     options: [
       { value: "no" as const, label: "No", hint: "Will use other configured providers" },
-      { value: "yes" as const, label: "Yes", hint: "Fallback for Librarian and Multimodal Looker" },
+      { value: "yes" as const, label: "Yes", hint: "Fallback for Researcher and Viewer" },
     ],
     initialValue: initial.zaiCodingPlan,
   })
@@ -271,7 +271,7 @@ async function runTuiMode(detected: DetectedConfig): Promise<InstallConfig | nul
     message: "Do you have a Kimi For Coding subscription?",
     options: [
       { value: "no" as const, label: "No", hint: "Will use other configured providers" },
-      { value: "yes" as const, label: "Yes", hint: "Kimi K2.5 for Sisyphus/Prometheus fallback" },
+      { value: "yes" as const, label: "Yes", hint: "Kimi K2.5 for Orchestrator/Planner fallback" },
     ],
     initialValue: initial.kimiForCoding,
   })
@@ -302,7 +302,7 @@ async function runNonTuiInstall(args: InstallArgs): Promise<number> {
       console.log(`  ${SYMBOLS.bullet} ${err}`)
     }
     console.log()
-    printInfo("Usage: bunx oh-my-opencode install --no-tui --claude=<no|yes|max20> --gemini=<no|yes> --copilot=<no|yes>")
+    printInfo("Usage: bunx xfabric-agents install --no-tui --claude=<no|yes|max20> --gemini=<no|yes> --copilot=<no|yes>")
     console.log()
     return 1
   }
@@ -332,7 +332,7 @@ async function runNonTuiInstall(args: InstallArgs): Promise<number> {
 
   const config = argsToConfig(args)
 
-  printStep(step++, totalSteps, "Adding oh-my-opencode plugin...")
+  printStep(step++, totalSteps, "Adding xfabric-agents plugin...")
   const pluginResult = await addPluginToOpenCodeConfig(VERSION)
   if (!pluginResult.success) {
     printError(`Failed: ${pluginResult.error}`)
@@ -360,7 +360,7 @@ async function runNonTuiInstall(args: InstallArgs): Promise<number> {
     step += 2
   }
 
-  printStep(step++, totalSteps, "Writing oh-my-opencode configuration...")
+  printStep(step++, totalSteps, "Writing xfabric-agents configuration...")
   const omoResult = writeOmoConfig(config)
   if (!omoResult.success) {
     printError(`Failed: ${omoResult.error}`)
@@ -374,7 +374,7 @@ async function runNonTuiInstall(args: InstallArgs): Promise<number> {
     console.log()
     console.log(color.bgRed(color.white(color.bold(" CRITICAL WARNING "))))
     console.log()
-    console.log(color.red(color.bold("  Sisyphus agent is STRONGLY optimized for Claude Opus 4.5.")))
+    console.log(color.red(color.bold("  xFabric Orchestrator agent is STRONGLY optimized for Claude Opus 4.5.")))
     console.log(color.red("  Without Claude, you may experience significantly degraded performance:"))
     console.log(color.dim("    • Reduced orchestration quality"))
     console.log(color.dim("    • Weaker tool selection and delegation"))
@@ -400,7 +400,7 @@ async function runNonTuiInstall(args: InstallArgs): Promise<number> {
   )
 
   console.log(`${SYMBOLS.star} ${color.yellow("If you found this helpful, consider starring the repo!")}`)
-  console.log(`  ${color.dim("gh api --silent --method PUT /user/starred/code-yeongyu/oh-my-opencode >/dev/null 2>&1 || true")}`)
+  console.log(`  ${color.dim("gh api --silent --method PUT /user/starred/multiversx/oh-my-opencode >/dev/null 2>&1 || true")}`)
   console.log()
   console.log(color.dim("oMoMoMoMo... Enjoy!"))
   console.log()
@@ -449,7 +449,7 @@ export async function install(args: InstallArgs): Promise<number> {
   const config = await runTuiMode(detected)
   if (!config) return 1
 
-  s.start("Adding oh-my-opencode to OpenCode config")
+  s.start("Adding xfabric-agents to OpenCode config")
   const pluginResult = await addPluginToOpenCodeConfig(VERSION)
   if (!pluginResult.success) {
     s.stop(`Failed to add plugin: ${pluginResult.error}`)
@@ -478,7 +478,7 @@ export async function install(args: InstallArgs): Promise<number> {
     s.stop(`Provider config added to ${color.cyan(providerResult.configPath)}`)
   }
 
-  s.start("Writing oh-my-opencode configuration")
+  s.start("Writing xfabric-agents configuration")
   const omoResult = writeOmoConfig(config)
   if (!omoResult.success) {
     s.stop(`Failed to write config: ${omoResult.error}`)
@@ -491,7 +491,7 @@ export async function install(args: InstallArgs): Promise<number> {
     console.log()
     console.log(color.bgRed(color.white(color.bold(" CRITICAL WARNING "))))
     console.log()
-    console.log(color.red(color.bold("  Sisyphus agent is STRONGLY optimized for Claude Opus 4.5.")))
+    console.log(color.red(color.bold("  xFabric Orchestrator agent is STRONGLY optimized for Claude Opus 4.5.")))
     console.log(color.red("  Without Claude, you may experience significantly degraded performance:"))
     console.log(color.dim("    • Reduced orchestration quality"))
     console.log(color.dim("    • Weaker tool selection and delegation"))
@@ -518,7 +518,7 @@ export async function install(args: InstallArgs): Promise<number> {
   )
 
   p.log.message(`${color.yellow("★")} If you found this helpful, consider starring the repo!`)
-  p.log.message(`  ${color.dim("gh api --silent --method PUT /user/starred/code-yeongyu/oh-my-opencode >/dev/null 2>&1 || true")}`)
+  p.log.message(`  ${color.dim("gh api --silent --method PUT /user/starred/multiversx/oh-my-opencode >/dev/null 2>&1 || true")}`)
 
   p.outro(color.green("oMoMoMoMo... Enjoy!"))
 

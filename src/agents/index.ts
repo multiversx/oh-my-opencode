@@ -1,23 +1,23 @@
 export * from "./types"
 export { createBuiltinAgents } from "./utils"
 export type { AvailableAgent, AvailableCategory, AvailableSkill } from "./dynamic-agent-prompt-builder"
-export { createSisyphusAgent } from "./sisyphus"
-export { createOracleAgent, ORACLE_PROMPT_METADATA } from "./oracle"
-export { createLibrarianAgent, LIBRARIAN_PROMPT_METADATA } from "./librarian"
-export { createExploreAgent, EXPLORE_PROMPT_METADATA } from "./explore"
+export { createXfabricOrchestratorAgent } from "./xfabric-orchestrator"
+export { createXfabricAdvisorAgent, XFABRIC_ADVISOR_PROMPT_METADATA } from "./xfabric-advisor"
+export { createXfabricResearcherAgent, XFABRIC_RESEARCHER_PROMPT_METADATA } from "./xfabric-researcher"
+export { createXfabricExplorerAgent, XFABRIC_EXPLORER_PROMPT_METADATA } from "./xfabric-explorer"
 
 
-export { createMultimodalLookerAgent, MULTIMODAL_LOOKER_PROMPT_METADATA } from "./multimodal-looker"
-export { createMetisAgent, METIS_SYSTEM_PROMPT, metisPromptMetadata } from "./metis"
-export { createMomusAgent, MOMUS_SYSTEM_PROMPT, momusPromptMetadata } from "./momus"
-export { createAtlasAgent, atlasPromptMetadata } from "./atlas"
+export { createXfabricViewerAgent, XFABRIC_VIEWER_PROMPT_METADATA } from "./xfabric-viewer"
+export { createXfabricConsultantAgent, XFABRIC_CONSULTANT_SYSTEM_PROMPT, xfabricConsultantPromptMetadata } from "./xfabric-consultant"
+export { createXfabricReviewerAgent, XFABRIC_REVIEWER_SYSTEM_PROMPT, xfabricReviewerPromptMetadata } from "./xfabric-reviewer"
+export { createXfabricExecutorAgent, xfabricExecutorPromptMetadata } from "./xfabric-executor"
 export {
-  PROMETHEUS_SYSTEM_PROMPT,
-  PROMETHEUS_PERMISSION,
-  PROMETHEUS_IDENTITY_CONSTRAINTS,
-  PROMETHEUS_INTERVIEW_MODE,
-  PROMETHEUS_PLAN_GENERATION,
-  PROMETHEUS_HIGH_ACCURACY_MODE,
-  PROMETHEUS_PLAN_TEMPLATE,
-  PROMETHEUS_BEHAVIORAL_SUMMARY,
-} from "./prometheus"
+  XFABRIC_PLANNER_SYSTEM_PROMPT,
+  XFABRIC_PLANNER_PERMISSION,
+  XFABRIC_PLANNER_IDENTITY_CONSTRAINTS,
+  XFABRIC_PLANNER_INTERVIEW_MODE,
+  XFABRIC_PLANNER_PLAN_GENERATION,
+  XFABRIC_PLANNER_HIGH_ACCURACY_MODE,
+  XFABRIC_PLANNER_PLAN_TEMPLATE,
+  XFABRIC_PLANNER_BEHAVIORAL_SUMMARY,
+} from "./xfabric-planner"

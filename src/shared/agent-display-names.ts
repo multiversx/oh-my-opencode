@@ -1,19 +1,20 @@
 /**
  * Agent config keys to display names mapping.
- * Config keys are lowercase (e.g., "sisyphus", "atlas").
- * Display names include suffixes for UI/logs (e.g., "Sisyphus (Ultraworker)").
+ * Config keys are lowercase (e.g., "xfabric-orchestrator", "xfabric-executor").
+ * Display names include suffixes for UI/logs (e.g., "xFabric Orchestrator (Ultraworker)").
  */
 export const AGENT_DISPLAY_NAMES: Record<string, string> = {
-  sisyphus: "Sisyphus (Ultraworker)",
-  atlas: "Atlas (Plan Execution Orchestrator)",
-  prometheus: "Prometheus (Plan Builder)",
-  "sisyphus-junior": "Sisyphus-Junior",
-  metis: "Metis (Plan Consultant)",
-  momus: "Momus (Plan Reviewer)",
-  oracle: "oracle",
-  librarian: "librarian",
-  explore: "explore",
-  "multimodal-looker": "multimodal-looker",
+  "xfabric-orchestrator": "xFabric Orchestrator (Ultraworker)",
+  "xfabric-executor": "xFabric Executor (Plan Execution)",
+  "xfabric-planner": "xFabric Planner (Plan Builder)",
+  "xfabric-worker": "xFabric Worker",
+  "xfabric-consultant": "xFabric Consultant",
+  "xfabric-reviewer": "xFabric Reviewer",
+  "xfabric-advisor": "xFabric Advisor",
+  "xfabric-researcher": "xFabric Researcher",
+  "xfabric-explorer": "xFabric Explorer",
+  "xfabric-viewer": "xFabric Viewer",
+  "xfabric-builder": "xFabric Builder",
 }
 
 /**

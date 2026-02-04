@@ -23,17 +23,17 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: Legacy names should be migrated to lowercase
+    // then: Legacy names should be migrated to xfabric names
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ temperature: 0.5 })
-    expect(migrated["prometheus"]).toEqual({ prompt: "custom prompt" })
+    expect(migrated["xfabric-orchestrator"]).toEqual({ temperature: 0.5 })
+    expect(migrated["xfabric-planner"]).toEqual({ prompt: "custom prompt" })
     expect(migrated["omo"]).toBeUndefined()
     expect(migrated["OmO"]).toBeUndefined()
     expect(migrated["OmO-Plan"]).toBeUndefined()
   })
 
-  test("preserves current agent names unchanged", () => {
-    // given: Config with current agent names
+  test("migrates legacy lowercase agent names to xfabric names", () => {
+    // given: Config with legacy lowercase agent names
     const agents = {
       oracle: { model: "openai/gpt-5.2" },
       librarian: { model: "google/gemini-3-flash" },
@@ -43,11 +43,11 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: Current names should remain unchanged
-    expect(changed).toBe(false)
-    expect(migrated["oracle"]).toEqual({ model: "openai/gpt-5.2" })
-    expect(migrated["librarian"]).toEqual({ model: "google/gemini-3-flash" })
-    expect(migrated["explore"]).toEqual({ model: "opencode/gpt-5-nano" })
+    // then: Legacy names should be migrated to xfabric names
+    expect(changed).toBe(true)
+    expect(migrated["xfabric-advisor"]).toEqual({ model: "openai/gpt-5.2" })
+    expect(migrated["xfabric-researcher"]).toEqual({ model: "google/gemini-3-flash" })
+    expect(migrated["xfabric-explorer"]).toEqual({ model: "opencode/gpt-5-nano" })
   })
 
   test("handles case-insensitive migration", () => {
@@ -62,9 +62,9 @@ describe("migrateAgentNames", () => {
     const { migrated, changed } = migrateAgentNames(agents)
 
     // then: Case-insensitive lookup should migrate correctly
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
-    expect(migrated["prometheus"]).toEqual({ prompt: "test" })
-    expect(migrated["atlas"]).toEqual({ model: "openai/gpt-5.2" })
+    expect(migrated["xfabric-orchestrator"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-planner"]).toEqual({ prompt: "test" })
+    expect(migrated["xfabric-executor"]).toEqual({ model: "openai/gpt-5.2" })
   })
 
   test("passes through unknown agent names unchanged", () => {
@@ -81,7 +81,7 @@ describe("migrateAgentNames", () => {
     expect(migrated["custom-agent"]).toEqual({ model: "custom/model" })
   })
 
-  test("migrates orchestrator-sisyphus to atlas", () => {
+  test("migrates orchestrator-sisyphus to xfabric-executor", () => {
     // given: Config with legacy orchestrator-sisyphus agent name
     const agents = {
       "orchestrator-sisyphus": { model: "anthropic/claude-opus-4-5" },
@@ -90,13 +90,13 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: orchestrator-sisyphus should be migrated to atlas
+    // then: orchestrator-sisyphus should be migrated to xfabric-executor
     expect(changed).toBe(true)
-    expect(migrated["atlas"]).toEqual({ model: "anthropic/claude-opus-4-5" })
+    expect(migrated["xfabric-executor"]).toEqual({ model: "anthropic/claude-opus-4-5" })
     expect(migrated["orchestrator-sisyphus"]).toBeUndefined()
   })
 
-  test("migrates lowercase atlas to atlas", () => {
+  test("migrates lowercase atlas to xfabric-executor", () => {
     // given: Config with lowercase atlas agent name
     const agents = {
       atlas: { model: "anthropic/claude-opus-4-5" },
@@ -105,96 +105,96 @@ describe("migrateAgentNames", () => {
     // when: Migrate agent names
     const { migrated, changed } = migrateAgentNames(agents)
 
-    // then: lowercase atlas should remain atlas (no change needed)
-    expect(changed).toBe(false)
-    expect(migrated["atlas"]).toEqual({ model: "anthropic/claude-opus-4-5" })
+    // then: atlas should be migrated to xfabric-executor
+    expect(changed).toBe(true)
+    expect(migrated["xfabric-executor"]).toEqual({ model: "anthropic/claude-opus-4-5" })
   })
 
-  test("migrates Sisyphus variants to lowercase", () => {
+  test("migrates Sisyphus variants to xfabric-orchestrator", () => {
     // given agents config with "Sisyphus" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus"
+    // then key becomes "xfabric-orchestrator"
     const agents = { "Sisyphus": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-orchestrator"]).toEqual({ model: "test" })
     expect(migrated["Sisyphus"]).toBeUndefined()
   })
 
-  test("migrates omo key to sisyphus", () => {
+  test("migrates omo key to xfabric-orchestrator", () => {
     // given agents config with "omo" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus"
+    // then key becomes "xfabric-orchestrator"
     const agents = { "omo": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-orchestrator"]).toEqual({ model: "test" })
     expect(migrated["omo"]).toBeUndefined()
   })
 
-  test("migrates Atlas variants to lowercase", () => {
+  test("migrates Atlas variants to xfabric-executor", () => {
     // given agents config with "Atlas" key
     // when migrateAgentNames called
-    // then key becomes "atlas"
+    // then key becomes "xfabric-executor"
     const agents = { "Atlas": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["atlas"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-executor"]).toEqual({ model: "test" })
     expect(migrated["Atlas"]).toBeUndefined()
   })
 
-  test("migrates Prometheus variants to lowercase", () => {
+  test("migrates Prometheus variants to xfabric-planner", () => {
     // given agents config with "Prometheus (Planner)" key
     // when migrateAgentNames called
-    // then key becomes "prometheus"
+    // then key becomes "xfabric-planner"
     const agents = { "Prometheus (Planner)": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["prometheus"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-planner"]).toEqual({ model: "test" })
     expect(migrated["Prometheus (Planner)"]).toBeUndefined()
   })
 
-  test("migrates Metis variants to lowercase", () => {
+  test("migrates Metis variants to xfabric-consultant", () => {
     // given agents config with "Metis (Plan Consultant)" key
     // when migrateAgentNames called
-    // then key becomes "metis"
+    // then key becomes "xfabric-consultant"
     const agents = { "Metis (Plan Consultant)": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["metis"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-consultant"]).toEqual({ model: "test" })
     expect(migrated["Metis (Plan Consultant)"]).toBeUndefined()
   })
 
-  test("migrates Momus variants to lowercase", () => {
+  test("migrates Momus variants to xfabric-reviewer", () => {
     // given agents config with "Momus (Plan Reviewer)" key
     // when migrateAgentNames called
-    // then key becomes "momus"
+    // then key becomes "xfabric-reviewer"
     const agents = { "Momus (Plan Reviewer)": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["momus"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-reviewer"]).toEqual({ model: "test" })
     expect(migrated["Momus (Plan Reviewer)"]).toBeUndefined()
   })
 
-  test("migrates Sisyphus-Junior to lowercase", () => {
+  test("migrates Sisyphus-Junior to xfabric-worker", () => {
     // given agents config with "Sisyphus-Junior" key
     // when migrateAgentNames called
-    // then key becomes "sisyphus-junior"
+    // then key becomes "xfabric-worker"
     const agents = { "Sisyphus-Junior": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
     expect(changed).toBe(true)
-    expect(migrated["sisyphus-junior"]).toEqual({ model: "test" })
+    expect(migrated["xfabric-worker"]).toEqual({ model: "test" })
     expect(migrated["Sisyphus-Junior"]).toBeUndefined()
   })
 
-  test("preserves lowercase passthrough", () => {
+  test("migrates oracle to xfabric-advisor", () => {
     // given agents config with "oracle" key
     // when migrateAgentNames called
-    // then key remains "oracle" (no change needed)
+    // then key becomes "xfabric-advisor"
     const agents = { "oracle": { model: "test" } }
     const { migrated, changed } = migrateAgentNames(agents)
-    expect(changed).toBe(false)
-    expect(migrated["oracle"]).toEqual({ model: "test" })
+    expect(changed).toBe(true)
+    expect(migrated["xfabric-advisor"]).toEqual({ model: "test" })
   })
 })
 
@@ -256,16 +256,16 @@ describe("migrateHookNames", () => {
     expect(migrated).toEqual(["anthropic-context-window-limit-recovery"])
   })
 
-  test("migrates sisyphus-orchestrator to atlas", () => {
+  test("migrates sisyphus-orchestrator to xfabric-executor", () => {
     // given: Config with legacy sisyphus-orchestrator hook
     const hooks = ["sisyphus-orchestrator", "comment-checker"]
 
     // when: Migrate hook names
     const { migrated, changed, removed } = migrateHookNames(hooks)
 
-    // then: sisyphus-orchestrator should be migrated to atlas
+    // then: sisyphus-orchestrator should be migrated to xfabric-executor
     expect(changed).toBe(true)
-    expect(migrated).toContain("atlas")
+    expect(migrated).toContain("xfabric-executor")
     expect(migrated).toContain("comment-checker")
     expect(migrated).not.toContain("sisyphus-orchestrator")
     expect(removed).toEqual([])
@@ -295,7 +295,7 @@ describe("migrateHookNames", () => {
     // then: Legacy should be renamed, removed should be filtered
     expect(changed).toBe(true)
     expect(migrated).toContain("anthropic-context-window-limit-recovery")
-    expect(migrated).toContain("atlas")
+    expect(migrated).toContain("xfabric-executor")
     expect(migrated).toContain("preemptive-compaction")
     expect(removed).toEqual([])
   })
@@ -334,7 +334,7 @@ describe("migrateConfigFile", () => {
     // then: Agent names should be migrated
     expect(needsWrite).toBe(true)
     const agents = rawConfig.agents as Record<string, unknown>
-    expect(agents["sisyphus"]).toBeDefined()
+    expect(agents["xfabric-orchestrator"]).toBeDefined()
   })
 
   test("migrates legacy hook names in disabled_hooks", () => {
@@ -357,7 +357,7 @@ describe("migrateConfigFile", () => {
     const rawConfig: Record<string, unknown> = {
       sisyphus_agent: { disabled: false },
       agents: {
-        sisyphus: { model: "test" },
+        "xfabric-orchestrator": { model: "test" },
       },
       disabled_hooks: ["anthropic-context-window-limit-recovery"],
     }
@@ -388,8 +388,8 @@ describe("migrateConfigFile", () => {
     expect(rawConfig.sisyphus_agent).toEqual({ disabled: false })
     expect(rawConfig.omo_agent).toBeUndefined()
     const agents = rawConfig.agents as Record<string, unknown>
-    expect(agents["sisyphus"]).toBeDefined()
-    expect(agents["prometheus"]).toBeDefined()
+    expect(agents["xfabric-orchestrator"]).toBeDefined()
+    expect(agents["xfabric-planner"]).toBeDefined()
     expect(rawConfig.disabled_hooks).toContain("anthropic-context-window-limit-recovery")
   })
 })
@@ -398,12 +398,12 @@ describe("migration maps", () => {
   test("AGENT_NAME_MAP contains all expected legacy mappings", () => {
     // given/#when: Check AGENT_NAME_MAP
     // then: Should contain all legacy → lowercase mappings
-    expect(AGENT_NAME_MAP["omo"]).toBe("sisyphus")
-    expect(AGENT_NAME_MAP["OmO"]).toBe("sisyphus")
-    expect(AGENT_NAME_MAP["OmO-Plan"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["omo-plan"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["Planner-Sisyphus"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["plan-consultant"]).toBe("metis")
+    expect(AGENT_NAME_MAP["omo"]).toBe("xfabric-orchestrator")
+    expect(AGENT_NAME_MAP["OmO"]).toBe("xfabric-orchestrator")
+    expect(AGENT_NAME_MAP["OmO-Plan"]).toBe("xfabric-planner")
+    expect(AGENT_NAME_MAP["omo-plan"]).toBe("xfabric-planner")
+    expect(AGENT_NAME_MAP["Planner-Sisyphus"]).toBe("xfabric-planner")
+    expect(AGENT_NAME_MAP["plan-consultant"]).toBe("xfabric-consultant")
   })
 
   test("HOOK_NAME_MAP contains anthropic-auto-compact migration", () => {
@@ -659,6 +659,7 @@ describe("migrateConfigFile with backup", () => {
 
   test("preserves model setting without auto-conversion to category", () => {
     // given: Config with model setting (should NOT be converted to category)
+    // Note: multimodal-looker and oracle are legacy names that get migrated to xfabric-* names
     const testConfigPath = "/tmp/test-config-preserve-model.json"
     const rawConfig: Record<string, unknown> = {
       agents: {
@@ -674,17 +675,18 @@ describe("migrateConfigFile with backup", () => {
     // when: Migrate config file
     const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
-    // then: No migration needed - model settings should be preserved as-is
-    expect(needsWrite).toBe(false)
+    // then: Agent names are migrated but model settings should be preserved as-is
+    expect(needsWrite).toBe(true)
 
     const agents = rawConfig.agents as Record<string, Record<string, unknown>>
-    expect(agents["multimodal-looker"].model).toBe("anthropic/claude-haiku-4-5")
-    expect(agents.oracle.model).toBe("openai/gpt-5.2")
+    expect(agents["xfabric-viewer"].model).toBe("anthropic/claude-haiku-4-5")
+    expect(agents["xfabric-advisor"].model).toBe("openai/gpt-5.2")
     expect(agents["my-custom-agent"].model).toBe("google/gemini-3-pro")
   })
 
   test("preserves category setting when explicitly set", () => {
     // given: Config with explicit category setting
+    // Note: multimodal-looker and oracle are legacy names that get migrated to xfabric-* names
     const testConfigPath = "/tmp/test-config-preserve-category.json"
     const rawConfig: Record<string, unknown> = {
       agents: {
@@ -699,24 +701,24 @@ describe("migrateConfigFile with backup", () => {
     // when: Migrate config file
     const needsWrite = migrateConfigFile(testConfigPath, rawConfig)
 
-    // then: No migration needed - category settings should be preserved as-is
-    expect(needsWrite).toBe(false)
+    // then: Agent names are migrated but category settings should be preserved as-is
+    expect(needsWrite).toBe(true)
 
     const agents = rawConfig.agents as Record<string, Record<string, unknown>>
-    expect(agents["multimodal-looker"].category).toBe("quick")
-    expect(agents.oracle.category).toBe("ultrabrain")
+    expect(agents["xfabric-viewer"].category).toBe("quick")
+    expect(agents["xfabric-advisor"].category).toBe("ultrabrain")
   })
 
   test("does not write when no migration needed", () => {
-     // given: Config with no migrations needed
+     // given: Config with no migrations needed (using current xfabric-* names)
      const testConfigPath = "/tmp/test-config-no-migration.json"
      const rawConfig: Record<string, unknown> = {
        agents: {
-         sisyphus: { model: "test" },
+         "xfabric-orchestrator": { model: "test" },
        },
      }
 
-     fs.writeFileSync(testConfigPath, globalThis.JSON.stringify({ agents: { sisyphus: { model: "test" } } }, null, 2))
+     fs.writeFileSync(testConfigPath, globalThis.JSON.stringify({ agents: { "xfabric-orchestrator": { model: "test" } } }, null, 2))
      cleanupPaths.push(testConfigPath)
 
      // Clean up any existing backup files from previous test runs

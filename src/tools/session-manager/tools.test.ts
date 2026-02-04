@@ -2,7 +2,7 @@ import { describe, test, expect } from "bun:test"
 import { session_list, session_read, session_search, session_info } from "./tools"
 import type { ToolContext } from "@opencode-ai/plugin/tool"
 
-const projectDir = "/Users/yeongyu/local-workspaces/oh-my-opencode"
+const projectDir = "/Users/yeongyu/local-workspaces/xfabric-agents"
 
 const mockContext: ToolContext = {
   sessionID: "test-session",
@@ -39,7 +39,7 @@ describe("session-manager tools", () => {
 
   test("session_list filters by project_path", async () => {
     // given
-    const projectPath = "/Users/yeongyu/local-workspaces/oh-my-opencode"
+    const projectPath = "/Users/yeongyu/local-workspaces/xfabric-agents"
 
     // when
     const result = await session_list.execute({ project_path: projectPath }, mockContext)

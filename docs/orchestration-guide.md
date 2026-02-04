@@ -1,4 +1,4 @@
-# Oh-My-OpenCode Orchestration Guide
+# xFabric Orchestration Guide
 
 ## TL;DR - When to Use What
 
@@ -6,7 +6,7 @@
 |------------|----------|-------------|
 | **Simple** | Just prompt | Simple tasks, quick fixes, single-file changes |
 | **Complex + Lazy** | Just type `ulw` or `ultrawork` | Complex tasks where explaining context is tedious. Agent figures it out. |
-| **Complex + Precise** | `@plan` → `/start-work` | Precise, multi-step work requiring true orchestration. Prometheus plans, Atlas executes. |
+| **Complex + Precise** | `@plan` → `/start-work` | Precise, multi-step work requiring true orchestration. xFabric Planner plans, xFabric Executor executes. |
 
 **Decision Flow:**
 
@@ -16,62 +16,62 @@ Is it a quick fix or simple task?
   └─ NO  → Is explaining the full context tedious?
              └─ YES → Type "ulw" and let the agent figure it out
              └─ NO  → Do you need precise, verifiable execution?
-                        └─ YES → Use @plan for Prometheus planning, then /start-work
+                        └─ YES → Use @plan for xFabric Planner planning, then /start-work
                         └─ NO  → Just use "ulw"
 ```
 
 ---
 
-This document provides a comprehensive guide to the orchestration system that implements Oh-My-OpenCode's core philosophy: **"Separation of Planning and Execution"**.
+This document provides a comprehensive guide to the orchestration system that implements xFabric's core philosophy: **"Separation of Planning and Execution"**.
 
 ## 1. Overview
 
 Traditional AI agents often mix planning and execution, leading to context pollution, goal drift, and AI slop (low-quality code).
 
-Oh-My-OpenCode solves this by clearly separating two roles:
+xFabric solves this by clearly separating two roles:
 
-1. **Prometheus (Planner)**: A pure strategist who never writes code. Establishes perfect plans through interviews and analysis.
-2. **Atlas (Executor)**: An orchestrator who executes plans. Delegates work to specialized agents and never stops until completion.
+1. **xFabric Planner (Planner)**: A pure strategist who never writes code. Establishes perfect plans through interviews and analysis.
+2. **xFabric Executor (Executor)**: An orchestrator who executes plans. Delegates work to specialized agents and never stops until completion.
 
 ---
 
-## 2. Prometheus Invocation: Agent Switch vs @plan
+## 2. xFabric Planner Invocation: Agent Switch vs @plan
 
-A common source of confusion is how to invoke Prometheus for planning. **Both methods achieve the same result** - use whichever feels natural.
+A common source of confusion is how to invoke xFabric Planner for planning. **Both methods achieve the same result** - use whichever feels natural.
 
-### Method 1: Switch to Prometheus Agent (Tab → Select Prometheus)
+### Method 1: Switch to xFabric Planner Agent (Tab → Select xFabric Planner)
 
 ```
 1. Press Tab at the prompt
-2. Select "Prometheus" from the agent list
+2. Select "xFabric Planner" from the agent list
 3. Describe your work: "I want to refactor the auth system"
 4. Answer interview questions
-5. Prometheus creates plan in .sisyphus/plans/{name}.md
+5. xFabric Planner creates plan in .sisyphus/plans/{name}.md
 ```
 
-### Method 2: Use @plan Command (in Sisyphus)
+### Method 2: Use @plan Command (in xFabric Orchestrator)
 
 ```
-1. Stay in Sisyphus (default agent)
+1. Stay in xFabric Orchestrator (default agent)
 2. Type: @plan "I want to refactor the auth system"
-3. The @plan command automatically switches to Prometheus
+3. The @plan command automatically switches to xFabric Planner
 4. Answer interview questions
-5. Prometheus creates plan in .sisyphus/plans/{name}.md
+5. xFabric Planner creates plan in .sisyphus/plans/{name}.md
 ```
 
 ### Which Should You Use?
 
 | Scenario | Recommended Method | Why |
 |----------|-------------------|-----|
-| **New session, starting fresh** | Switch to Prometheus agent | Clean mental model - you're entering "planning mode" |
-| **Already in Sisyphus, mid-work** | Use @plan | Convenient, no agent switch needed |
-| **Want explicit control** | Switch to Prometheus agent | Clear separation of planning vs execution contexts |
+| **New session, starting fresh** | Switch to xFabric Planner agent | Clean mental model - you're entering "planning mode" |
+| **Already in xFabric Orchestrator, mid-work** | Use @plan | Convenient, no agent switch needed |
+| **Want explicit control** | Switch to xFabric Planner agent | Clear separation of planning vs execution contexts |
 | **Quick planning interrupt** | Use @plan | Fastest path from current context |
 
-**Key Insight**: Both methods trigger the same Prometheus planning flow. The @plan command is simply a convenience shortcut that:
+**Key Insight**: Both methods trigger the same xFabric Planner planning flow. The @plan command is simply a convenience shortcut that:
 1. Detects the `@plan` keyword in your message
-2. Routes the request to Prometheus automatically
-3. Returns you to Sisyphus after planning completes
+2. Routes the request to xFabric Planner automatically
+3. Returns you to xFabric Orchestrator after planning completes
 
 ---
 
@@ -92,12 +92,12 @@ Check: Does .sisyphus/boulder.json exist?
     │   - Read the existing boulder state
     │   - Calculate progress (checked vs unchecked boxes)
     │   - Inject continuation prompt with remaining tasks
-    │   - Atlas continues where you left off
+    │   - xFabric Executor continues where you left off
     │
     └─ NO (fresh start) → INIT MODE
         - Find the most recent plan in .sisyphus/plans/
         - Create new boulder.json tracking this plan
-        - Switch session agent to Atlas
+        - Switch session agent to xFabric Executor
         - Begin execution from task 1
 ```
 
@@ -114,62 +114,62 @@ The `boulder.json` file tracks:
 ```
 Monday 9:00 AM
   └─ @plan "Build user authentication"
-  └─ Prometheus interviews and creates plan
+  └─ xFabric Planner interviews and creates plan
   └─ User: /start-work
-  └─ Atlas begins execution, creates boulder.json
+  └─ xFabric Executor begins execution, creates boulder.json
   └─ Task 1 complete, Task 2 in progress...
   └─ [Session ends - computer crash, user logout, etc.]
 
 Monday 2:00 PM (NEW SESSION)
-  └─ User opens new session (agent = Sisyphus by default)
+  └─ User opens new session (agent = xFabric Orchestrator by default)
   └─ User: /start-work
   └─ [start-work hook reads boulder.json]
   └─ "Resuming 'Build user authentication' - 3 of 8 tasks complete"
-  └─ Atlas continues from Task 3 (no context lost)
+  └─ xFabric Executor continues from Task 3 (no context lost)
 ```
 
-### When You DON'T Need to Manually Switch to Atlas
+### When You DON'T Need to Manually Switch to xFabric Executor
 
-Atlas is **automatically activated** when you run `/start-work`. You don't need to:
-- Switch to Atlas agent manually
+xFabric Executor is **automatically activated** when you run `/start-work`. You don't need to:
+- Switch to xFabric Executor agent manually
 - Remember which agent you were using
 - Worry about session continuity
 
 The `/start-work` command handles all of this.
 
-### When You MIGHT Want to Manually Switch to Atlas
+### When You MIGHT Want to Manually Switch to xFabric Executor
 
 There are rare cases where manual agent switching helps:
 
 | Scenario | Action | Why |
 |----------|--------|-----|
-| **Plan file was edited manually** | Switch to Atlas, read plan directly | Bypass boulder.json resume logic |
-| **Debugging orchestration issues** | Switch to Atlas for visibility | See Atlas-specific system prompts |
+| **Plan file was edited manually** | Switch to xFabric Executor, read plan directly | Bypass boulder.json resume logic |
+| **Debugging orchestration issues** | Switch to xFabric Executor for visibility | See xFabric Executor-specific system prompts |
 | **Force fresh execution** | Delete boulder.json, then /start-work | Start from task 1 instead of resuming |
-| **Multi-plan management** | Switch to Atlas to select specific plan | Override auto-selection |
+| **Multi-plan management** | Switch to xFabric Executor to select specific plan | Override auto-selection |
 
-**Command to manually switch:** Press `Tab` → Select "Atlas"
+**Command to manually switch:** Press `Tab` → Select "xFabric Executor"
 
 ---
 
-## 4. Execution Modes: Hephaestus vs Sisyphus+ultrawork
+## 4. Execution Modes: xFabric Builder vs xFabric Orchestrator+ultrawork
 
-Another common question: **When should I use Hephaestus vs just typing `ulw` in Sisyphus?**
+Another common question: **When should I use xFabric Builder vs just typing `ulw` in xFabric Orchestrator?**
 
 ### Quick Comparison
 
-| Aspect | Hephaestus | Sisyphus + `ulw` / `ultrawork` |
+| Aspect | xFabric Builder | xFabric Orchestrator + `ulw` / `ultrawork` |
 |--------|-----------|-------------------------------|
 | **Model** | GPT-5.2 Codex (medium reasoning) | Claude Opus 4.5 (your default) |
 | **Approach** | Autonomous deep worker | Keyword-activated ultrawork mode |
 | **Best For** | Complex architectural work, deep reasoning | General complex tasks, "just do it" scenarios |
-| **Planning** | Self-plans during execution | Uses Prometheus plans if available |
+| **Planning** | Self-plans during execution | Uses xFabric Planner plans if available |
 | **Delegation** | Heavy use of explore/librarian agents | Uses category-based delegation |
 | **Temperature** | 0.1 | 0.1 |
 
-### When to Use Hephaestus
+### When to Use xFabric Builder
 
-Switch to Hephaestus (Tab → Select Hephaestus) when:
+Switch to xFabric Builder (Tab → Select xFabric Builder) when:
 
 1. **Deep architectural reasoning needed**
    - "Design a new plugin system"
@@ -188,15 +188,15 @@ Switch to Hephaestus (Tab → Select Hephaestus) when:
 
 **Example:**
 ```
-[Switch to Hephaestus]
+[Switch to xFabric Builder]
 "I need to understand how data flows through this entire system
 and identify all the places where we might lose transactions.
-Explore thoroughly before proposing fixes."
+xFabric Explorer thoroughly before proposing fixes."
 ```
 
-### When to Use Sisyphus + `ulw` / `ultrawork`
+### When to Use xFabric Orchestrator + `ulw` / `ultrawork`
 
-Use the `ulw` keyword in Sisyphus when:
+Use the `ulw` keyword in xFabric Orchestrator when:
 
 1. **You want the agent to figure it out**
    - "ulw fix the failing tests"
@@ -211,16 +211,16 @@ Use the `ulw` keyword in Sisyphus when:
    - Trust the agent to explore and decide
 
 4. **You want to leverage existing plans**
-   - If a Prometheus plan exists, `ulw` mode can use it
+   - If a xFabric Planner plan exists, `ulw` mode can use it
    - Falls back to autonomous exploration if no plan
 
 **Example:**
 ```
-[Stay in Sisyphus]
+[Stay in xFabric Orchestrator]
 "ulw refactor the user service to use the new repository pattern"
 
 [Agent automatically:]
-- Explores existing codebase patterns
+- xFabric Explorers existing codebase patterns
 - Implements the refactor
 - Runs verification (tests, typecheck)
 - Reports completion
@@ -228,9 +228,9 @@ Use the `ulw` keyword in Sisyphus when:
 
 ### Key Difference in Practice
 
-| Hephaestus | Sisyphus + ulw |
+| xFabric Builder | xFabric Orchestrator + ulw |
 |------------|----------------|
-| You manually switch to Hephaestus agent | You type `ulw` in any Sisyphus session |
+| You manually switch to xFabric Builder agent | You type `ulw` in any xFabric Orchestrator session |
 | GPT-5.2 Codex with medium reasoning | Your configured default model |
 | Optimized for autonomous deep work | Optimized for general execution |
 | Always uses explore-first approach | Respects existing plans if available |
@@ -238,9 +238,9 @@ Use the `ulw` keyword in Sisyphus when:
 
 ### Recommendation
 
-**For most users**: Use `ulw` keyword in Sisyphus. It's the default path and works excellently for 90% of complex tasks.
+**For most users**: Use `ulw` keyword in xFabric Orchestrator. It's the default path and works excellently for 90% of complex tasks.
 
-**For power users**: Switch to Hephaestus when you specifically need GPT-5.2 Codex's reasoning style or want the "AmpCode deep mode" experience of fully autonomous exploration and execution.
+**For power users**: Switch to xFabric Builder when you specifically need GPT-5.2 Codex's reasoning style or want the "AmpCode deep mode" experience of fully autonomous exploration and execution.
 
 ---
 
@@ -248,24 +248,24 @@ Use the `ulw` keyword in Sisyphus when:
 
 ```mermaid
 flowchart TD
-    User[User Request] --> Prometheus
+    User[User Request] --> xFabric Planner
     
     subgraph Planning Phase
-        Prometheus[Prometheus<br>Planner] --> Metis[Metis<br>Consultant]
-        Metis --> Prometheus
-        Prometheus --> Momus[Momus<br>Reviewer]
-        Momus --> Prometheus
-        Prometheus --> PlanFile["/.sisyphus/plans/{name}.md"]
+        xFabric Planner[xFabric Planner<br>Planner] --> xFabric Consultant[xFabric Consultant<br>Consultant]
+        xFabric Consultant --> xFabric Planner
+        xFabric Planner --> xFabric Reviewer[xFabric Reviewer<br>Reviewer]
+        xFabric Reviewer --> xFabric Planner
+        xFabric Planner --> PlanFile["/.sisyphus/plans/{name}.md"]
     end
     
     PlanFile --> StartWork[//start-work/]
     StartWork --> BoulderState[boulder.json]
     
     subgraph Execution Phase
-        BoulderState --> Atlas[Atlas<br>Orchestrator]
-        Atlas --> Oracle[Oracle]
-        Atlas --> Frontend[Frontend<br>Engineer]
-        Atlas --> Explore[Explore]
+        BoulderState --> xFabric Executor[xFabric Executor<br>Orchestrator]
+        xFabric Executor --> xFabric Advisor[xFabric Advisor]
+        xFabric Executor --> Frontend[Frontend<br>Engineer]
+        xFabric Executor --> xFabric Explorer[xFabric Explorer]
     end
 ```
 
@@ -273,26 +273,26 @@ flowchart TD
 
 ## 6. Key Components
 
-### 🔮 Prometheus (The Planner)
+### 🔮 xFabric Planner (The Planner)
 
 - **Model**: `anthropic/claude-opus-4-5`
 - **Role**: Strategic planning, requirements interviews, work plan creation
 - **Constraint**: **READ-ONLY**. Can only create/modify markdown files within `.sisyphus/` directory.
 - **Characteristic**: Never writes code directly, focuses solely on "how to do it".
 
-### 🦉 Metis (The Plan Consultant)
+### 🦉 xFabric Consultant (The Plan Consultant)
 
 - **Role**: Pre-analysis and gap detection
 - **Function**: Identifies hidden user intent, prevents AI over-engineering, eliminates ambiguity.
-- **Workflow**: Metis consultation is mandatory before plan creation.
+- **Workflow**: xFabric Consultant consultation is mandatory before plan creation.
 
-### ⚖️ Momus (The Plan Reviewer)
+### ⚖️ xFabric Reviewer (The Plan Reviewer)
 
 - **Role**: High-precision plan validation (High Accuracy Mode)
 - **Function**: Rejects and demands revisions until the plan is perfect.
 - **Trigger**: Activated when user requests "high accuracy".
 
-### ⚡ Atlas (The Plan Executor)
+### ⚡ xFabric Executor (The Plan Executor)
 
 - **Model**: `anthropic/claude-sonnet-4-5` (Extended Thinking 32k)
 - **Role**: Execution and delegation
@@ -304,7 +304,7 @@ flowchart TD
 
 ### Phase 1: Interview and Planning (Interview Mode)
 
-Prometheus starts in **interview mode** by default. Instead of immediately creating a plan, it collects sufficient context.
+xFabric Planner starts in **interview mode** by default. Instead of immediately creating a plan, it collects sufficient context.
 
 1. **Intent Identification**: Classifies whether the user's request is Refactoring or New Feature.
 2. **Context Collection**: Investigates codebase and external documentation through `explore` and `librarian` agents.
@@ -314,7 +314,7 @@ Prometheus starts in **interview mode** by default. Instead of immediately creat
 
 When the user requests "Make it a plan", plan generation begins.
 
-1. **Metis Consultation**: Confirms any missed requirements or risk factors.
+1. **xFabric Consultant Consultation**: Confirms any missed requirements or risk factors.
 2. **Plan Creation**: Writes a single plan in `.sisyphus/plans/{name}.md` file.
 3. **Handoff**: Once plan creation is complete, guides user to use `/start-work` command.
 
@@ -323,8 +323,8 @@ When the user requests "Make it a plan", plan generation begins.
 When the user enters `/start-work`, the execution phase begins.
 
 1. **State Management**: Creates/reads `boulder.json` file to track current plan and session ID.
-2. **Task Execution**: Atlas reads the plan and processes TODOs one by one.
-3. **Delegation**: UI work is delegated to Frontend agent, complex logic to Oracle.
+2. **Task Execution**: xFabric Executor reads the plan and processes TODOs one by one.
+3. **Delegation**: UI work is delegated to Frontend agent, complex logic to xFabric Advisor.
 4. **Continuity**: Even if the session is interrupted, work continues in the next session through `boulder.json`.
 
 ---
@@ -333,10 +333,10 @@ When the user enters `/start-work`, the execution phase begins.
 
 ### `@plan [request]`
 
-Invokes Prometheus to start a planning session from Sisyphus.
+Invokes xFabric Planner to start a planning session from xFabric Orchestrator.
 
 - Example: `@plan "I want to refactor the authentication system to NextAuth"`
-- Effect: Routes to Prometheus, then returns to Sisyphus when planning completes
+- Effect: Routes to xFabric Planner, then returns to xFabric Orchestrator when planning completes
 
 ### `/start-work`
 
@@ -344,7 +344,7 @@ Executes the generated plan.
 
 - **Fresh session**: Finds plan in `.sisyphus/plans/` and enters execution mode
 - **Existing boulder**: Resumes from where you left off (reads boulder.json)
-- **Effect**: Automatically switches to Atlas agent if not already active
+- **Effect**: Automatically switches to xFabric Executor agent if not already active
 
 ### Switching Agents Manually
 
@@ -352,29 +352,29 @@ Press `Tab` at the prompt to see available agents:
 
 | Agent | When to Switch |
 |-------|---------------|
-| **Prometheus** | You want to create a detailed work plan |
-| **Atlas** | You want to manually control plan execution (rare) |
-| **Hephaestus** | You need GPT-5.2 Codex for deep autonomous work |
-| **Sisyphus** | Return to default agent for normal prompting |
+| **xFabric Planner** | You want to create a detailed work plan |
+| **xFabric Executor** | You want to manually control plan execution (rare) |
+| **xFabric Builder** | You need GPT-5.2 Codex for deep autonomous work |
+| **xFabric Orchestrator** | Return to default agent for normal prompting |
 
 ---
 
 ## 9. Configuration Guide
 
-You can control related features in `oh-my-opencode.json`.
+You can control related features in `xfabric-agents.json`.
 
 ```jsonc
 {
   "sisyphus_agent": {
-    "disabled": false,           // Enable Atlas orchestration (default: false)
-    "planner_enabled": true,     // Enable Prometheus (default: true)
-    "replace_plan": true         // Replace default plan agent with Prometheus (default: true)
+    "disabled": false,           // Enable xFabric Executor orchestration (default: false)
+    "planner_enabled": true,     // Enable xFabric Planner (default: true)
+    "replace_plan": true         // Replace default plan agent with xFabric Planner (default: true)
   },
   
   // Hook settings (add to disable)
   "disabled_hooks": [
     // "start-work",             // Disable execution trigger
-    // "prometheus-md-only"      // Remove Prometheus write restrictions (not recommended)
+    // "prometheus-md-only"      // Remove xFabric Planner write restrictions (not recommended)
   ]
 }
 ```
@@ -383,7 +383,7 @@ You can control related features in `oh-my-opencode.json`.
 
 ## 10. Best Practices
 
-1. **Don't Rush Planning**: Invest sufficient time in the interview with Prometheus. The more perfect the plan, the faster the execution.
+1. **Don't Rush Planning**: Invest sufficient time in the interview with xFabric Planner. The more perfect the plan, the faster the execution.
 
 2. **Single Plan Principle**: No matter how large the task, contain all TODOs in one plan file (`.md`). This prevents context fragmentation.
 
@@ -393,32 +393,32 @@ You can control related features in `oh-my-opencode.json`.
 
 5. **Use `ulw` for Convenience**: When in doubt, type `ulw` and let the system figure out the best approach.
 
-6. **Reserve Hephaestus for Deep Work**: Don't overthink agent selection. Hephaestus shines for genuinely complex architectural challenges.
+6. **Reserve xFabric Builder for Deep Work**: Don't overthink agent selection. xFabric Builder shines for genuinely complex architectural challenges.
 
 ---
 
 ## 11. Troubleshooting Common Confusions
 
-### "I switched to Prometheus but nothing happened"
+### "I switched to xFabric Planner but nothing happened"
 
-Prometheus enters **interview mode** by default. It will ask you questions about your requirements. Answer them, then say "make it a plan" when ready.
+xFabric Planner enters **interview mode** by default. It will ask you questions about your requirements. Answer them, then say "make it a plan" when ready.
 
 ### "/start-work says 'no active plan found'"
 
 Either:
-- No plans exist in `.sisyphus/plans/` → Create one with Prometheus first
+- No plans exist in `.sisyphus/plans/` → Create one with xFabric Planner first
 - Plans exist but boulder.json points elsewhere → Delete `.sisyphus/boulder.json` and retry
 
-### "I'm in Atlas but I want to switch back to normal mode"
+### "I'm in xFabric Executor but I want to switch back to normal mode"
 
-Type `exit` or start a new session. Atlas is primarily entered via `/start-work` - you don't typically "switch to Atlas" manually.
+Type `exit` or start a new session. xFabric Executor is primarily entered via `/start-work` - you don't typically "switch to xFabric Executor" manually.
 
-### "What's the difference between @plan and just switching to Prometheus?"
+### "What's the difference between @plan and just switching to xFabric Planner?"
 
-**Nothing functional.** Both invoke Prometheus. @plan is a convenience command while switching agents is explicit control. Use whichever feels natural.
+**Nothing functional.** Both invoke xFabric Planner. @plan is a convenience command while switching agents is explicit control. Use whichever feels natural.
 
-### "Should I use Hephaestus or type ulw?"
+### "Should I use xFabric Builder or type ulw?"
 
-**For most tasks**: Type `ulw` in Sisyphus.
+**For most tasks**: Type `ulw` in xFabric Orchestrator.
 
-**Use Hephaestus when**: You specifically need GPT-5.2 Codex's reasoning style for deep architectural work or complex debugging.
+**Use xFabric Builder when**: You specifically need GPT-5.2 Codex's reasoning style for deep architectural work or complex debugging.

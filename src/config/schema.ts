@@ -17,16 +17,16 @@ const AgentPermissionSchema = z.object({
 })
 
 export const BuiltinAgentNameSchema = z.enum([
-  "sisyphus",
-  "hephaestus",
-  "prometheus",
-  "oracle",
-  "librarian",
-  "explore",
-  "multimodal-looker",
-  "metis",
-  "momus",
-  "atlas",
+  "xfabric-orchestrator",
+  "xfabric-builder",
+  "xfabric-planner",
+  "xfabric-advisor",
+  "xfabric-researcher",
+  "xfabric-explorer",
+  "xfabric-viewer",
+  "xfabric-consultant",
+  "xfabric-reviewer",
+  "xfabric-executor",
 ])
 
 export const BuiltinSkillNameSchema = z.enum([
@@ -39,18 +39,18 @@ export const BuiltinSkillNameSchema = z.enum([
 export const OverridableAgentNameSchema = z.enum([
   "build",
   "plan",
-  "sisyphus",
-  "hephaestus",
-  "sisyphus-junior",
+  "xfabric-orchestrator",
+  "xfabric-builder",
+  "xfabric-worker",
   "OpenCode-Builder",
-  "prometheus",
-  "metis",
-  "momus",
-  "oracle",
-  "librarian",
-  "explore",
-  "multimodal-looker",
-  "atlas",
+  "xfabric-planner",
+  "xfabric-consultant",
+  "xfabric-reviewer",
+  "xfabric-advisor",
+  "xfabric-researcher",
+  "xfabric-explorer",
+  "xfabric-viewer",
+  "xfabric-executor",
 ])
 
 export const AgentNameSchema = BuiltinAgentNameSchema
@@ -87,10 +87,10 @@ export const HookNameSchema = z.enum([
   "auto-slash-command",
   "edit-error-recovery",
   "delegate-task-retry",
-  "prometheus-md-only",
-  "sisyphus-junior-notepad",
+  "xfabric-planner-md-only",
+  "xfabric-worker-notepad",
   "start-work",
-  "atlas",
+  "xfabric-executor",
   "unstable-agent-babysitter",
   "stop-continuation-guard",
   "tasks-todowrite-disabler",
@@ -140,18 +140,18 @@ export const AgentOverrideConfigSchema = z.object({
 export const AgentOverridesSchema = z.object({
   build: AgentOverrideConfigSchema.optional(),
   plan: AgentOverrideConfigSchema.optional(),
-  sisyphus: AgentOverrideConfigSchema.optional(),
-  hephaestus: AgentOverrideConfigSchema.optional(),
-  "sisyphus-junior": AgentOverrideConfigSchema.optional(),
+  "xfabric-orchestrator": AgentOverrideConfigSchema.optional(),
+  "xfabric-builder": AgentOverrideConfigSchema.optional(),
+  "xfabric-worker": AgentOverrideConfigSchema.optional(),
   "OpenCode-Builder": AgentOverrideConfigSchema.optional(),
-  prometheus: AgentOverrideConfigSchema.optional(),
-  metis: AgentOverrideConfigSchema.optional(),
-  momus: AgentOverrideConfigSchema.optional(),
-  oracle: AgentOverrideConfigSchema.optional(),
-  librarian: AgentOverrideConfigSchema.optional(),
-  explore: AgentOverrideConfigSchema.optional(),
-  "multimodal-looker": AgentOverrideConfigSchema.optional(),
-  atlas: AgentOverrideConfigSchema.optional(),
+  "xfabric-planner": AgentOverrideConfigSchema.optional(),
+  "xfabric-consultant": AgentOverrideConfigSchema.optional(),
+  "xfabric-reviewer": AgentOverrideConfigSchema.optional(),
+  "xfabric-advisor": AgentOverrideConfigSchema.optional(),
+  "xfabric-researcher": AgentOverrideConfigSchema.optional(),
+  "xfabric-explorer": AgentOverrideConfigSchema.optional(),
+  "xfabric-viewer": AgentOverrideConfigSchema.optional(),
+  "xfabric-executor": AgentOverrideConfigSchema.optional(),
 })
 
 export const ClaudeCodeConfigSchema = z.object({
@@ -164,12 +164,14 @@ export const ClaudeCodeConfigSchema = z.object({
   plugins_override: z.record(z.string(), z.boolean()).optional(),
 })
 
-export const SisyphusAgentConfigSchema = z.object({
+export const OrchestratorAgentConfigSchema = z.object({
   disabled: z.boolean().optional(),
   default_builder_enabled: z.boolean().optional(),
   planner_enabled: z.boolean().optional(),
   replace_plan: z.boolean().optional(),
 })
+/** @deprecated Use OrchestratorAgentConfigSchema instead */
+export const SisyphusAgentConfigSchema = OrchestratorAgentConfigSchema
 
 export const CategoryConfigSchema = z.object({
   /** Human-readable description of the category's purpose. Shown in delegate_task prompt. */
@@ -322,9 +324,9 @@ export const BabysittingConfigSchema = z.object({
 })
 
 export const GitMasterConfigSchema = z.object({
-  /** Add "Ultraworked with Sisyphus" footer to commit messages (default: true) */
+  /** Add "Ultraworked with xFabric" footer to commit messages (default: true) */
   commit_footer: z.boolean().default(true),
-  /** Add "Co-authored-by: Sisyphus" trailer to commit messages (default: true) */
+  /** Add "Co-authored-by: xFabric" trailer to commit messages (default: true) */
   include_co_authored_by: z.boolean().default(true),
 })
 
@@ -367,7 +369,7 @@ export const TmuxConfigSchema = z.object({
   agent_pane_min_width: z.number().min(20).default(40),
 })
 
-export const SisyphusTasksConfigSchema = z.object({
+export const OrchestratorTasksConfigSchema = z.object({
   /** Absolute or relative storage path override. When set, bypasses global config dir. */
   storage_path: z.string().optional(),
   /** Force task list ID (alternative to env ULTRAWORK_TASK_LIST_ID) */
@@ -376,14 +378,14 @@ export const SisyphusTasksConfigSchema = z.object({
   claude_code_compat: z.boolean().default(false),
 })
 
-export const SisyphusConfigSchema = z.object({
-  tasks: SisyphusTasksConfigSchema.optional(),
+export const OrchestratorConfigSchema = z.object({
+  tasks: OrchestratorTasksConfigSchema.optional(),
 })
-export const OhMyOpenCodeConfigSchema = z.object({
+export const XFabricAgentsConfigSchema = z.object({
   $schema: z.string().optional(),
   /** Enable new task system (default: false) */
   new_task_system_enabled: z.boolean().optional(),
-  /** Default agent name for `oh-my-opencode run` (env: OPENCODE_DEFAULT_AGENT) */
+  /** Default agent name for `xfabric-agents run` (env: OPENCODE_DEFAULT_AGENT) */
   default_run_agent: z.string().optional(),
   disabled_mcps: z.array(AnyMcpNameSchema).optional(),
   disabled_agents: z.array(BuiltinAgentNameSchema).optional(),
@@ -395,7 +397,7 @@ export const OhMyOpenCodeConfigSchema = z.object({
   agents: AgentOverridesSchema.optional(),
   categories: CategoriesConfigSchema.optional(),
   claude_code: ClaudeCodeConfigSchema.optional(),
-  sisyphus_agent: SisyphusAgentConfigSchema.optional(),
+  sisyphus_agent: OrchestratorAgentConfigSchema.optional(),
   comment_checker: CommentCheckerConfigSchema.optional(),
   experimental: ExperimentalConfigSchema.optional(),
   auto_update: z.boolean().optional(),
@@ -408,10 +410,15 @@ export const OhMyOpenCodeConfigSchema = z.object({
   browser_automation_engine: BrowserAutomationConfigSchema.optional(),
   websearch: WebsearchConfigSchema.optional(),
   tmux: TmuxConfigSchema.optional(),
-  sisyphus: SisyphusConfigSchema.optional(),
+  xfabric_orchestrator: OrchestratorConfigSchema.optional(),
 })
 
-export type OhMyOpenCodeConfig = z.infer<typeof OhMyOpenCodeConfigSchema>
+/** @deprecated Use XFabricAgentsConfigSchema instead */
+export const OhMyOpenCodeConfigSchema = XFabricAgentsConfigSchema
+
+export type XFabricAgentsConfig = z.infer<typeof XFabricAgentsConfigSchema>
+/** @deprecated Use XFabricAgentsConfig instead */
+export type OhMyOpenCodeConfig = XFabricAgentsConfig
 export type AgentOverrideConfig = z.infer<typeof AgentOverrideConfigSchema>
 export type AgentOverrides = z.infer<typeof AgentOverridesSchema>
 export type BackgroundTaskConfig = z.infer<typeof BackgroundTaskConfigSchema>
@@ -419,7 +426,9 @@ export type AgentName = z.infer<typeof AgentNameSchema>
 export type HookName = z.infer<typeof HookNameSchema>
 export type BuiltinCommandName = z.infer<typeof BuiltinCommandNameSchema>
 export type BuiltinSkillName = z.infer<typeof BuiltinSkillNameSchema>
-export type SisyphusAgentConfig = z.infer<typeof SisyphusAgentConfigSchema>
+export type OrchestratorAgentConfig = z.infer<typeof OrchestratorAgentConfigSchema>
+/** @deprecated Use OrchestratorAgentConfig instead */
+export type SisyphusAgentConfig = OrchestratorAgentConfig
 export type CommentCheckerConfig = z.infer<typeof CommentCheckerConfigSchema>
 export type ExperimentalConfig = z.infer<typeof ExperimentalConfigSchema>
 export type DynamicContextPruningConfig = z.infer<typeof DynamicContextPruningConfigSchema>
@@ -438,7 +447,11 @@ export type WebsearchProvider = z.infer<typeof WebsearchProviderSchema>
 export type WebsearchConfig = z.infer<typeof WebsearchConfigSchema>
 export type TmuxConfig = z.infer<typeof TmuxConfigSchema>
 export type TmuxLayout = z.infer<typeof TmuxLayoutSchema>
-export type SisyphusTasksConfig = z.infer<typeof SisyphusTasksConfigSchema>
-export type SisyphusConfig = z.infer<typeof SisyphusConfigSchema>
+export type OrchestratorTasksConfig = z.infer<typeof OrchestratorTasksConfigSchema>
+export type OrchestratorConfig = z.infer<typeof OrchestratorConfigSchema>
+/** @deprecated Use OrchestratorTasksConfig instead */
+export type SisyphusTasksConfig = OrchestratorTasksConfig
+/** @deprecated Use OrchestratorConfig instead */
+export type SisyphusConfig = OrchestratorConfig
 
 export { AnyMcpNameSchema, type AnyMcpName, McpNameSchema, type McpName } from "../mcp/types"

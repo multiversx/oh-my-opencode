@@ -27,9 +27,9 @@ import {
   createDelegateTaskRetryHook,
   createTaskResumeInfoHook,
   createStartWorkHook,
-  createAtlasHook,
-  createPrometheusMdOnlyHook,
-  createSisyphusJuniorNotepadHook,
+  createXFabricExecutorHook,
+  createXfabricPlannerMdOnlyHook,
+  createXFabricWorkerNotepadHook,
   createQuestionLabelTruncatorHook,
   createSubagentQuestionBlockerHook,
   createStopContinuationGuardHook,
@@ -104,8 +104,8 @@ import { loadPluginConfig } from "./plugin-config";
 import { createModelCacheState } from "./plugin-state";
 import { createConfigHandler } from "./plugin-handlers";
 
-const OhMyOpenCodePlugin: Plugin = async (ctx) => {
-  log("[OhMyOpenCodePlugin] ENTRY - plugin loading", {
+const xFabricPlugin: Plugin = async (ctx) => {
+  log("[xFabricPlugin] ENTRY - plugin loading", {
     directory: ctx.directory,
   });
   injectServerAuthIntoClient(ctx.client);
@@ -218,7 +218,7 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
   const autoUpdateChecker = isHookEnabled("auto-update-checker")
     ? createAutoUpdateCheckerHook(ctx, {
         showStartupToast: isHookEnabled("startup-toast"),
-        isSisyphusEnabled: pluginConfig.sisyphus_agent?.disabled !== true,
+        isOrchestratorEnabled: pluginConfig.sisyphus_agent?.disabled !== true,
         autoUpdate: pluginConfig.auto_update ?? true,
       })
     : null;
@@ -264,12 +264,12 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
     ? createStartWorkHook(ctx)
     : null;
 
-  const prometheusMdOnly = isHookEnabled("prometheus-md-only")
-    ? createPrometheusMdOnlyHook(ctx)
+  const plannerMdOnly = isHookEnabled("xfabric-planner-md-only")
+    ? createXfabricPlannerMdOnlyHook(ctx)
     : null;
 
-  const sisyphusJuniorNotepad = isHookEnabled("sisyphus-junior-notepad")
-    ? createSisyphusJuniorNotepadHook(ctx)
+  const xfabricWorkerNotepad = isHookEnabled("xfabric-worker-notepad")
+    ? createXFabricWorkerNotepadHook(ctx)
     : null;
 
   const tasksTodowriteDisabler = isHookEnabled("tasks-todowrite-disabler")
@@ -316,8 +316,8 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
     },
   );
 
-  const atlasHook = isHookEnabled("atlas")
-    ? createAtlasHook(ctx, { directory: ctx.directory, backgroundManager })
+  const executorHook = isHookEnabled("xfabric-executor")
+    ? createXFabricExecutorHook(ctx, { directory: ctx.directory, backgroundManager })
     : null;
 
   initTaskToastManager(ctx.client);
@@ -382,10 +382,10 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
   const backgroundTools = createBackgroundTools(backgroundManager, ctx.client);
 
   const callOmoAgent = createCallOmoAgent(ctx, backgroundManager);
-  const isMultimodalLookerEnabled = !(pluginConfig.disabled_agents ?? []).some(
-    (agent) => agent.toLowerCase() === "multimodal-looker",
+  const isViewerEnabled = !(pluginConfig.disabled_agents ?? []).some(
+    (agent) => agent.toLowerCase() === "xfabric-viewer",
   );
-  const lookAt = isMultimodalLookerEnabled ? createLookAt(ctx) : null;
+  const lookAt = isViewerEnabled ? createLookAt(ctx) : null;
   const browserProvider =
     pluginConfig.browser_automation_engine?.provider ?? "playwright";
   const disabledSkills = new Set<string>(pluginConfig.disabled_skills ?? []);
@@ -395,7 +395,7 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
     directory: ctx.directory,
     userCategories: pluginConfig.categories,
     gitMasterConfig: pluginConfig.git_master,
-    sisyphusJuniorModel: pluginConfig.agents?.["sisyphus-junior"]?.model,
+    xfabricWorkerModel: pluginConfig.agents?.["xfabric-worker"]?.model,
     browserProvider,
     disabledSkills,
     onSyncSessionCreated: async (event) => {
@@ -635,7 +635,7 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
       await interactiveBashSession?.event(input);
       await ralphLoop?.event(input);
       await stopContinuationGuard?.event(input);
-      await atlasHook?.handler(input);
+      await executorHook?.handler(input);
 
       const { event } = input;
       const props = event.properties as Record<string, unknown> | undefined;
@@ -728,21 +728,21 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
       await directoryReadmeInjector?.["tool.execute.before"]?.(input, output);
       await rulesInjector?.["tool.execute.before"]?.(input, output);
       await tasksTodowriteDisabler?.["tool.execute.before"]?.(input, output);
-      await prometheusMdOnly?.["tool.execute.before"]?.(input, output);
-      await sisyphusJuniorNotepad?.["tool.execute.before"]?.(input, output);
-      await atlasHook?.["tool.execute.before"]?.(input, output);
+      await plannerMdOnly?.["tool.execute.before"]?.(input, output);
+      await xfabricWorkerNotepad?.["tool.execute.before"]?.(input, output);
+      await executorHook?.["tool.execute.before"]?.(input, output);
 
       if (input.tool === "task") {
         const args = output.args as Record<string, unknown>;
         const subagentType = args.subagent_type as string;
-        const isExploreOrLibrarian = ["explore", "librarian"].some(
+        const isExploreOrResearcher = ["xfabric-explorer", "xfabric-researcher"].some(
           (name) => name.toLowerCase() === (subagentType ?? "").toLowerCase(),
         );
 
         args.tools = {
           ...(args.tools as Record<string, boolean> | undefined),
           delegate_task: false,
-          ...(isExploreOrLibrarian ? { call_omo_agent: false } : {}),
+          ...(isExploreOrResearcher ? { call_omo_agent: false } : {}),
         };
       }
 
@@ -833,7 +833,7 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
       await interactiveBashSession?.["tool.execute.after"](input, output);
       await editErrorRecovery?.["tool.execute.after"](input, output);
       await delegateTaskRetry?.["tool.execute.after"](input, output);
-      await atlasHook?.["tool.execute.after"]?.(input, output);
+      await executorHook?.["tool.execute.after"]?.(input, output);
       await taskResumeInfo["tool.execute.after"](input, output);
     },
 
@@ -852,9 +852,10 @@ const OhMyOpenCodePlugin: Plugin = async (ctx) => {
   };
 };
 
-export default OhMyOpenCodePlugin;
+export default xFabricPlugin;
 
 export type {
+  OhMyOpenCodeConfig as XFabricConfig,
   OhMyOpenCodeConfig,
   AgentName,
   AgentOverrideConfig,

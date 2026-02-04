@@ -23,7 +23,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("2.14.0")
 
     // #then should use @latest tag
-    expect(result).toBe("oh-my-opencode@latest")
+    expect(result).toBe("xfabric-agents@latest")
   })
 
   test("returns @beta when current version matches beta tag", async () => {
@@ -39,7 +39,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("3.0.0-beta.3")
 
     // #then should use @beta tag
-    expect(result).toBe("oh-my-opencode@beta")
+    expect(result).toBe("xfabric-agents@beta")
   })
 
   test("returns @next when current version matches next tag", async () => {
@@ -55,7 +55,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("3.1.0-next.1")
 
     // #then should use @next tag
-    expect(result).toBe("oh-my-opencode@next")
+    expect(result).toBe("xfabric-agents@next")
   })
 
   test("returns pinned version when no tag matches", async () => {
@@ -71,7 +71,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("3.0.0-beta.2")
 
     // #then should pin to specific version
-    expect(result).toBe("oh-my-opencode@3.0.0-beta.2")
+    expect(result).toBe("xfabric-agents@3.0.0-beta.2")
   })
 
   test("returns pinned version when fetch fails", async () => {
@@ -82,7 +82,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("3.0.0-beta.3")
 
     // #then should fall back to pinned version
-    expect(result).toBe("oh-my-opencode@3.0.0-beta.3")
+    expect(result).toBe("xfabric-agents@3.0.0-beta.3")
   })
 
   test("returns pinned version when npm returns non-ok response", async () => {
@@ -98,7 +98,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("2.14.0")
 
     // #then should fall back to pinned version
-    expect(result).toBe("oh-my-opencode@2.14.0")
+    expect(result).toBe("xfabric-agents@2.14.0")
   })
 
   test("prioritizes latest over other tags when version matches multiple", async () => {
@@ -114,7 +114,7 @@ describe("getPluginNameWithVersion", () => {
     const result = await getPluginNameWithVersion("3.0.0")
 
     // #then should prioritize @latest
-    expect(result).toBe("oh-my-opencode@latest")
+    expect(result).toBe("xfabric-agents@latest")
   })
 })
 
@@ -135,7 +135,7 @@ describe("fetchNpmDistTags", () => {
     ) as unknown as typeof fetch
 
     // #when fetching dist-tags
-    const result = await fetchNpmDistTags("oh-my-opencode")
+    const result = await fetchNpmDistTags("xfabric-agents")
 
     // #then should return the tags
     expect(result).toEqual({ latest: "2.14.0", beta: "3.0.0-beta.3" })
@@ -146,7 +146,7 @@ describe("fetchNpmDistTags", () => {
     globalThis.fetch = mock(() => Promise.reject(new Error("Network error"))) as unknown as typeof fetch
 
     // #when fetching dist-tags
-    const result = await fetchNpmDistTags("oh-my-opencode")
+    const result = await fetchNpmDistTags("xfabric-agents")
 
     // #then should return null
     expect(result).toBeNull()
@@ -162,7 +162,7 @@ describe("fetchNpmDistTags", () => {
     ) as unknown as typeof fetch
 
     // #when fetching dist-tags
-    const result = await fetchNpmDistTags("oh-my-opencode")
+    const result = await fetchNpmDistTags("xfabric-agents")
 
     // #then should return null
     expect(result).toBeNull()
@@ -256,10 +256,10 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then Sisyphus uses Claude (OR logic - at least one provider available)
-    expect(result.$schema).toBe("https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json")
+    // #then xfabric-orchestrator uses Claude (OR logic - at least one provider available)
+    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json")
     expect(result.agents).toBeDefined()
-    expect((result.agents as Record<string, { model: string }>).sisyphus.model).toBe("anthropic/claude-opus-4-5")
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"].model).toBe("anthropic/claude-opus-4-5")
   })
 
   test("generates native opus models when Claude max20 subscription", () => {
@@ -278,8 +278,8 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then Sisyphus uses Claude (OR logic - at least one provider available)
-    expect((result.agents as Record<string, { model: string }>).sisyphus.model).toBe("anthropic/claude-opus-4-5")
+    // #then xfabric-orchestrator uses Claude (OR logic - at least one provider available)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"].model).toBe("anthropic/claude-opus-4-5")
   })
 
   test("uses github-copilot sonnet fallback when only copilot available", () => {
@@ -298,8 +298,8 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then Sisyphus uses Copilot (OR logic - copilot is in claude-opus-4-5 providers)
-    expect((result.agents as Record<string, { model: string }>).sisyphus.model).toBe("github-copilot/claude-opus-4.5")
+    // #then xfabric-orchestrator uses Copilot (OR logic - copilot is in claude-opus-4-5 providers)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"].model).toBe("github-copilot/claude-opus-4.5")
   })
 
   test("uses ultimate fallback when no providers configured", () => {
@@ -318,12 +318,12 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then Sisyphus is omitted (requires all fallback providers)
-    expect(result.$schema).toBe("https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json")
-    expect((result.agents as Record<string, { model: string }>).sisyphus).toBeUndefined()
+    // #then xfabric-orchestrator is omitted (requires all fallback providers)
+    expect(result.$schema).toBe("https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json")
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"]).toBeUndefined()
   })
 
-  test("uses zai-coding-plan/glm-4.7 for librarian when Z.ai available", () => {
+  test("uses zai-coding-plan/glm-4.7 for xfabric-researcher when Z.ai available", () => {
     // #given user has Z.ai and Claude max20
     const config: InstallConfig = {
       hasClaude: true,
@@ -339,10 +339,10 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then librarian should use zai-coding-plan/glm-4.7
-    expect((result.agents as Record<string, { model: string }>).librarian.model).toBe("zai-coding-plan/glm-4.7")
-    // #then Sisyphus uses Claude (OR logic)
-    expect((result.agents as Record<string, { model: string }>).sisyphus.model).toBe("anthropic/claude-opus-4-5")
+    // #then xfabric-researcher should use zai-coding-plan/glm-4.7
+    expect((result.agents as Record<string, { model: string }>)["xfabric-researcher"].model).toBe("zai-coding-plan/glm-4.7")
+    // #then xfabric-orchestrator uses Claude (OR logic)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"].model).toBe("anthropic/claude-opus-4-5")
   })
 
   test("uses native OpenAI models when only ChatGPT available", () => {
@@ -361,15 +361,15 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then Sisyphus is omitted (requires all fallback providers)
-    expect((result.agents as Record<string, { model: string }>).sisyphus).toBeUndefined()
-    // #then Oracle should use native OpenAI (first fallback entry)
-    expect((result.agents as Record<string, { model: string }>).oracle.model).toBe("openai/gpt-5.2")
-    // #then multimodal-looker should use native OpenAI (fallback within native tier)
-    expect((result.agents as Record<string, { model: string }>)["multimodal-looker"].model).toBe("openai/gpt-5.2")
+    // #then xfabric-orchestrator is omitted (requires all fallback providers)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-orchestrator"]).toBeUndefined()
+    // #then xfabric-advisor should use native OpenAI (first fallback entry)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-advisor"].model).toBe("openai/gpt-5.2")
+    // #then xfabric-viewer should use native OpenAI (fallback within native tier)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-viewer"].model).toBe("openai/gpt-5.2")
   })
 
-  test("uses haiku for explore when Claude max20", () => {
+  test("uses haiku for xfabric-explorer when Claude max20", () => {
     // #given user has Claude max20
     const config: InstallConfig = {
       hasClaude: true,
@@ -385,11 +385,11 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then explore should use haiku (max20 plan uses Claude quota)
-    expect((result.agents as Record<string, { model: string }>).explore.model).toBe("anthropic/claude-haiku-4-5")
+    // #then xfabric-explorer should use haiku (max20 plan uses Claude quota)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-explorer"].model).toBe("anthropic/claude-haiku-4-5")
   })
 
-  test("uses haiku for explore regardless of max20 flag", () => {
+  test("uses haiku for xfabric-explorer regardless of max20 flag", () => {
     // #given user has Claude but not max20
     const config: InstallConfig = {
       hasClaude: true,
@@ -405,7 +405,7 @@ describe("generateOmoConfig - model fallback system", () => {
     // #when generating config
     const result = generateOmoConfig(config)
 
-    // #then explore should use haiku (isMax20 doesn't affect explore anymore)
-    expect((result.agents as Record<string, { model: string }>).explore.model).toBe("anthropic/claude-haiku-4-5")
+    // #then xfabric-explorer should use haiku (isMax20 doesn't affect xfabric-explorer anymore)
+    expect((result.agents as Record<string, { model: string }>)["xfabric-explorer"].model).toBe("anthropic/claude-haiku-4-5")
   })
 })

@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json",
+  "title": "xFabric Configuration",
+  "description": "Configuration schema for xfabric-agents plugin"
+}

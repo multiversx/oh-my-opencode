@@ -4,7 +4,7 @@ import type { CategoryConfig } from "../config/schema"
 import type { OhMyOpenCodeConfig } from "../config"
 
 import * as agents from "../agents"
-import * as sisyphusJunior from "../agents/sisyphus-junior"
+import * as xfabricWorker from "../agents/xfabric-worker"
 import * as commandLoader from "../features/claude-code-command-loader"
 import * as builtinCommands from "../features/builtin-commands"
 import * as skillLoader from "../features/opencode-skill-loader"
@@ -19,12 +19,12 @@ import * as modelResolver from "../shared/model-resolver"
 
 beforeEach(() => {
   spyOn(agents, "createBuiltinAgents" as any).mockResolvedValue({
-    sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
-    oracle: { name: "oracle", prompt: "test", mode: "subagent" },
+    "xfabric-orchestrator": { name: "xfabric-orchestrator", prompt: "test", mode: "primary" },
+    "xfabric-advisor": { name: "xfabric-advisor", prompt: "test", mode: "subagent" },
   })
 
-  spyOn(sisyphusJunior, "createSisyphusJuniorAgentWithOverrides" as any).mockReturnValue({
-    name: "sisyphus-junior",
+  spyOn(xfabricWorker, "createXfabricWorkerAgentWithOverrides" as any).mockReturnValue({
+    name: "xfabric-worker",
     prompt: "test",
     mode: "subagent",
   })
@@ -78,7 +78,7 @@ beforeEach(() => {
 
 afterEach(() => {
   (agents.createBuiltinAgents as any)?.mockRestore?.()
-  ;(sisyphusJunior.createSisyphusJuniorAgentWithOverrides as any)?.mockRestore?.()
+  ;(xfabricWorker.createXfabricWorkerAgentWithOverrides as any)?.mockRestore?.()
   ;(commandLoader.loadUserCommands as any)?.mockRestore?.()
   ;(commandLoader.loadProjectCommands as any)?.mockRestore?.()
   ;(commandLoader.loadOpencodeGlobalCommands as any)?.mockRestore?.()
@@ -106,16 +106,16 @@ afterEach(() => {
 })
 
 describe("Plan agent demote behavior", () => {
-  test("orders core agents as sisyphus -> hephaestus -> prometheus -> atlas", async () => {
+  test("orders core agents as xfabric-orchestrator -> xfabric-builder -> xfabric-planner -> xfabric-executor", async () => {
     // #given
     const createBuiltinAgentsMock = agents.createBuiltinAgents as unknown as {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
-      hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
-      oracle: { name: "oracle", prompt: "test", mode: "subagent" },
-      atlas: { name: "atlas", prompt: "test", mode: "primary" },
+      "xfabric-orchestrator": { name: "xfabric-orchestrator", prompt: "test", mode: "primary" },
+      "xfabric-builder": { name: "xfabric-builder", prompt: "test", mode: "primary" },
+      "xfabric-advisor": { name: "xfabric-advisor", prompt: "test", mode: "subagent" },
+      "xfabric-executor": { name: "xfabric-executor", prompt: "test", mode: "primary" },
     })
     const pluginConfig: OhMyOpenCodeConfig = {
       sisyphus_agent: {
@@ -140,12 +140,12 @@ describe("Plan agent demote behavior", () => {
 
     // #then
     const keys = Object.keys(config.agent as Record<string, unknown>)
-    const coreAgents = ["sisyphus", "hephaestus", "prometheus", "atlas"]
+    const coreAgents = ["xfabric-orchestrator", "xfabric-builder", "xfabric-planner", "xfabric-executor"]
     const ordered = keys.filter((key) => coreAgents.includes(key))
     expect(ordered).toEqual(coreAgents)
   })
 
-  test("plan agent should be demoted to subagent without inheriting prometheus prompt", async () => {
+  test("plan agent should be demoted to subagent without inheriting xfabric-planner prompt", async () => {
     // #given
     const pluginConfig: OhMyOpenCodeConfig = {
       sisyphus_agent: {
@@ -175,12 +175,12 @@ describe("Plan agent demote behavior", () => {
     // #when
     await handler(config)
 
-    // #then - plan is demoted to subagent but does NOT inherit prometheus prompt
+    // #then - plan is demoted to subagent but does NOT inherit xfabric-planner prompt
     const agents = config.agent as Record<string, { mode?: string; name?: string; prompt?: string }>
     expect(agents.plan).toBeDefined()
     expect(agents.plan.mode).toBe("subagent")
     expect(agents.plan.prompt).toBeUndefined()
-    expect(agents.prometheus?.prompt).toBeDefined()
+    expect(agents["xfabric-planner"]?.prompt).toBeDefined()
   })
 
   test("plan agent remains unchanged when planner is disabled", async () => {
@@ -212,15 +212,15 @@ describe("Plan agent demote behavior", () => {
     // #when
     await handler(config)
 
-    // #then - plan is not touched, prometheus is not created
+    // #then - plan is not touched, xfabric-planner is not created
     const agents = config.agent as Record<string, { mode?: string; name?: string; prompt?: string }>
-    expect(agents.prometheus).toBeUndefined()
+    expect(agents["xfabric-planner"]).toBeUndefined()
     expect(agents.plan).toBeDefined()
     expect(agents.plan.mode).toBe("primary")
     expect(agents.plan.prompt).toBe("original plan prompt")
   })
 
-  test("prometheus should have mode 'all' to be callable via delegate_task", async () => {
+  test("xfabric-planner should have mode 'all' to be callable via delegate_task", async () => {
     // given
     const pluginConfig: OhMyOpenCodeConfig = {
       sisyphus_agent: {
@@ -245,21 +245,21 @@ describe("Plan agent demote behavior", () => {
 
     // then
     const agents = config.agent as Record<string, { mode?: string }>
-    expect(agents.prometheus).toBeDefined()
-    expect(agents.prometheus.mode).toBe("all")
+    expect(agents["xfabric-planner"]).toBeDefined()
+    expect(agents["xfabric-planner"].mode).toBe("all")
   })
 })
 
 describe("Agent permission defaults", () => {
-  test("hephaestus should allow delegate_task", async () => {
+  test("xfabric-builder should allow delegate_task", async () => {
     // #given
     const createBuiltinAgentsMock = agents.createBuiltinAgents as unknown as {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
-      hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
-      oracle: { name: "oracle", prompt: "test", mode: "subagent" },
+      "xfabric-orchestrator": { name: "xfabric-orchestrator", prompt: "test", mode: "primary" },
+      "xfabric-builder": { name: "xfabric-builder", prompt: "test", mode: "primary" },
+      "xfabric-advisor": { name: "xfabric-advisor", prompt: "test", mode: "subagent" },
     })
     const pluginConfig: OhMyOpenCodeConfig = {}
     const config: Record<string, unknown> = {
@@ -280,12 +280,12 @@ describe("Agent permission defaults", () => {
 
     // #then
     const agentConfig = config.agent as Record<string, { permission?: Record<string, string> }>
-    expect(agentConfig.hephaestus).toBeDefined()
-    expect(agentConfig.hephaestus.permission?.delegate_task).toBe("allow")
+    expect(agentConfig["xfabric-builder"]).toBeDefined()
+    expect(agentConfig["xfabric-builder"].permission?.delegate_task).toBe("allow")
   })
 })
 
-describe("Prometheus category config resolution", () => {
+describe("xFabric Planner category config resolution", () => {
   test("resolves ultrabrain category config", () => {
     // given
     const categoryName = "ultrabrain"
@@ -385,7 +385,7 @@ describe("Prometheus category config resolution", () => {
   })
 })
 
-describe("Prometheus direct override priority over category", () => {
+describe("xFabric Planner direct override priority over category", () => {
   test("direct reasoningEffort takes priority over category reasoningEffort", async () => {
     // given - category has reasoningEffort=xhigh, direct override says "low"
     const pluginConfig: OhMyOpenCodeConfig = {
@@ -399,7 +399,7 @@ describe("Prometheus direct override priority over category", () => {
         },
       },
       agents: {
-        prometheus: {
+        "xfabric-planner": {
           category: "test-planning",
           reasoningEffort: "low",
         },
@@ -423,8 +423,8 @@ describe("Prometheus direct override priority over category", () => {
 
     // then - direct override's reasoningEffort wins
     const agents = config.agent as Record<string, { reasoningEffort?: string }>
-    expect(agents.prometheus).toBeDefined()
-    expect(agents.prometheus.reasoningEffort).toBe("low")
+    expect(agents["xfabric-planner"]).toBeDefined()
+    expect(agents["xfabric-planner"].reasoningEffort).toBe("low")
   })
 
   test("category reasoningEffort applied when no direct override", async () => {
@@ -440,7 +440,7 @@ describe("Prometheus direct override priority over category", () => {
         },
       },
       agents: {
-        prometheus: {
+        "xfabric-planner": {
           category: "reasoning-cat",
         },
       },
@@ -463,8 +463,8 @@ describe("Prometheus direct override priority over category", () => {
 
     // then - category's reasoningEffort is applied
     const agents = config.agent as Record<string, { reasoningEffort?: string }>
-    expect(agents.prometheus).toBeDefined()
-    expect(agents.prometheus.reasoningEffort).toBe("high")
+    expect(agents["xfabric-planner"]).toBeDefined()
+    expect(agents["xfabric-planner"].reasoningEffort).toBe("high")
   })
 
   test("direct temperature takes priority over category temperature", async () => {
@@ -480,7 +480,7 @@ describe("Prometheus direct override priority over category", () => {
         },
       },
       agents: {
-        prometheus: {
+        "xfabric-planner": {
           category: "temp-cat",
           temperature: 0.1,
         },
@@ -504,19 +504,19 @@ describe("Prometheus direct override priority over category", () => {
 
     // then - direct temperature wins over category
     const agents = config.agent as Record<string, { temperature?: number }>
-    expect(agents.prometheus).toBeDefined()
-    expect(agents.prometheus.temperature).toBe(0.1)
+    expect(agents["xfabric-planner"]).toBeDefined()
+    expect(agents["xfabric-planner"].temperature).toBe(0.1)
   })
 
-  test("prometheus prompt_append is appended to base prompt", async () => {
-    // #given - prometheus override with prompt_append
+  test("xfabric-planner prompt_append is appended to base prompt", async () => {
+    // #given - xfabric-planner override with prompt_append
     const customInstructions = "## Custom Project Rules\nUse max 2 commits."
     const pluginConfig: OhMyOpenCodeConfig = {
       sisyphus_agent: {
         planner_enabled: true,
       },
       agents: {
-        prometheus: {
+        "xfabric-planner": {
           prompt_append: customInstructions,
         },
       },
@@ -539,10 +539,10 @@ describe("Prometheus direct override priority over category", () => {
 
     // #then - prompt_append is appended to base prompt, not overwriting it
     const agents = config.agent as Record<string, { prompt?: string }>
-    expect(agents.prometheus).toBeDefined()
-    expect(agents.prometheus.prompt).toContain("Prometheus")
-    expect(agents.prometheus.prompt).toContain(customInstructions)
-    expect(agents.prometheus.prompt!.endsWith(customInstructions)).toBe(true)
+    expect(agents["xfabric-planner"]).toBeDefined()
+    expect(agents["xfabric-planner"].prompt).toContain("xFabric Planner")
+    expect(agents["xfabric-planner"].prompt).toContain(customInstructions)
+    expect(agents["xfabric-planner"].prompt!.endsWith(customInstructions)).toBe(true)
   })
 })
 

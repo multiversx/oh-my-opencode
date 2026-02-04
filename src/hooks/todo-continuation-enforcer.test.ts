@@ -470,13 +470,13 @@ describe("todo-continuation-enforcer", () => {
   })
 
   test("should accept skipAgents option without error", async () => {
-    // given - session with skipAgents configured for Prometheus
-    const sessionID = "main-prometheus-option"
+    // given - session with skipAgents configured for xFabric Planner
+    const sessionID = "main-xfabric-planner-option"
     setMainSession(sessionID)
 
     // when - create hook with skipAgents option (should not throw)
     const hook = createTodoContinuationEnforcer(createMockPluginInput(), {
-      skipAgents: ["Prometheus (Planner)", "custom-agent"],
+      skipAgents: ["xFabric Planner (Planner)", "custom-agent"],
     })
 
     // then - handler works without error
@@ -966,8 +966,8 @@ describe("todo-continuation-enforcer", () => {
 
     // OpenCode returns assistant messages with flat modelID/providerID, not nested model object
     const mockMessagesWithAssistant = [
-      { info: { id: "msg-1", role: "user", agent: "sisyphus", model: { providerID: "openai", modelID: "gpt-5.2" } } },
-      { info: { id: "msg-2", role: "assistant", agent: "sisyphus", modelID: "gpt-5.2", providerID: "openai" } },
+      { info: { id: "msg-1", role: "user", agent: "xfabric-orchestrator", model: { providerID: "openai", modelID: "gpt-5.2" } } },
+      { info: { id: "msg-2", role: "assistant", agent: "xfabric-orchestrator", modelID: "gpt-5.2", providerID: "openai" } },
     ]
 
     const mockInput = {
@@ -1012,13 +1012,13 @@ describe("todo-continuation-enforcer", () => {
   // ============================================================
 
   test("should skip compaction agent messages when resolving agent info", async () => {
-    // given - session where last message is from compaction agent but previous was Sisyphus
+    // given - session where last message is from compaction agent but previous was xFabric Orchestrator
     const sessionID = "main-compaction-filter"
     setMainSession(sessionID)
 
     const mockMessagesWithCompaction = [
-      { info: { id: "msg-1", role: "user", agent: "sisyphus", model: { providerID: "anthropic", modelID: "claude-sonnet-4-5" } } },
-      { info: { id: "msg-2", role: "assistant", agent: "sisyphus", modelID: "claude-sonnet-4-5", providerID: "anthropic" } },
+      { info: { id: "msg-1", role: "user", agent: "xfabric-orchestrator", model: { providerID: "anthropic", modelID: "claude-sonnet-4-5" } } },
+      { info: { id: "msg-2", role: "assistant", agent: "xfabric-orchestrator", modelID: "claude-sonnet-4-5", providerID: "anthropic" } },
       { info: { id: "msg-3", role: "assistant", agent: "compaction", modelID: "claude-sonnet-4-5", providerID: "anthropic" } },
     ]
 
@@ -1052,9 +1052,9 @@ describe("todo-continuation-enforcer", () => {
     await hook.handler({ event: { type: "session.idle", properties: { sessionID } } })
     await fakeTimers.advanceBy(2500)
 
-    // then - continuation uses Sisyphus (skipped compaction agent)
+    // then - continuation uses xFabric Orchestrator (skipped compaction agent)
     expect(promptCalls.length).toBe(1)
-    expect(promptCalls[0].agent).toBe("sisyphus")
+    expect(promptCalls[0].agent).toBe("xfabric-orchestrator")
   })
 
   test("should skip injection when only compaction agent messages exist", async () => {
@@ -1101,14 +1101,14 @@ describe("todo-continuation-enforcer", () => {
     expect(promptCalls).toHaveLength(0)
   })
 
-  test("should skip injection when prometheus agent is after compaction", async () => {
-    // given - prometheus session that was compacted
-    const sessionID = "main-prometheus-compacted"
+  test("should skip injection when xfabric-planner agent is after compaction", async () => {
+    // given - xfabric-planner session that was compacted
+    const sessionID = "main-xfabric-planner-compacted"
     setMainSession(sessionID)
 
     const mockMessagesPrometheusCompacted = [
-      { info: { id: "msg-1", role: "user", agent: "prometheus" } },
-      { info: { id: "msg-2", role: "assistant", agent: "prometheus" } },
+      { info: { id: "msg-1", role: "user", agent: "xfabric-planner" } },
+      { info: { id: "msg-2", role: "assistant", agent: "xfabric-planner" } },
       { info: { id: "msg-3", role: "assistant", agent: "compaction" } },
     ]
 
@@ -1143,7 +1143,7 @@ describe("todo-continuation-enforcer", () => {
 
     await fakeTimers.advanceBy(3000)
 
-    // then - no continuation (prometheus found after filtering compaction, prometheus is in skipAgents)
+    // then - no continuation (xfabric-planner found after filtering compaction, xfabric-planner is in skipAgents)
     expect(promptCalls).toHaveLength(0)
   })
 

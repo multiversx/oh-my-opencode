@@ -17,7 +17,7 @@ import { fetchAvailableModels, isModelAvailable } from "../../shared/model-avail
 import { readConnectedProvidersCache } from "../../shared/connected-providers-cache"
 import { CATEGORY_MODEL_REQUIREMENTS } from "../../shared/model-requirements"
 
-const SISYPHUS_JUNIOR_AGENT = "sisyphus-junior"
+const XFABRIC_WORKER_AGENT = "xfabric-worker"
 
 export interface ExecutorContext {
   manager: BackgroundManager
@@ -25,7 +25,7 @@ export interface ExecutorContext {
   directory: string
   userCategories?: CategoriesConfig
   gitMasterConfig?: GitMasterConfig
-  sisyphusJuniorModel?: string
+  xfabricWorkerModel?: string
   browserProvider?: BrowserAutomationProvider
   onSyncSessionCreated?: (event: { sessionID: string; parentID: string; title: string }) => Promise<void>
 }
@@ -762,7 +762,7 @@ export async function resolveCategoryExecution(
   inheritedModel: string | undefined,
   systemDefaultModel: string | undefined
 ): Promise<CategoryResolutionResult> {
-  const { client, userCategories, sisyphusJuniorModel } = executorCtx
+  const { client, userCategories, xfabricWorkerModel } = executorCtx
 
   const connectedProviders = readConnectedProvidersCache()
   const availableModels = await fetchAvailableModels(client, {
@@ -793,12 +793,12 @@ export async function resolveCategoryExecution(
   let modelInfo: ModelFallbackInfo | undefined
   let categoryModel: { providerID: string; modelID: string; variant?: string } | undefined
 
-  const overrideModel = sisyphusJuniorModel
+  const overrideModel = xfabricWorkerModel
   const explicitCategoryModel = userCategories?.[args.category!]?.model
 
   if (!requirement) {
-    // Precedence: explicit category model > sisyphus-junior default > category resolved model
-    // This keeps `sisyphus-junior.model` useful as a global default while allowing
+    // Precedence: explicit category model > xfabric-worker default > category resolved model
+    // This keeps `xfabric-worker.model` useful as a global default while allowing
     // per-category overrides via `categories[category].model`.
     actualModel = explicitCategoryModel ?? overrideModel ?? resolved.model
     if (actualModel) {
@@ -879,7 +879,7 @@ export async function resolveCategoryExecution(
 
 Configure in one of:
 1. OpenCode: Set "model" in opencode.json
-2. Oh-My-OpenCode: Set category model in oh-my-opencode.json
+2. xFabric: Set category model in xfabric-agents.json
 3. Provider: Connect a provider with available models
 
 Current category: ${args.category}
@@ -891,7 +891,7 @@ Available categories: ${categoryNames.join(", ")}`,
   const isUnstableAgent = resolved.config.is_unstable_agent === true || (unstableModel ? unstableModel.includes("gemini") || unstableModel.includes("minimax") : false)
 
   return {
-    agentToUse: SISYPHUS_JUNIOR_AGENT,
+    agentToUse: XFABRIC_WORKER_AGENT,
     categoryModel,
     categoryPromptAppend,
     modelInfo,
@@ -914,13 +914,13 @@ export async function resolveSubagentExecution(
 
   const agentName = args.subagent_type.trim()
 
-  if (agentName.toLowerCase() === SISYPHUS_JUNIOR_AGENT.toLowerCase()) {
+  if (agentName.toLowerCase() === XFABRIC_WORKER_AGENT.toLowerCase()) {
     return {
       agentToUse: "",
       categoryModel: undefined,
-      error: `Cannot use subagent_type="${SISYPHUS_JUNIOR_AGENT}" directly. Use category parameter instead (e.g., ${categoryExamples}).
+      error: `Cannot use subagent_type="${XFABRIC_WORKER_AGENT}" directly. Use category parameter instead (e.g., ${categoryExamples}).
 
-Sisyphus-Junior is spawned automatically when you specify a category. Pick the appropriate category for your task domain.`,
+xFabric-Worker is spawned automatically when you specify a category. Pick the appropriate category for your task domain.`,
     }
   }
 
@@ -928,7 +928,7 @@ Sisyphus-Junior is spawned automatically when you specify a category. Pick the a
     return {
       agentToUse: "",
       categoryModel: undefined,
-      error: `You are prometheus. You cannot delegate to prometheus via delegate_task.
+      error: `You are xfabric-planner. You cannot delegate to xfabric-planner via delegate_task.
 
 Create the work plan directly - that's your job as the planning agent.`,
     }

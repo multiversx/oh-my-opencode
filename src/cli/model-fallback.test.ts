@@ -50,7 +50,7 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then should use higher capability models for Sisyphus
+      // #then should use higher capability models for xfabric-orchestrator
       expect(result).toMatchSnapshot()
     })
 
@@ -177,25 +177,25 @@ describe("generateModelConfig", () => {
       expect(result).toMatchSnapshot()
     })
 
-    test("uses ZAI model for librarian when only ZAI is available", () => {
+    test("uses ZAI model for xfabric-researcher when only ZAI is available", () => {
       // #given only ZAI is available
       const config = createConfig({ hasZaiCodingPlan: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then should use ZAI_MODEL for librarian
+      // #then should use ZAI_MODEL for xfabric-researcher
       expect(result).toMatchSnapshot()
     })
 
-    test("uses ZAI model for librarian with isMax20 flag", () => {
+    test("uses ZAI model for xfabric-researcher with isMax20 flag", () => {
       // #given ZAI is available with Max 20 plan
       const config = createConfig({ hasZaiCodingPlan: true, isMax20: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then should use ZAI_MODEL for librarian
+      // #then should use ZAI_MODEL for xfabric-researcher
       expect(result).toMatchSnapshot()
     })
   })
@@ -229,7 +229,7 @@ describe("generateModelConfig", () => {
       expect(result).toMatchSnapshot()
     })
 
-    test("uses Claude + ZAI combination (librarian uses ZAI)", () => {
+    test("uses Claude + ZAI combination (xfabric-researcher uses ZAI)", () => {
       // #given Claude and ZAI are available
       const config = createConfig({
         hasClaude: true,
@@ -239,11 +239,11 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then librarian should use ZAI, others use Claude
+      // #then xfabric-researcher should use ZAI, others use Claude
       expect(result).toMatchSnapshot()
     })
 
-    test("uses Gemini + Claude combination (explore uses Gemini)", () => {
+    test("uses Gemini + Claude combination (xfabric-explorer uses Gemini)", () => {
       // #given Gemini and Claude are available
       const config = createConfig({
         hasGemini: true,
@@ -253,7 +253,7 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use Gemini flash
+      // #then xfabric-explorer should use Gemini flash
       expect(result).toMatchSnapshot()
     })
 
@@ -268,7 +268,7 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then should prefer OpenCode Zen, but librarian uses ZAI
+      // #then should prefer OpenCode Zen, but xfabric-researcher uses ZAI
       expect(result).toMatchSnapshot()
     })
 
@@ -286,7 +286,7 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then should prefer native providers, librarian uses ZAI
+      // #then should prefer native providers, xfabric-researcher uses ZAI
       expect(result).toMatchSnapshot()
     })
 
@@ -310,65 +310,65 @@ describe("generateModelConfig", () => {
     })
   })
 
-  describe("explore agent special cases", () => {
-    test("explore uses gpt-5-nano when only Gemini available (no Claude)", () => {
+  describe("xfabric-explorer agent special cases", () => {
+    test("xfabric-explorer uses gpt-5-nano when only Gemini available (no Claude)", () => {
       // #given only Gemini is available (no Claude)
       const config = createConfig({ hasGemini: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use gpt-5-nano (Claude haiku not available)
-      expect(result.agents?.explore?.model).toBe("opencode/gpt-5-nano")
+      // #then xfabric-explorer should use gpt-5-nano (Claude haiku not available)
+      expect(result.agents?.["xfabric-explorer"]?.model).toBe("opencode/gpt-5-nano")
     })
 
-    test("explore uses Claude haiku when Claude available", () => {
+    test("xfabric-explorer uses Claude haiku when Claude available", () => {
       // #given Claude is available
       const config = createConfig({ hasClaude: true, isMax20: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use claude-haiku-4-5
-      expect(result.agents?.explore?.model).toBe("anthropic/claude-haiku-4-5")
+      // #then xfabric-explorer should use claude-haiku-4-5
+      expect(result.agents?.["xfabric-explorer"]?.model).toBe("anthropic/claude-haiku-4-5")
     })
 
-    test("explore uses Claude haiku regardless of isMax20 flag", () => {
+    test("xfabric-explorer uses Claude haiku regardless of isMax20 flag", () => {
       // #given Claude is available without Max 20 plan
       const config = createConfig({ hasClaude: true, isMax20: false })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use claude-haiku-4-5 (isMax20 doesn't affect explore)
-      expect(result.agents?.explore?.model).toBe("anthropic/claude-haiku-4-5")
+      // #then xfabric-explorer should use claude-haiku-4-5 (isMax20 doesn't affect xfabric-explorer)
+      expect(result.agents?.["xfabric-explorer"]?.model).toBe("anthropic/claude-haiku-4-5")
     })
 
-    test("explore uses gpt-5-nano when only OpenAI available", () => {
+    test("xfabric-explorer uses gpt-5-nano when only OpenAI available", () => {
       // #given only OpenAI is available
       const config = createConfig({ hasOpenAI: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use gpt-5-nano (fallback)
-      expect(result.agents?.explore?.model).toBe("opencode/gpt-5-nano")
+      // #then xfabric-explorer should use gpt-5-nano (fallback)
+      expect(result.agents?.["xfabric-explorer"]?.model).toBe("opencode/gpt-5-nano")
     })
 
-    test("explore uses gpt-5-mini when only Copilot available", () => {
+    test("xfabric-explorer uses gpt-5-mini when only Copilot available", () => {
       // #given only Copilot is available
       const config = createConfig({ hasCopilot: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then explore should use gpt-5-mini (Copilot fallback)
-      expect(result.agents?.explore?.model).toBe("github-copilot/gpt-5-mini")
+      // #then xfabric-explorer should use gpt-5-mini (Copilot fallback)
+      expect(result.agents?.["xfabric-explorer"]?.model).toBe("github-copilot/gpt-5-mini")
     })
   })
 
-  describe("Sisyphus agent special cases", () => {
-    test("Sisyphus is created when at least one fallback provider is available (Claude)", () => {
+  describe("xfabric-orchestrator agent special cases", () => {
+    test("xfabric-orchestrator is created when at least one fallback provider is available (Claude)", () => {
       // #given
       const config = createConfig({ hasClaude: true, isMax20: true })
 
@@ -376,10 +376,10 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.sisyphus?.model).toBe("anthropic/claude-opus-4-5")
+      expect(result.agents?.["xfabric-orchestrator"]?.model).toBe("anthropic/claude-opus-4-5")
     })
 
-    test("Sisyphus is created when multiple fallback providers are available", () => {
+    test("xfabric-orchestrator is created when multiple fallback providers are available", () => {
       // #given
       const config = createConfig({
         hasClaude: true,
@@ -393,10 +393,10 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.sisyphus?.model).toBe("anthropic/claude-opus-4-5")
+      expect(result.agents?.["xfabric-orchestrator"]?.model).toBe("anthropic/claude-opus-4-5")
     })
 
-    test("Sisyphus is omitted when no fallback provider is available (OpenAI not in chain)", () => {
+    test("xfabric-orchestrator is omitted when no fallback provider is available (OpenAI not in chain)", () => {
       // #given
       const config = createConfig({ hasOpenAI: true })
 
@@ -404,12 +404,12 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.sisyphus).toBeUndefined()
+      expect(result.agents?.["xfabric-orchestrator"]).toBeUndefined()
     })
   })
 
-  describe("Hephaestus agent special cases", () => {
-    test("Hephaestus is created when OpenAI is available (has gpt-5.2-codex)", () => {
+  describe("xfabric-builder agent special cases", () => {
+    test("xfabric-builder is created when OpenAI is available (has gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasOpenAI: true })
 
@@ -417,11 +417,11 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus?.model).toBe("openai/gpt-5.2-codex")
-      expect(result.agents?.hephaestus?.variant).toBe("medium")
+      expect(result.agents?.["xfabric-builder"]?.model).toBe("openai/gpt-5.2-codex")
+      expect(result.agents?.["xfabric-builder"]?.variant).toBe("medium")
     })
 
-    test("Hephaestus is created when Copilot is available (has gpt-5.2-codex)", () => {
+    test("xfabric-builder is created when Copilot is available (has gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasCopilot: true })
 
@@ -429,11 +429,11 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus?.model).toBe("github-copilot/gpt-5.2-codex")
-      expect(result.agents?.hephaestus?.variant).toBe("medium")
+      expect(result.agents?.["xfabric-builder"]?.model).toBe("github-copilot/gpt-5.2-codex")
+      expect(result.agents?.["xfabric-builder"]?.variant).toBe("medium")
     })
 
-    test("Hephaestus is created when OpenCode Zen is available (has gpt-5.2-codex)", () => {
+    test("xfabric-builder is created when OpenCode Zen is available (has gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasOpencodeZen: true })
 
@@ -441,11 +441,11 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus?.model).toBe("opencode/gpt-5.2-codex")
-      expect(result.agents?.hephaestus?.variant).toBe("medium")
+      expect(result.agents?.["xfabric-builder"]?.model).toBe("opencode/gpt-5.2-codex")
+      expect(result.agents?.["xfabric-builder"]?.variant).toBe("medium")
     })
 
-    test("Hephaestus is omitted when only Claude is available (no gpt-5.2-codex)", () => {
+    test("xfabric-builder is omitted when only Claude is available (no gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasClaude: true })
 
@@ -453,10 +453,10 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus).toBeUndefined()
+      expect(result.agents?.["xfabric-builder"]).toBeUndefined()
     })
 
-    test("Hephaestus is omitted when only Gemini is available (no gpt-5.2-codex)", () => {
+    test("xfabric-builder is omitted when only Gemini is available (no gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasGemini: true })
 
@@ -464,10 +464,10 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus).toBeUndefined()
+      expect(result.agents?.["xfabric-builder"]).toBeUndefined()
     })
 
-    test("Hephaestus is omitted when only ZAI is available (no gpt-5.2-codex)", () => {
+    test("xfabric-builder is omitted when only ZAI is available (no gpt-5.2-codex)", () => {
       // #given
       const config = createConfig({ hasZaiCodingPlan: true })
 
@@ -475,12 +475,12 @@ describe("generateModelConfig", () => {
       const result = generateModelConfig(config)
 
       // #then
-      expect(result.agents?.hephaestus).toBeUndefined()
+      expect(result.agents?.["xfabric-builder"]).toBeUndefined()
     })
   })
 
-  describe("librarian agent special cases", () => {
-    test("librarian uses ZAI when ZAI is available regardless of other providers", () => {
+  describe("xfabric-researcher agent special cases", () => {
+    test("xfabric-researcher uses ZAI when ZAI is available regardless of other providers", () => {
       // #given ZAI and Claude are available
       const config = createConfig({
         hasClaude: true,
@@ -490,19 +490,19 @@ describe("generateModelConfig", () => {
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then librarian should use ZAI_MODEL
-      expect(result.agents?.librarian?.model).toBe("zai-coding-plan/glm-4.7")
+      // #then xfabric-researcher should use ZAI_MODEL
+      expect(result.agents?.["xfabric-researcher"]?.model).toBe("zai-coding-plan/glm-4.7")
     })
 
-    test("librarian uses claude-sonnet when ZAI not available but Claude is", () => {
+    test("xfabric-researcher uses claude-sonnet when ZAI not available but Claude is", () => {
       // #given only Claude is available (no ZAI)
       const config = createConfig({ hasClaude: true })
 
       // #when generateModelConfig is called
       const result = generateModelConfig(config)
 
-      // #then librarian should use claude-sonnet-4-5 (third in fallback chain after ZAI and opencode/glm)
-      expect(result.agents?.librarian?.model).toBe("anthropic/claude-sonnet-4-5")
+      // #then xfabric-researcher should use claude-sonnet-4-5 (third in fallback chain after ZAI and opencode/glm)
+      expect(result.agents?.["xfabric-researcher"]?.model).toBe("anthropic/claude-sonnet-4-5")
     })
   })
 
@@ -516,7 +516,7 @@ describe("generateModelConfig", () => {
 
       // #then should include correct schema URL
       expect(result.$schema).toBe(
-        "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json"
+        "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json"
       )
     })
   })

@@ -1,6 +1,6 @@
 # Understanding the Orchestration System
 
-Oh My OpenCode's orchestration system transforms a simple AI agent into a coordinated development team. This document explains how the Prometheus → Atlas → Junior workflow creates high-quality, reliable code output.
+xFabric's orchestration system transforms a simple AI agent into a coordinated development team. This document explains how the xFabric Planner → xFabric Executor → Junior workflow creates high-quality, reliable code output.
 
 ---
 
@@ -21,55 +21,55 @@ The orchestration system solves these problems through **specialization and dele
 
 ```mermaid
 flowchart TB
-    subgraph Planning["Planning Layer (Human + Prometheus)"]
+    subgraph Planning["Planning Layer (Human + xFabric Planner)"]
         User[("👤 User")]
-        Prometheus["🔥 Prometheus<br/>(Planner)<br/>Claude Opus 4.5"]
-        Metis["🦉 Metis<br/>(Consultant)<br/>Claude Opus 4.5"]
-        Momus["👁️ Momus<br/>(Reviewer)<br/>GPT-5.2"]
+        xFabric Planner["🔥 xFabric Planner<br/>(Planner)<br/>Claude Opus 4.5"]
+        xFabric Consultant["🦉 xFabric Consultant<br/>(Consultant)<br/>Claude Opus 4.5"]
+        xFabric Reviewer["👁️ xFabric Reviewer<br/>(Reviewer)<br/>GPT-5.2"]
     end
     
     subgraph Execution["Execution Layer (Orchestrator)"]
-        Orchestrator["⚡ Atlas<br/>(Conductor)<br/>Claude Opus 4.5"]
+        Orchestrator["⚡ xFabric Executor<br/>(Conductor)<br/>Claude Opus 4.5"]
     end
     
     subgraph Workers["Worker Layer (Specialized Agents)"]
-        Junior["🪨 Sisyphus-Junior<br/>(Task Executor)<br/>Claude Sonnet 4.5"]
-        Oracle["🧠 Oracle<br/>(Architecture)<br/>GPT-5.2"]
-        Explore["🔍 Explore<br/>(Codebase Grep)<br/>Grok Code"]
-        Librarian["📚 Librarian<br/>(Docs/OSS)<br/>GLM-4.7"]
+        Junior["🪨 xFabric Worker<br/>(Task Executor)<br/>Claude Sonnet 4.5"]
+        xFabric Advisor["🧠 xFabric Advisor<br/>(Architecture)<br/>GPT-5.2"]
+        xFabric Explorer["🔍 xFabric Explorer<br/>(Codebase Grep)<br/>Grok Code"]
+        xFabric Researcher["📚 xFabric Researcher<br/>(Docs/OSS)<br/>GLM-4.7"]
         Frontend["🎨 Frontend<br/>(UI/UX)<br/>Gemini 3 Pro"]
     end
     
-    User -->|"Describe work"| Prometheus
-    Prometheus -->|"Consult"| Metis
-    Prometheus -->|"Interview"| User
-    Prometheus -->|"Generate plan"| Plan[".sisyphus/plans/*.md"]
-    Plan -->|"High accuracy?"| Momus
-    Momus -->|"OKAY / REJECT"| Prometheus
+    User -->|"Describe work"| xFabric Planner
+    xFabric Planner -->|"Consult"| xFabric Consultant
+    xFabric Planner -->|"Interview"| User
+    xFabric Planner -->|"Generate plan"| Plan[".sisyphus/plans/*.md"]
+    Plan -->|"High accuracy?"| xFabric Reviewer
+    xFabric Reviewer -->|"OKAY / REJECT"| xFabric Planner
     
     User -->|"/start-work"| Orchestrator
     Plan -->|"Read"| Orchestrator
     
     Orchestrator -->|"delegate_task(category)"| Junior
-    Orchestrator -->|"delegate_task(agent)"| Oracle
-    Orchestrator -->|"delegate_task(agent)"| Explore
-    Orchestrator -->|"delegate_task(agent)"| Librarian
+    Orchestrator -->|"delegate_task(agent)"| xFabric Advisor
+    Orchestrator -->|"delegate_task(agent)"| xFabric Explorer
+    Orchestrator -->|"delegate_task(agent)"| xFabric Researcher
     Orchestrator -->|"delegate_task(agent)"| Frontend
     
     Junior -->|"Results + Learnings"| Orchestrator
-    Oracle -->|"Advice"| Orchestrator
-    Explore -->|"Code patterns"| Orchestrator
-    Librarian -->|"Documentation"| Orchestrator
+    xFabric Advisor -->|"Advice"| Orchestrator
+    xFabric Explorer -->|"Code patterns"| Orchestrator
+    xFabric Researcher -->|"Documentation"| Orchestrator
     Frontend -->|"UI code"| Orchestrator
 ```
 
 ---
 
-## Layer 1: Planning (Prometheus + Metis + Momus)
+## Layer 1: Planning (xFabric Planner + xFabric Consultant + xFabric Reviewer)
 
-### Prometheus: Your Strategic Consultant
+### xFabric Planner: Your Strategic Consultant
 
-Prometheus is **not just a planner** - it's an intelligent interviewer that helps you think through what you actually need.
+xFabric Planner is **not just a planner** - it's an intelligent interviewer that helps you think through what you actually need.
 
 **The Interview Process:**
 
@@ -92,33 +92,33 @@ stateDiagram-v2
         Check: ✓ Test strategy confirmed?
     }
     
-    PlanGeneration --> MetisConsult: Mandatory gap analysis
-    MetisConsult --> WritePlan: Incorporate findings
+    PlanGeneration --> xFabric ConsultantConsult: Mandatory gap analysis
+    xFabric ConsultantConsult --> WritePlan: Incorporate findings
     WritePlan --> HighAccuracyChoice: Present to user
     
-    HighAccuracyChoice --> MomusLoop: User wants high accuracy
+    HighAccuracyChoice --> xFabric ReviewerLoop: User wants high accuracy
     HighAccuracyChoice --> Done: User accepts plan
     
-    MomusLoop --> WritePlan: REJECTED - fix issues
-    MomusLoop --> Done: OKAY - plan approved
+    xFabric ReviewerLoop --> WritePlan: REJECTED - fix issues
+    xFabric ReviewerLoop --> Done: OKAY - plan approved
     
     Done --> [*]: Guide to /start-work
 ```
 
 **Intent-Specific Strategies:**
 
-Prometheus adapts its interview style based on what you're doing:
+xFabric Planner adapts its interview style based on what you're doing:
 
-| Intent | Prometheus Focus | Example Questions |
+| Intent | xFabric Planner Focus | Example Questions |
 |--------|------------------|-------------------|
 | **Refactoring** | Safety - behavior preservation | "What tests verify current behavior?" "Rollback strategy?" |
 | **Build from Scratch** | Discovery - patterns first | "Found pattern X in codebase. Follow it or deviate?" |
 | **Mid-sized Task** | Guardrails - exact boundaries | "What must NOT be included? Hard constraints?" |
 | **Architecture** | Strategic - long-term impact | "Expected lifespan? Scale requirements?" |
 
-### Metis: The Gap Analyzer
+### xFabric Consultant: The Gap Analyzer
 
-Before Prometheus writes the plan, **Metis catches what Prometheus missed**:
+Before xFabric Planner writes the plan, **xFabric Consultant catches what xFabric Planner missed**:
 
 - Hidden intentions in user's request
 - Ambiguities that could derail implementation
@@ -126,33 +126,33 @@ Before Prometheus writes the plan, **Metis catches what Prometheus missed**:
 - Missing acceptance criteria
 - Edge cases not addressed
 
-**Why Metis Exists:**
+**Why xFabric Consultant Exists:**
 
-The plan author (Prometheus) has "ADHD working memory" - it makes connections that never make it onto the page. Metis forces externalization of implicit knowledge.
+The plan author (xFabric Planner) has "ADHD working memory" - it makes connections that never make it onto the page. xFabric Consultant forces externalization of implicit knowledge.
 
-### Momus: The Ruthless Reviewer
+### xFabric Reviewer: The Ruthless Reviewer
 
-For high-accuracy mode, Momus validates plans against **four core criteria**:
+For high-accuracy mode, xFabric Reviewer validates plans against **four core criteria**:
 
 1. **Clarity**: Does each task specify WHERE to find implementation details?
 2. **Verification**: Are acceptance criteria concrete and measurable?
 3. **Context**: Is there sufficient context to proceed without >10% guesswork?
 4. **Big Picture**: Is the purpose, background, and workflow clear?
 
-**The Momus Loop:**
+**The xFabric Reviewer Loop:**
 
-Momus only says "OKAY" when:
+xFabric Reviewer only says "OKAY" when:
 - 100% of file references verified
 - ≥80% of tasks have clear reference sources
 - ≥90% of tasks have concrete acceptance criteria
 - Zero tasks require assumptions about business logic
 - Zero critical red flags
 
-If REJECTED, Prometheus fixes issues and resubmits. **No maximum retry limit.**
+If REJECTED, xFabric Planner fixes issues and resubmits. **No maximum retry limit.**
 
 ---
 
-## Layer 2: Execution (Atlas)
+## Layer 2: Execution (xFabric Executor)
 
 ### The Conductor Mindset
 
@@ -160,7 +160,7 @@ The Orchestrator is like an orchestra conductor: **it doesn't play instruments, 
 
 ```mermaid
 flowchart LR
-    subgraph Orchestrator["Atlas"]
+    subgraph Orchestrator["xFabric Executor"]
         Read["1. Read Plan"]
         Analyze["2. Analyze Tasks"]
         Wisdom["3. Accumulate Wisdom"]
@@ -230,7 +230,7 @@ delegate_task(category="general", prompt="Task 4...")
 
 ## Layer 3: Workers (Specialized Agents)
 
-### Sisyphus-Junior: The Task Executor
+### xFabric Worker: The Task Executor
 
 Junior is the **workhorse** that actually writes code. Key characteristics:
 
@@ -264,7 +264,7 @@ You have incomplete todos! Complete ALL before responding:
 DO NOT respond until all todos are marked completed.
 ```
 
-This "boulder pushing" mechanism is why the system is named after Sisyphus.
+This "boulder pushing" mechanism is why the system is named after xFabric Orchestrator.
 
 ---
 
@@ -306,7 +306,7 @@ delegate_task(category="quick", prompt="...")          // "Just get it done fast
 You can define your own categories:
 
 ```json
-// .opencode/oh-my-opencode.json
+// .opencode/xfabric-agents.json
 {
   "categories": {
     "unity-game-dev": {
@@ -352,8 +352,8 @@ delegate_task(
 ```mermaid
 sequenceDiagram
     participant User
-    participant Orchestrator as Atlas
-    participant Junior as Sisyphus-Junior
+    participant Orchestrator as xFabric Executor
+    participant Junior as xFabric Worker
     participant Notepad as .sisyphus/notepads/
     
     User->>Orchestrator: /start-work
@@ -391,8 +391,8 @@ sequenceDiagram
 
 ### 1. Separation of Concerns
 
-- **Planning** (Prometheus): High reasoning, interview, strategic thinking
-- **Orchestration** (Atlas): Coordination, verification, wisdom accumulation
+- **Planning** (xFabric Planner): High reasoning, interview, strategic thinking
+- **Orchestration** (xFabric Executor): Coordination, verification, wisdom accumulation
 - **Execution** (Junior): Focused implementation, no distractions
 
 ### 2. Explicit Over Implicit
@@ -427,9 +427,9 @@ Bulk work goes to cost-effective models (Sonnet, Haiku, Flash).
 
 ## Getting Started
 
-1. **Enter Prometheus Mode**: Press **Tab** at the prompt
+1. **Enter xFabric Planner Mode**: Press **Tab** at the prompt
 2. **Describe Your Work**: "I want to add user authentication to my app"
-3. **Answer Interview Questions**: Prometheus will ask about patterns, preferences, constraints
+3. **Answer Interview Questions**: xFabric Planner will ask about patterns, preferences, constraints
 4. **Review the Plan**: Check `.sisyphus/plans/` for generated work plan
 5. **Run `/start-work`**: Orchestrator takes over
 6. **Observe**: Watch tasks complete with verification

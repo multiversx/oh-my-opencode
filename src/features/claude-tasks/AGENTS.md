@@ -30,9 +30,9 @@ interface Task {
   blockedBy: string[]       // Task IDs blocking this task (was: dependsOn)
   owner?: string            // Agent name
   metadata?: Record<string, unknown>
-  repoURL?: string          // oh-my-opencode specific
-  parentID?: string         // oh-my-opencode specific
-  threadID: string          // oh-my-opencode specific
+  repoURL?: string          // xfabric-agents specific
+  parentID?: string         // xfabric-agents specific
+  threadID: string          // xfabric-agents specific
 }
 ```
 
