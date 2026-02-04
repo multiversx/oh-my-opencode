@@ -38,7 +38,7 @@ export interface GeneratedOmoConfig {
 const ZAI_MODEL = "zai-coding-plan/glm-4.7"
 
 const ULTIMATE_FALLBACK = "opencode/glm-4.7-free"
-const SCHEMA_URL = "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json"
+export const SCHEMA_URL = "https://raw.githubusercontent.com/multiversx/oh-my-opencode/master/assets/xfabric-agents.schema.json"
 
 function toProviderAvailability(config: InstallConfig): ProviderAvailability {
   return {
